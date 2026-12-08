@@ -1,7 +1,7 @@
 import { useState, useRef } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
-import { BarChart2, Search, Moon, Sun, Palette, Plus, X, Pencil, Trash2 } from 'lucide-react'
+import { BarChart2, Search, Moon, Sun, Palette, Plus, X, Pencil, Trash2, Pin } from 'lucide-react'
 import { useJars } from '../hooks/useJars'
 import { useThoughts } from '../hooks/useThoughts'
 import JarSVG from '../components/JarSVG'
@@ -16,8 +16,8 @@ const THEMES = {
   lavender: { name:'Lavender', swatch:'#8B7AB8', light:{pageBg:'linear-gradient(180deg,#F4F0FC,#E8E0F5,#D8CCEE)',shelfBg:'linear-gradient(180deg,#8B7AB8,#6E5E9A)',shelfBorder:'#A090C8',shelfShadow:'rgba(40,20,80,0.2)',woodGrain:'rgba(0,0,0,0.06)',titleColor:'#1E1430',subtitleColor:'rgba(30,20,48,0.5)',iconColor:'rgba(30,20,48,0.45)',jarLabelActive:'#5E4E88',jarLabel:'rgba(30,20,48,0.5)',hintText:'rgba(30,20,48,0.3)',panelBg:'#FAF7FF',panelText:'#1E1430',panelMuted:'#6A5880',panelBorder:'rgba(30,20,48,0.1)',panelHandle:'rgba(30,20,48,0.15)',chitBg:'#F5F0FF',chitBorder:'rgba(30,20,48,0.1)',chitLines:'rgba(30,20,48,0.06)',writeBtnBg:'#6E5E9A',closeBtnBg:'rgba(30,20,48,0.08)',closeBtnColor:'#6A5880',toggleBg:'rgba(30,20,48,0.08)',labelInk:'rgba(30,15,50,0.8)',deleteLabel:'rgba(200,80,0,0.8)',archiveLabel:'rgba(80,80,100,0.7)',ambientFire:'rgba(255,107,0,0.05)',lowerShelfBg:'linear-gradient(180deg,#7A68A8,#5E4E88)',lowerShelfBorder:'#9080B8'},dark:{pageBg:'linear-gradient(180deg,#0E0818,#180E28,#221638)',shelfBg:'linear-gradient(180deg,#3A2860,#281848)',shelfBorder:'#4E3878',shelfShadow:'rgba(0,0,0,0.45)',woodGrain:'rgba(0,0,0,0.15)',titleColor:'#E0D8F8',subtitleColor:'rgba(224,216,248,0.45)',iconColor:'rgba(224,216,248,0.55)',jarLabelActive:'#B8A8E8',jarLabel:'rgba(224,216,248,0.5)',hintText:'rgba(224,216,248,0.25)',panelBg:'#120C20',panelText:'#E0D8F8',panelMuted:'#8878B0',panelBorder:'rgba(224,216,248,0.1)',panelHandle:'rgba(224,216,248,0.15)',chitBg:'#1A1030',chitBorder:'rgba(224,216,248,0.08)',chitLines:'rgba(224,216,248,0.04)',writeBtnBg:'#6E5E9A',closeBtnBg:'rgba(224,216,248,0.08)',closeBtnColor:'#8878B0',toggleBg:'rgba(224,216,248,0.08)',labelInk:'rgba(210,190,250,0.85)',deleteLabel:'rgba(255,107,0,0.7)',archiveLabel:'rgba(156,163,175,0.7)',ambientFire:'rgba(255,107,0,0.12)',lowerShelfBg:'linear-gradient(180deg,#302050,#201040)',lowerShelfBorder:'#3E2868'} },
 }
 
-const JAR_EMOJIS = ['🫙','💝','🌿','🌧','☁️','✨','🌻','🔥','🌊','🍃','🌸','🦋','⭐','🌙','☀️','🍀','🎵','🌈','💫','🕊️']
-const JAR_COLORS = ['#f4b8cb','#a8d5a2','#9ec5e8','#c8c8c8','#c5b8f0','#f5cc7a','#f0a890','#a8c8f0','#f0d8a8','#c8f0d8','#f0c8e8','#d8c8f0']
+const JAR_EMOJIS = ['🫙','💝','❤️','🌿','🌧','☁️','✨','🌻','🔥','🌊','🍃','🌸','🦋','⭐','🌙','☀️','🍀','🎵','🌈','💫','🕊️','📚','🎨','🎬','☕','🍎','🐶','🐱','🌹','💭','🎯','🏆','🧠','🛌','✈️','🏡','💌','🎁','🪴','🔮','🌅','⚡','🍂','❄️']
+const JAR_COLORS = ['#f4b8cb','#a8d5a2','#9ec5e8','#c8c8c8','#c5b8f0','#f5cc7a','#f0a890','#a8c8f0','#f0d8a8','#c8f0d8','#f0c8e8','#d8c8f0','#e57373','#ff8a65','#ffb74d','#fff176','#aed581','#4db6ac','#4dd0e1','#64b5f6','#7986cb','#ba68c8','#a1887f','#90a4ae']
 
 // Stone slab — visually separate from wood racks
 const ACTION_BAR = {
@@ -28,7 +28,6 @@ const ACTION_BAR = {
 // ─── Jar card size constants ──────────────────────────────────
 const JAR_W   = 72   // px per jar cell (including gap)
 const JAR_GAP = 8
-const JAR_CELL = JAR_W + JAR_GAP   // 80px
 
 // ─── FirePit ─────────────────────────────────────────────────
 function FirePit() {
@@ -90,7 +89,7 @@ function Label({ name, dark }) {
 }
 
 // ─── Single Shelf Row ─────────────────────────────────────────
-function Shelf({ jars: rowJars, t, dark, openJarId, onJarClick, onJarDoubleClick, onJarLongPress, countFor }) {
+function Shelf({ jars: rowJars, rowIndex, t, dark, openJarId, onJarClick, onJarDoubleClick, onJarLongPress, onJarDragStart, onJarDrag, onJarDragEnd, countFor }) {
   const slots = [...rowJars]
   while (slots.length < 4) slots.push(null)
 
@@ -102,27 +101,50 @@ function Shelf({ jars: rowJars, t, dark, openJarId, onJarClick, onJarDoubleClick
         {[10,25,45,65,82,92].map(pct => (
           <div key={pct} style={{position:'absolute',top:0,bottom:0,left:`${pct}%`,width:'1px',background:t.woodGrain,pointerEvents:'none'}}/>
         ))}
-        <div style={{display:'grid',gridTemplateColumns:'repeat(4, minmax(0, 1fr))',columnGap:`${JAR_GAP}px`,alignItems:'end'}}>
+        <div
+          data-shelf-grid
+          data-shelf-row={rowIndex}
+          style={{display:'grid',gridTemplateColumns:'repeat(4, minmax(0, 1fr))',columnGap:`${JAR_GAP}px`,alignItems:'end'}}
+        >
           {slots.map((jar, i) => (
             jar ? (
               <motion.div
                 key={jar.id}
-                layout
+                drag
+                dragSnapToOrigin
+                dragMomentum={false}
+                whileDrag={{scale:1.08,zIndex:50}}
+                onDragStart={onJarDragStart}
+                onDrag={onJarDrag}
+                onDragEnd={(event, info) => onJarDragEnd(jar.id, event, info)}
+                data-jar-id={jar.id}
                 initial={{opacity:0,y:16,scale:0.9}}
                 animate={{opacity:1,y:0,scale:1}}
                 transition={{type:'spring',stiffness:300,damping:24,delay:i*0.04}}
-                style={{display:'flex',flexDirection:'column',alignItems:'center',gap:'2px',minWidth:0}}
+                style={{position:'relative',display:'flex',flexDirection:'column',alignItems:'center',gap:'2px',minWidth:0,touchAction:'none',cursor:'grab'}}
               >
                 <div
                   onClick={() => onJarClick(jar)}
                   onDoubleClick={() => onJarDoubleClick(jar)}
                   onContextMenu={e=>{e.preventDefault();onJarLongPress(jar)}}
-                  onPointerDown={()=>{
+                  onPointerDown={event=>{
+                    const startX=event.clientX
+                    const startY=event.clientY
                     const tid=setTimeout(()=>onJarLongPress(jar),600)
-                    const up=()=>{clearTimeout(tid);window.removeEventListener('pointerup',up)}
-                    window.addEventListener('pointerup',up)
+                    const cleanup=()=>{
+                      clearTimeout(tid)
+                      window.removeEventListener('pointermove',move)
+                      window.removeEventListener('pointerup',cleanup)
+                      window.removeEventListener('pointercancel',cleanup)
+                    }
+                    const move=moveEvent=>{
+                      if(Math.hypot(moveEvent.clientX-startX,moveEvent.clientY-startY)>10)cleanup()
+                    }
+                    window.addEventListener('pointermove',move)
+                    window.addEventListener('pointerup',cleanup)
+                    window.addEventListener('pointercancel',cleanup)
                   }}
-                  style={{cursor:'pointer',position:'relative',touchAction:'manipulation',width:`${JAR_W}px`}}
+                  style={{cursor:'grab',position:'relative',touchAction:'none',width:`${JAR_W}px`}}
                 >
                   <motion.div
                     animate={{y:openJarId===jar.id?-8:0,filter:openJarId===jar.id?'drop-shadow(0 10px 20px rgba(0,0,0,0.35))':'drop-shadow(0 3px 6px rgba(0,0,0,0.15))'}}
@@ -199,14 +221,50 @@ function WriteModal({ jar, onSave, onClose, t }) {
   )
 }
 
-function JarOptionsModal({ jar, onRename, onDelete, onClose, t }) {
+function EmojiPicker({ value, onChange, t }) {
+  return (
+    <div style={{display:'flex',flexWrap:'wrap',gap:'6px'}}>
+      {JAR_EMOJIS.map(emoji => (
+        <button
+          key={emoji}
+          type="button"
+          aria-label={`Choose ${emoji} jar emoji`}
+          onClick={() => onChange(emoji)}
+          style={{width:'34px',height:'34px',borderRadius:'8px',border:`2px solid ${value===emoji?t.writeBtnBg:t.panelBorder}`,background:value===emoji?t.writeBtnBg+'22':'transparent',fontSize:'17px',cursor:'pointer'}}
+        >
+          {emoji}
+        </button>
+      ))}
+    </div>
+  )
+}
+
+function ColorPicker({ value, onChange, t }) {
+  return (
+    <div style={{display:'flex',flexWrap:'wrap',gap:'8px'}}>
+      {JAR_COLORS.map(color => (
+        <button
+          key={color}
+          type="button"
+          aria-label={`Choose jar color ${color}`}
+          onClick={() => onChange(color)}
+          style={{width:'28px',height:'28px',borderRadius:'50%',background:color,border:`3px solid ${value===color?t.panelText:'transparent'}`,cursor:'pointer',boxShadow:'0 2px 4px rgba(0,0,0,0.15)'}}
+        />
+      ))}
+    </div>
+  )
+}
+
+function JarOptionsModal({ jar, onUpdate, onDelete, onClose, t }) {
   const [mode,setMode]=useState('menu')
   const [name,setName]=useState(jar.name)
+  const [emoji,setEmoji]=useState(jar.emoji)
+  const [color,setColor]=useState(jar.color)
   return (
     <motion.div initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} onClick={e=>{if(e.target===e.currentTarget)onClose()}}
       style={{position:'fixed',inset:0,zIndex:400,display:'flex',alignItems:'flex-end',justifyContent:'center',background:'rgba(0,0,0,0.45)',backdropFilter:'blur(4px)'}}>
       <motion.div initial={{y:'100%'}} animate={{y:0}} exit={{y:'100%'}} transition={{type:'spring',stiffness:300,damping:30}}
-        style={{background:t.panelBg,borderRadius:'24px 24px 0 0',padding:'20px 20px 40px',width:'100%',maxWidth:'480px'}}>
+        style={{background:t.panelBg,borderRadius:'24px 24px 0 0',padding:'20px 20px 40px',width:'100%',maxWidth:'480px',maxHeight:'90vh',overflowY:'auto'}}>
         <motion.div drag="y" dragConstraints={{top:0,bottom:80}} dragElastic={0.2} onDragEnd={(_,i)=>{if(i.offset.y>60)onClose()}}
           style={{width:'48px',height:'5px',borderRadius:'3px',background:t.panelHandle,margin:'0 auto 20px',cursor:'grab',touchAction:'none'}}/>
         <div style={{display:'flex',alignItems:'center',gap:'10px',marginBottom:'20px'}}>
@@ -214,15 +272,17 @@ function JarOptionsModal({ jar, onRename, onDelete, onClose, t }) {
           <div style={{fontFamily:'Playfair Display,serif',fontSize:'18px',color:t.panelText}}>{jar.name}</div>
         </div>
         {mode==='menu'&&<div style={{display:'flex',flexDirection:'column',gap:'10px'}}>
-          <button onClick={()=>setMode('rename')} style={{display:'flex',alignItems:'center',gap:'12px',padding:'14px 16px',borderRadius:'14px',border:`1px solid ${t.panelBorder}`,background:t.chitBg,cursor:'pointer',color:t.panelText,fontSize:'14px',fontWeight:500}}><Pencil size={18} color={t.writeBtnBg}/> Rename jar</button>
+          <button onClick={()=>setMode('edit')} style={{display:'flex',alignItems:'center',gap:'12px',padding:'14px 16px',borderRadius:'14px',border:`1px solid ${t.panelBorder}`,background:t.chitBg,cursor:'pointer',color:t.panelText,fontSize:'14px',fontWeight:500}}><Pencil size={18} color={t.writeBtnBg}/> Edit jar</button>
           <button onClick={()=>setMode('del')} style={{display:'flex',alignItems:'center',gap:'12px',padding:'14px 16px',borderRadius:'14px',border:'1px solid rgba(220,50,50,0.2)',background:'rgba(220,50,50,0.05)',cursor:'pointer',color:'#e05555',fontSize:'14px',fontWeight:500}}><Trash2 size={18}/> Delete jar</button>
           <button onClick={onClose} style={{padding:'12px',borderRadius:'14px',border:'none',background:'transparent',cursor:'pointer',color:t.panelMuted,fontSize:'14px'}}>Cancel</button>
         </div>}
-        {mode==='rename'&&<div style={{display:'flex',flexDirection:'column',gap:'14px'}}>
+        {mode==='edit'&&<div style={{display:'flex',flexDirection:'column',gap:'14px'}}>
           <input autoFocus value={name} onChange={e=>setName(e.target.value)} style={{width:'100%',padding:'12px 14px',borderRadius:'12px',border:`1px solid ${t.panelBorder}`,background:t.chitBg,color:t.panelText,fontSize:'15px',outline:'none',fontFamily:'Inter,sans-serif'}}/>
+          <EmojiPicker value={emoji} onChange={setEmoji} t={t}/>
+          <ColorPicker value={color} onChange={setColor} t={t}/>
           <div style={{display:'flex',gap:'10px'}}>
             <button onClick={()=>setMode('menu')} style={{flex:1,padding:'12px',borderRadius:'14px',border:`1px solid ${t.panelBorder}`,background:t.closeBtnBg,cursor:'pointer',color:t.closeBtnColor,fontSize:'14px'}}>Back</button>
-            <button onClick={()=>{if(name.trim()){onRename(name.trim());onClose()}}} disabled={!name.trim()} style={{flex:2,padding:'12px',borderRadius:'14px',border:'none',background:name.trim()?t.writeBtnBg:t.panelHandle,cursor:name.trim()?'pointer':'not-allowed',color:'#fff',fontSize:'14px',fontWeight:500}}>Save name</button>
+            <button onClick={()=>{if(name.trim()){onUpdate({name:name.trim(),emoji,color});onClose()}}} disabled={!name.trim()} style={{flex:2,padding:'12px',borderRadius:'14px',border:'none',background:name.trim()?t.writeBtnBg:t.panelHandle,cursor:name.trim()?'pointer':'not-allowed',color:'#fff',fontSize:'14px',fontWeight:500}}>Save</button>
           </div>
         </div>}
         {mode==='del'&&<div style={{display:'flex',flexDirection:'column',gap:'14px'}}>
@@ -258,20 +318,36 @@ function AddJarModal({ onAdd, onClose, t }) {
         </div>
         <div style={{marginBottom:'16px'}}>
           <div style={{fontSize:'11px',color:t.panelMuted,marginBottom:'8px',textTransform:'uppercase',letterSpacing:'0.05em'}}>Emoji</div>
-          <div style={{display:'flex',flexWrap:'wrap',gap:'6px'}}>
-            {JAR_EMOJIS.map(e=><button key={e} onClick={()=>setEmoji(e)} style={{width:'34px',height:'34px',borderRadius:'8px',border:`2px solid ${emoji===e?t.writeBtnBg:t.panelBorder}`,background:emoji===e?t.writeBtnBg+'22':'transparent',fontSize:'17px',cursor:'pointer'}}>{e}</button>)}
-          </div>
+          <EmojiPicker value={emoji} onChange={setEmoji} t={t}/>
         </div>
         <div style={{marginBottom:'20px'}}>
           <div style={{fontSize:'11px',color:t.panelMuted,marginBottom:'8px',textTransform:'uppercase',letterSpacing:'0.05em'}}>Color</div>
-          <div style={{display:'flex',flexWrap:'wrap',gap:'8px'}}>
-            {JAR_COLORS.map(c=><button key={c} onClick={()=>setColor(c)} style={{width:'28px',height:'28px',borderRadius:'50%',background:c,border:`3px solid ${color===c?t.panelText:'transparent'}`,cursor:'pointer',boxShadow:'0 2px 4px rgba(0,0,0,0.15)'}}/>)}
-          </div>
+          <ColorPicker value={color} onChange={setColor} t={t}/>
         </div>
         <motion.button whileTap={{scale:0.97}} onClick={()=>{if(name.trim()){onAdd({name:name.trim(),emoji,color});onClose()}}} disabled={!name.trim()}
           style={{width:'100%',padding:'14px',borderRadius:'28px',background:name.trim()?t.writeBtnBg:'#ccc',color:'#fff',border:'none',fontSize:'15px',fontWeight:500,cursor:name.trim()?'pointer':'not-allowed'}}>
           Add jar to shelf
         </motion.button>
+      </motion.div>
+    </motion.div>
+  )
+}
+
+function EditThoughtModal({ thought, onSave, onClose, t }) {
+  const [text,setText]=useState(thought.text)
+  return (
+    <motion.div initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} onClick={e=>{if(e.target===e.currentTarget)onClose()}}
+      style={{position:'fixed',inset:0,zIndex:300,display:'flex',alignItems:'flex-end',justifyContent:'center',background:'rgba(0,0,0,0.45)',backdropFilter:'blur(4px)'}}>
+      <motion.div initial={{y:'100%'}} animate={{y:0}} exit={{y:'100%'}} transition={{type:'spring',stiffness:300,damping:30}}
+        style={{background:t.panelBg,borderRadius:'24px 24px 0 0',padding:'20px 20px 40px',width:'100%',maxWidth:'480px'}}>
+        <div style={{fontSize:'13px',fontWeight:600,color:t.writeBtnBg,marginBottom:'14px'}}>Edit thought</div>
+        <div style={{background:t.chitBg,border:`1px solid ${t.chitBorder}`,borderRadius:'14px',padding:'14px',marginBottom:'14px'}}>
+          <textarea autoFocus value={text} onChange={e=>setText(e.target.value)} style={{width:'100%',minHeight:'130px',background:'none',border:'none',outline:'none',resize:'none',fontSize:'15px',lineHeight:'28px',color:t.panelText,fontFamily:'Inter,sans-serif'}}/>
+        </div>
+        <div style={{display:'flex',gap:'10px'}}>
+          <button onClick={onClose} style={{flex:1,padding:'12px',borderRadius:'14px',border:`1px solid ${t.panelBorder}`,background:t.closeBtnBg,color:t.closeBtnColor,cursor:'pointer'}}>Cancel</button>
+          <button onClick={()=>text.trim()&&onSave(text.trim())} disabled={!text.trim()} style={{flex:2,padding:'12px',borderRadius:'14px',border:'none',background:text.trim()?t.writeBtnBg:t.panelHandle,color:'#fff',cursor:text.trim()?'pointer':'not-allowed',fontWeight:500}}>Save</button>
+        </div>
       </motion.div>
     </motion.div>
   )
@@ -312,8 +388,8 @@ function BurnOverlay({ onDone }) {
 // ─── Main Home ────────────────────────────────────────────────
 export default function Home() {
   const navigate = useNavigate()
-  const { jars, addJar, deleteJar } = useJars()
-  const { thoughts, addThought, deleteThought, archiveThought } = useThoughts()
+  const { jars, addJar, deleteJar, reorderJars, updateJar } = useJars()
+  const { thoughts, addThought, deleteThought, archiveThought, updateThought, deleteThoughtsInJar } = useThoughts()
 
   const [dark, setDark]           = useState(() => localStorage.getItem('jot_dark') === 'true')
   const [themeName, setThemeName] = useState(() => localStorage.getItem('jot_theme') || 'amber')
@@ -325,7 +401,9 @@ export default function Home() {
   const [showThemePicker, setShowThemePicker] = useState(false)
   const [showAddJar, setShowAddJar] = useState(false)
   const [jarOptions, setJarOptions] = useState(null)
+  const [editThought, setEditThought] = useState(null)
   const containerRef = useRef(null)
+  const draggedRef = useRef(false)
   const fireRef      = useRef(null)
   const archiveRef   = useRef(null)
 
@@ -335,36 +413,101 @@ export default function Home() {
 
   // ── Fixed 4 jars per rack + at least 2 empty racks
   const jarsPerRow = 4
-  const rows = []
-  for (let i = 0; i < jars.length; i += jarsPerRow) {
-    rows.push(jars.slice(i, i + jarsPerRow))
-  }
-  rows.push([], [])
+  const lastOccupiedRow = jars.length
+    ? Math.max(...jars.map(jar => Math.floor(jar.shelfPosition / jarsPerRow)))
+    : -1
+  const rowCount = Math.max(
+    Math.ceil(jars.length / jarsPerRow) + 2,
+    lastOccupiedRow + 1,
+    2,
+  )
+  const rows = Array.from({ length: rowCount }, (_, rowIndex) =>
+    Array.from({ length: jarsPerRow }, (_, columnIndex) =>
+      jars.find(jar => jar.shelfPosition === rowIndex * jarsPerRow + columnIndex) || null,
+    ),
+  )
 
   function toggleDark()    { const n=!dark; setDark(n); localStorage.setItem('jot_dark',String(n)) }
   function selectTheme(k)  { setThemeName(k); localStorage.setItem('jot_theme',k) }
   function countFor(id)    { return thoughts.filter(th => th.jarId === id).length }
-  function handleJarClick(jar) { setOpenJarId(p => p === jar.id ? null : jar.id) }
-  function handleJarDoubleClick(jar) { setOpenJarId(jar.id); setWriteJarId(jar.id) }
+  function handleJarClick(jar) {
+    if (draggedRef.current) return
+    setOpenJarId(p => p === jar.id ? null : jar.id)
+  }
+  function handleJarDoubleClick(jar) {
+    if (draggedRef.current) return
+    setOpenJarId(jar.id)
+    setWriteJarId(jar.id)
+  }
   function handleJarLongPress(jar)   { setJarOptions(jar) }
+
+  function handleJarDragStart() {
+    draggedRef.current = true
+  }
+
+  function handleJarDrag(event, info) {
+    const container = containerRef.current
+    if (!container) return
+
+    const pointerY = event.clientY ?? info.point.y - window.scrollY
+    const bounds = container.getBoundingClientRect()
+    if (pointerY < bounds.top + 60) container.scrollTop -= 12
+    else if (pointerY > bounds.bottom - 170) container.scrollTop += 12
+  }
+
+  function handleJarDragEnd(jarId, event, info) {
+    setTimeout(() => { draggedRef.current = false }, 0)
+
+    const pointerX = event.clientX ?? info.point.x - window.scrollX
+    const pointerY = event.clientY ?? info.point.y - window.scrollY
+    const grids = [...(containerRef.current?.querySelectorAll('[data-shelf-grid]') || [])]
+    let nearestGrid = null
+
+    for (const grid of grids) {
+      const bounds = grid.getBoundingClientRect()
+      const distance = pointerY < bounds.top
+        ? bounds.top - pointerY
+        : pointerY > bounds.bottom
+          ? pointerY - bounds.bottom
+          : 0
+      if (!nearestGrid || distance < nearestGrid.distance) {
+        nearestGrid = { grid, bounds, distance }
+      }
+    }
+
+    if (!nearestGrid || nearestGrid.distance > 80) return
+
+    const { grid, bounds } = nearestGrid
+    const gap = Number.parseFloat(window.getComputedStyle(grid).columnGap) || 0
+    const columnWidth = (bounds.width - gap * (jarsPerRow - 1)) / jarsPerRow
+    if (columnWidth <= 0) return
+
+    const columnPitch = columnWidth + gap
+    const localX = Math.max(0, Math.min(bounds.width - 1, pointerX - bounds.left))
+    const columnIndex = Math.max(
+      0,
+      Math.min(jarsPerRow - 1, Math.floor(localX / columnPitch)),
+    )
+    const rowIndex = Number(grid.dataset.shelfRow)
+    reorderJars(jarId, rowIndex * jarsPerRow + columnIndex)
+  }
 
   function handleSaveThought(text, isLocked, unlockAt) {
     addThought({ text, jarId: writeJarId, isLocked, unlockAt })
     setWriteJarId(null); setOpenJarId(null)
   }
 
-  function handleRenameJar(jarId, newName) {
-    const stored = JSON.parse(localStorage.getItem('jot_jars') || '[]')
-    localStorage.setItem('jot_jars', JSON.stringify(stored.map(j => j.id===jarId ? {...j,name:newName} : j)))
-    window.location.reload()
+  function handleDeleteLockedThought(thoughtId) {
+    if (window.confirm('Delete this time capsule permanently? This cannot be undone.')) {
+      deleteThought(thoughtId)
+    }
   }
 
   function handleDeleteJar(jarId) {
     deleteJar(jarId)
-    const stored = JSON.parse(localStorage.getItem('jot_thoughts') || '[]')
-    localStorage.setItem('jot_thoughts', JSON.stringify(stored.filter(t => t.jarId !== jarId)))
+    deleteThoughtsInJar(jarId)
     if (openJarId === jarId) setOpenJarId(null)
-    window.location.reload()
+    if (viewThought?.jarId === jarId) setViewThought(null)
   }
 
   function handleChitDrop(point) {
@@ -380,11 +523,14 @@ export default function Home() {
 
   const openJar = jars.find(j => j.id === openJarId)
   const openJarThoughts = openJar
-    ? thoughts.filter(th => th.jarId === openJar.id).sort((a,b) => new Date(b.createdAt)-new Date(a.createdAt))
+    ? thoughts.filter(th => th.jarId === openJar.id).sort((a,b) => (
+      (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0)
+      || new Date(b.createdAt) - new Date(a.createdAt)
+    ))
     : []
 
   return (
-    <div style={{minHeight:'100vh',background:t.pageBg,display:'flex',flexDirection:'column',position:'relative',overflow:'hidden',transition:'background 0.4s ease'}}>
+    <div style={{height:'100vh',minHeight:'100vh',background:t.pageBg,display:'flex',flexDirection:'column',position:'relative',overflow:'hidden',transition:'background 0.4s ease'}}>
 
       {/* Ambient fire glow */}
       <div style={{position:'fixed',bottom:'120px',right:'20px',width:'160px',height:'160px',background:`radial-gradient(circle,${t.ambientFire} 0%,transparent 70%)`,pointerEvents:'none',zIndex:0}}/>
@@ -421,21 +567,25 @@ export default function Home() {
 
       {/* ── Hint ── */}
       <div style={{textAlign:'center',fontSize:'10px',color:t.hintText,letterSpacing:'0.06em',textTransform:'uppercase',padding:'8px 0 4px',flexShrink:0}}>
-        tap · hold for options · double-tap to write
+        drag to reorder · tap · hold for options · double-tap to write
       </div>
 
       {/* ── SHELF SYSTEM ── */}
-      <div ref={containerRef} style={{flex:1,overflowY:'auto',padding:'0 12px 108px',display:'flex',flexDirection:'column',gap:'0'}}>
+      <div ref={containerRef} style={{flex:1,minHeight:0,overflowY:'auto',padding:'0 12px 108px',display:'flex',flexDirection:'column',gap:'0'}}>
         {rows.map((rowJars, rowIdx) => (
           <Shelf
             key={`rack-${rowIdx}`}
             jars={rowJars}
+            rowIndex={rowIdx}
             t={t}
             dark={dark}
             openJarId={openJarId}
             onJarClick={handleJarClick}
             onJarDoubleClick={handleJarDoubleClick}
             onJarLongPress={handleJarLongPress}
+            onJarDragStart={handleJarDragStart}
+            onJarDrag={handleJarDrag}
+            onJarDragEnd={handleJarDragEnd}
             countFor={countFor}
           />
         ))}
@@ -485,17 +635,59 @@ export default function Home() {
                   return (
                     <motion.div key={thought.id} initial={{opacity:0,x:-10}} animate={{opacity:1,x:0}} transition={{delay:i*0.05}}
                       onClick={()=>!isLocked&&setViewThought(thought)}
-                      style={{background:t.chitBg,border:`1px solid ${isLocked?t.writeBtnBg+'44':t.chitBorder}`,borderRadius:'12px',padding:'14px 16px',cursor:isLocked?'default':'pointer',opacity:isLocked?0.75:1,backgroundImage:`repeating-linear-gradient(transparent,transparent 27px,${t.chitLines} 27px,${t.chitLines} 28px)`,backgroundSize:'100% 28px',transition:'background 0.3s'}}>
+                      style={{background:t.chitBg,border:`1px solid ${isLocked?t.writeBtnBg+'44':t.chitBorder}`,borderRadius:'12px',padding:'14px 16px',cursor:isLocked?'default':'pointer',opacity:isLocked?0.75:1,backgroundImage:`repeating-linear-gradient(transparent,transparent 27px,${t.chitLines} 27px,${t.chitLines} 28px)`,backgroundSize:'100% 28px',transition:'background 0.3s',display:'flex',alignItems:'center',gap:'12px'}}>
                       {isLocked ? (
-                        <div>
+                        <div style={{flex:1,minWidth:0}}>
                           <div style={{fontSize:'13px',color:t.writeBtnBg,fontWeight:500,marginBottom:'4px'}}>🔒 Time capsule</div>
                           <div style={{fontSize:'12px',color:t.panelMuted}}>Unlocks on {new Date(thought.unlockAt).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})}</div>
                         </div>
                       ) : (
-                        <>
+                        <div style={{flex:1,minWidth:0}}>
                           <div style={{fontSize:'14px',color:t.panelText,lineHeight:'28px',whiteSpace:'nowrap',overflow:'hidden',textOverflow:'ellipsis'}}>{thought.text}</div>
                           <div style={{fontSize:'11px',color:t.panelMuted,marginTop:'4px'}}>{new Date(thought.createdAt).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})}</div>
-                        </>
+                        </div>
+                      )}
+                      {!isLocked && (
+                        <div style={{display:'flex',flexShrink:0}}>
+                          <button
+                            type="button"
+                            aria-label={thought.pinned?'Unpin thought':'Pin thought'}
+                            title={thought.pinned?'Unpin thought':'Pin thought'}
+                            onClick={event=>{
+                              event.stopPropagation()
+                              updateThought(thought.id,{pinned:!thought.pinned})
+                            }}
+                            style={{background:'none',border:'none',cursor:'pointer',padding:'8px'}}
+                          >
+                            <Pin size={15} color={thought.pinned?t.writeBtnBg:t.panelMuted} fill={thought.pinned?t.writeBtnBg:'none'}/>
+                          </button>
+                          <button
+                            type="button"
+                            aria-label="Edit thought"
+                            title="Edit thought"
+                            onClick={event=>{
+                              event.stopPropagation()
+                              setEditThought(thought)
+                            }}
+                            style={{background:'none',border:'none',cursor:'pointer',padding:'8px',color:t.panelMuted}}
+                          >
+                            <Pencil size={15}/>
+                          </button>
+                        </div>
+                      )}
+                      {isLocked && (
+                        <button
+                          type="button"
+                          aria-label="Delete time capsule"
+                          title="Delete time capsule"
+                          onClick={event => {
+                            event.stopPropagation()
+                            handleDeleteLockedThought(thought.id)
+                          }}
+                          style={{background:'none',border:'none',color:t.panelMuted,cursor:'pointer',padding:'8px',flexShrink:0}}
+                        >
+                          <Trash2 size={16}/>
+                        </button>
                       )}
                     </motion.div>
                   )
@@ -513,7 +705,7 @@ export default function Home() {
         {viewThought && <ChitPaper thought={viewThought} jar={jars.find(j=>j.id===viewThought.jarId)} onDrop={handleChitDrop} onClose={()=>setViewThought(null)} t={t}/>}
       </AnimatePresence>
       <AnimatePresence>
-        {jarOptions && <JarOptionsModal jar={jarOptions} onRename={n=>handleRenameJar(jarOptions.id,n)} onDelete={()=>handleDeleteJar(jarOptions.id)} onClose={()=>setJarOptions(null)} t={t}/>}
+        {jarOptions && <JarOptionsModal jar={jarOptions} onUpdate={changes=>updateJar(jarOptions.id,changes)} onDelete={()=>handleDeleteJar(jarOptions.id)} onClose={()=>setJarOptions(null)} t={t}/>}
       </AnimatePresence>
       <AnimatePresence>
         {showThemePicker && <ThemePicker currentTheme={themeName} dark={dark} onSelect={selectTheme} onClose={()=>setShowThemePicker(false)} t={t}/>}
@@ -523,6 +715,19 @@ export default function Home() {
       </AnimatePresence>
       <AnimatePresence>
         {burning && <BurnOverlay onDone={()=>setBurning(false)}/>}
+      </AnimatePresence>
+      <AnimatePresence>
+        {editThought && (
+          <EditThoughtModal
+            thought={editThought}
+            t={t}
+            onClose={()=>setEditThought(null)}
+            onSave={text=>{
+              updateThought(editThought.id,{text,editedAt:new Date().toISOString()})
+              setEditThought(null)
+            }}
+          />
+        )}
       </AnimatePresence>
     </div>
   )

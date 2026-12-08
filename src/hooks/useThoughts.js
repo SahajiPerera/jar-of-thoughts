@@ -52,6 +52,14 @@ export function useThoughts() {
     save(thoughts.map(t => t.id === id ? { ...t, jarId: newJarId } : t))
   }
 
+  function updateThought(id, changes) {
+    save(thoughts.map(t => t.id === id ? { ...t, ...changes } : t))
+  }
+
+  function deleteThoughtsInJar(jarId) {
+    save(thoughts.filter(t => t.jarId !== jarId))
+  }
+
   function unlockDueThoughts() {
     const now = new Date()
     const updated = thoughts.map(t => {
@@ -82,6 +90,8 @@ export function useThoughts() {
     deleteThought,
     archiveThought,
     moveThought,
+    updateThought,
+    deleteThoughtsInJar,
     unlockDueThoughts,
     restoreFromArchive,
     deleteFromArchive,

@@ -1,0 +1,1889 @@
+{
+  "jars": [
+    {
+      "id": "sadness",
+      "name": "Heavy",
+      "emoji": "🌧",
+      "color": "#9ec5e8"
+    },
+    {
+      "id": "neutral",
+      "name": "life updates",
+      "emoji": "☁️",
+      "color": "#c8c8c8"
+    },
+    {
+      "id": "gratitude",
+      "name": "Gratitude",
+      "emoji": "🌻",
+      "color": "#f5cc7a"
+    },
+    {
+      "id": "unsent",
+      "name": "Unsent Words",
+      "emoji": "🔥",
+      "color": "#f0a890"
+    },
+    {
+      "name": "Calm",
+      "emoji": "🕊️",
+      "color": "#f4b8cb",
+      "id": "433123dc-770a-45b6-b3bf-56d8133f7bea"
+    },
+    {
+      "name": "Facts",
+      "emoji": "🫙",
+      "color": "#f4b8cb",
+      "id": "e4504c63-ec44-412c-b0b2-ad1dda6982d5"
+    },
+    {
+      "name": "Love",
+      "emoji": "💝",
+      "color": "#f0a890",
+      "id": "82ee6f66-4553-41e6-b617-6eabd0d02451"
+    },
+    {
+      "name": "New App features",
+      "emoji": "🌈",
+      "color": "#f4b8cb",
+      "id": "4c65f91f-1353-4c4c-8361-6fa0f64c0a2e"
+    },
+    {
+      "name": "Anger",
+      "emoji": "🔥",
+      "color": "#f0a890",
+      "id": "0c53e623-c746-4cbf-b3e3-1a86b7b9f887"
+    },
+    {
+      "name": "Sereinthea",
+      "emoji": "🍃",
+      "color": "#f0d8a8",
+      "id": "8bc87a9b-d1d0-40e5-88ac-1d58881c3389"
+    },
+    {
+      "name": "Q s tba",
+      "emoji": "🫙",
+      "color": "#f4b8cb",
+      "id": "e0231b3c-f33c-4cb7-8412-c6ba9042e117"
+    },
+    {
+      "name": "Bucket list",
+      "emoji": "🌸",
+      "color": "#f5cc7a",
+      "id": "de487622-8215-47b6-9736-5980cb3b54db"
+    },
+    {
+      "name": "Save",
+      "emoji": "✨",
+      "color": "#d8c8f0",
+      "id": "32f59705-e3e5-4633-a33b-5a5b0a38a8c2"
+    },
+    {
+      "name": "Story ideas",
+      "emoji": "🍀",
+      "color": "#a8d5a2",
+      "id": "999579c0-6f2a-43fa-9b07-e2e0229d9dae"
+    },
+    {
+      "name": "New song rec",
+      "emoji": "🦋",
+      "color": "#d8c8f0",
+      "id": "483e5281-3391-4b2e-b00d-b0f67f4cdf4d"
+    },
+    {
+      "name": "Life updates 2",
+      "emoji": "☁️",
+      "color": "#a8c8f0",
+      "id": "eead602c-f24c-4e4b-af61-c2ad807ce97d"
+    },
+    {
+      "name": "After finals",
+      "emoji": "💫",
+      "color": "#f0d8a8",
+      "id": "aa7a6c32-5eab-4d4a-bb9c-eff1678fdc43"
+    }
+  ],
+  "thoughts": [
+    {
+      "id": "797c116d-5bb5-467d-b97d-9448a8ad2557",
+      "text": "Time capsule deletes",
+      "jarId": "4c65f91f-1353-4c4c-8361-6fa0f64c0a2e",
+      "createdAt": "2026-06-25T06:21:40.606Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "83678e1e-1b6f-42bc-8eb6-c001273c64d1",
+      "text": "Onboarding screen",
+      "jarId": "4c65f91f-1353-4c4c-8361-6fa0f64c0a2e",
+      "createdAt": "2026-06-25T06:22:53.662Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "b7c93b75-50fc-4b0d-aad4-4f4a3b405fee",
+      "text": "Firestore+login+...",
+      "jarId": "4c65f91f-1353-4c4c-8361-6fa0f64c0a2e",
+      "createdAt": "2026-06-25T06:23:30.161Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "22a680f6-dc8c-40cb-b4cb-c245e3eeaae3",
+      "text": "Order jars",
+      "jarId": "4c65f91f-1353-4c4c-8361-6fa0f64c0a2e",
+      "createdAt": "2026-06-25T06:21:56.865Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "def16cd8-7d93-42f1-805f-505fd5385765",
+      "text": "Why did i fall for the wrong one? \n\n(It’s been a while I saw him, even from a pic, properly..I like when he dress like that.  I never saw that shirt of him. He has changed umm he is big I mean board shoulders ummm or is it his shirt? Idk)",
+      "jarId": "82ee6f66-4553-41e6-b617-6eabd0d02451",
+      "createdAt": "2026-06-25T16:16:32.608Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "49ad318d-64d0-43e7-b725-fdd55f837d97",
+      "text": "Some feelings are just meant to stay buried deep within your heart ❤️",
+      "jarId": "82ee6f66-4553-41e6-b617-6eabd0d02451",
+      "createdAt": "2026-06-25T16:17:25.155Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "f51813ac-e803-4217-b76d-88a697d1c477",
+      "text": "Pin thoughts",
+      "jarId": "4c65f91f-1353-4c4c-8361-6fa0f64c0a2e",
+      "createdAt": "2026-06-25T16:18:24.699Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "03b79f90-211a-4ce9-a651-3898bd2ce56e",
+      "text": "Edit thoughts",
+      "jarId": "4c65f91f-1353-4c4c-8361-6fa0f64c0a2e",
+      "createdAt": "2026-06-25T17:09:03.478Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "1a272448-4256-47f8-b2ae-801cd7d23c41",
+      "text": "Oops I just saw it! He was with his so called gf lol! He lied about it?\nAnyway imma say silent that's all I do",
+      "jarId": "82ee6f66-4553-41e6-b617-6eabd0d02451",
+      "createdAt": "2026-06-25T17:10:20.057Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "24cb696b-f32e-497f-8c9c-d4bbd846dc06",
+      "text": "I logged off from threads",
+      "jarId": "neutral",
+      "createdAt": "2026-06-25T17:11:39.164Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "2ba858d5-b41b-4439-aef2-09fd2a627587",
+      "text": "Edit emojis, add more",
+      "jarId": "4c65f91f-1353-4c4c-8361-6fa0f64c0a2e",
+      "createdAt": "2026-06-25T17:14:37.384Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "98908f2d-7f53-4a76-86ab-51e0c23cf31b",
+      "text": "Im having a fever rn \nPeriods!!!",
+      "jarId": "neutral",
+      "createdAt": "2026-06-25T17:19:04.706Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "ca040358-788b-4f3a-a7e9-203fbe08de0a",
+      "text": "Wtf brooooo aaaaaaaaa im so angry ppl are so cheap af. Why can't they just not be selfish for a while. It's so irritating bro the fuck. Jyst fucking be straight forward and fvking say it and be gone.fvk idk how these ppl live their life like ghis . Fvk u",
+      "jarId": "0c53e623-c746-4cbf-b3e3-1a86b7b9f887",
+      "createdAt": "2026-06-26T10:01:42.783Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "8555a27b-fec6-4145-b0ee-251e6bbfefd9",
+      "text": "Going back after opening one thought,without deleting or archive,it goes out from the app.not going to home screen",
+      "jarId": "4c65f91f-1353-4c4c-8361-6fa0f64c0a2e",
+      "createdAt": "2026-06-26T10:03:32.010Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "1c7c6587-c4a7-43ce-84c5-4e448f8bcc47",
+      "text": "I kinda miss that guy in the library .he dissappeared",
+      "jarId": "neutral",
+      "createdAt": "2026-06-26T15:50:27.329Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "23112ae5-1073-4c48-b0af-53ed579f2daa",
+      "text": "I miss maybe_someone_17 too",
+      "jarId": "neutral",
+      "createdAt": "2026-06-26T15:51:00.649Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "cd0b369e-9f7d-4433-9846-ddb8bb330027",
+      "text": "Edit jar colors",
+      "jarId": "4c65f91f-1353-4c4c-8361-6fa0f64c0a2e",
+      "createdAt": "2026-06-26T15:52:27.867Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "8b2e29a0-f3a0-4755-aa18-14a0941dbea6",
+      "text": "Per month stat",
+      "jarId": "4c65f91f-1353-4c4c-8361-6fa0f64c0a2e",
+      "createdAt": "2026-06-26T15:53:49.833Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "a0a5599b-2ba2-4529-8094-384b5c4d2f48",
+      "text": "Did u do some enchantment to me? This is NOT me. After all of the things happened I should never ebmven look back. I don’t. Really.  but occasionally I still feel the love or whatever feeling i have for you. What u did for me ?",
+      "jarId": "unsent",
+      "createdAt": "2026-06-26T18:49:18.367Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "fc344391-d066-41a8-b1a8-dbe549ca6c36",
+      "text": "Heart feels so tight and heavy 🫡",
+      "jarId": "sadness",
+      "createdAt": "2026-06-27T05:25:45.689Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "8955cae5-3e48-4541-ba3d-94989cea47c4",
+      "text": "The fever wasn't about the periods i realized",
+      "jarId": "neutral",
+      "createdAt": "2026-06-27T05:26:23.071Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "4058c321-e331-48ab-9dc3-60d3c4d6a57c",
+      "text": "Sometimes poetry drafts are just one word 🫠",
+      "jarId": "8bc87a9b-d1d0-40e5-88ac-1d58881c3389",
+      "createdAt": "2026-06-27T07:52:04.224Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "04394812-6359-46cd-bbce-b7cdc7b97799",
+      "text": "Some notifications are better left swiped away the moment they arrive💭Ignore them, and carry on with your life.\nPeace over everything🤍",
+      "jarId": "433123dc-770a-45b6-b3bf-56d8133f7bea",
+      "createdAt": "2026-06-27T07:55:00.496Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "c722843b-fe12-41e4-ae98-ca26b1e6db89",
+      "text": "Home directly access",
+      "jarId": "4c65f91f-1353-4c4c-8361-6fa0f64c0a2e",
+      "createdAt": "2026-06-27T07:55:50.509Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "8e35c87f-d174-4c91-bdbd-4a56384bdf43",
+      "text": "More colors essential",
+      "jarId": "4c65f91f-1353-4c4c-8361-6fa0f64c0a2e",
+      "createdAt": "2026-06-27T07:56:01.687Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "9c2dde6d-fec6-4979-931d-b5c01603eee5",
+      "text": "Brooooo 12 poem drafts !!!!!!!",
+      "jarId": "8bc87a9b-d1d0-40e5-88ac-1d58881c3389",
+      "createdAt": "2026-06-27T14:12:20.988Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "b35c562a-ad6c-4359-91e0-11b8f15c6d9e",
+      "text": "Mbti",
+      "jarId": "e0231b3c-f33c-4cb7-8412-c6ba9042e117",
+      "createdAt": "2026-06-28T13:05:10.731Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "3124b736-4829-4c23-96d1-b731162f2b7f",
+      "text": "Peace over everything 🤍",
+      "jarId": "e4504c63-ec44-412c-b0b2-ad1dda6982d5",
+      "createdAt": "2026-06-29T09:00:22.636Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "ae21ab08-1c71-4417-b1fa-82be07d6789c",
+      "text": "My frnd exactly felt like my crush ,with that attire...the crush I always don't like to mention ,but the one I felt a lot, had many memories, someone who understood me , appreciated me, the only one who reciprocated my feelings in a way but most impossible one to be true.. now that I think about it,it's been more than 3 years we finally met.. will we ever meet again? I felt very different when frnd appeared like that like uuurgghhhh",
+      "jarId": "82ee6f66-4553-41e6-b617-6eabd0d02451",
+      "createdAt": "2026-06-29T11:53:22.112Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "c8294cbd-f578-4c87-a0ae-3cc2a921a919",
+      "text": "That day, 3+ years ago, i went out from the gate and went along a bit, but again I felt like I wanted another glance, and came in. And walked around searching but didn't find.(anyway, i tried) there was this song that was repeating in my mindat that moment...I can't remember it now..aaaaa wht is itttttt..... nope.not coming to mind rn",
+      "jarId": "82ee6f66-4553-41e6-b617-6eabd0d02451",
+      "createdAt": "2026-06-29T11:58:55.295Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "4f7f6e80-8eb3-4685-9983-5c8f468798ac",
+      "text": "You think u can manipulate me ? I acted like that those days because I liked u and I wanted u, but now I do not want you. So do u still think I will let u fool me? Or make me a joke? Nope babe. Nope. Premium package (free) of you got expired ! forever. Plus your behavior-your actions, decision taking,reactions- are not my type obviously! (Not the physical behavior)\nDon't expect me to react to u anymore babe",
+      "jarId": "unsent",
+      "createdAt": "2026-06-29T12:11:42.408Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "b8ce69d3-0be5-4c44-aade-cfbe295334b9",
+      "text": "I feel sad about uni life.... I feel like i wanna spend more time even alone. I feel like i wasted 2 +years for no reason. If I tried someone else, I could have enjoyed more. I mean I love to have a uni love story. But now i can't even go there ali mean even alone. About frnds.. I hate them- 2 of them. Other 2, they have bfs..other one, idk why she is also not rally like my company.",
+      "jarId": "sadness",
+      "createdAt": "2026-06-29T12:19:07.156Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "aef84647-0681-4f1b-bc0d-d3d6e9fa9ca0",
+      "text": "Ezthara",
+      "jarId": "de487622-8215-47b6-9736-5980cb3b54db",
+      "createdAt": "2026-06-29T12:23:34.890Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "71a02d26-c2df-443b-899b-11976f80f190",
+      "text": "I miss tom too 🍦and his echoing",
+      "jarId": "neutral",
+      "createdAt": "2026-06-29T12:26:01.515Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "b8cfc7f6-6e5e-4977-aa27-d4746ec346e9",
+      "text": "I sometimes open instagram just to go and see wht he liked to make myself sad purposely",
+      "jarId": "sadness",
+      "createdAt": "2026-06-29T12:34:30.912Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "cf723244-2d4b-4267-a6a6-ced3a38aabcf",
+      "text": "Ppl tend to go back to their ex es . Specially if u felt them a lot. And if u felt u shouldn't start something new yet. So yeah..he may not have a gf or maybe no someone he like, but yeah yk wht imma say",
+      "jarId": "82ee6f66-4553-41e6-b617-6eabd0d02451",
+      "createdAt": "2026-06-29T16:39:41.036Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "601bdefd-6722-47f4-a483-373626c6081b",
+      "text": "4000",
+      "jarId": "32f59705-e3e5-4633-a33b-5a5b0a38a8c2",
+      "createdAt": "2026-07-01T07:28:50.268Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "921b6919-1939-4afe-a022-92e2404950b5",
+      "text": "The lil bro has changed :(",
+      "jarId": "neutral",
+      "createdAt": "2026-07-01T07:29:48.222Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "5104ff1e-a895-41e3-8019-7568eba42bed",
+      "text": "Oh now i feel good. Yesterday was crazy.i couldn't even get up from bed I mean couldn't even get the phone and text like so fvking weak. Yesterday before morning I vomited and Yesterday stomach was hurting too. Fever was already there from time to time.that is my always visitor yk",
+      "jarId": "neutral",
+      "createdAt": "2026-07-01T07:32:01.648Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "df008355-bf6e-44c6-bd6d-ccc77072fb18",
+      "text": "Let's see who or what reason will have the power to change my decision. Insta acc on hold decision i mean.",
+      "jarId": "neutral",
+      "createdAt": "2026-07-01T13:29:47.967Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "a31cb405-421e-4102-b8d3-bbed20c597d8",
+      "text": "Four business partners are meeting in person for the first time in a luxurious hotel suite arranged by their manager. Out of the four, two are the main characters.\n\nYears ago, they attended the same university but barely interacted. Now, after many years, they meet again in another country. The man doesn't recognize the woman because she has completely changed from the person she was during their university days.\n\nBack then, they never really spoke, but she was silently rejected by him. While he has long forgotten about her, she remembers everything.",
+      "jarId": "999579c0-6f2a-43fa-9b07-e2e0229d9dae",
+      "createdAt": "2026-07-03T09:27:11.322Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "18090420-1fe1-4ba4-9942-c8555ab19889",
+      "text": "Im glad it didn't work out. Lol. The reels🤌🏻 not my tupe bruh",
+      "jarId": "82ee6f66-4553-41e6-b617-6eabd0d02451",
+      "createdAt": "2026-07-03T18:57:00.855Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "804dedbe-5771-4bcd-b221-52693ce8419e",
+      "text": "I like the way he is too. But that's not what I expected from him. Specially not what I expect from my future husband umm from a serious relationship... the caring part,the real part, being u,responsibility,trust,understanding...nothing is there..just fun and easy going idk how to explain even",
+      "jarId": "82ee6f66-4553-41e6-b617-6eabd0d02451",
+      "createdAt": "2026-07-03T21:18:59.954Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "35ac8c4b-3776-403f-950f-775a90577d38",
+      "text": "I realized im jealous of some little aspects about him.",
+      "jarId": "82ee6f66-4553-41e6-b617-6eabd0d02451",
+      "createdAt": "2026-07-05T16:22:38.898Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "26d6a3a2-67ac-47fc-9465-ef52a104a8dc",
+      "text": "Y wht thnku 4 rejecting me without plying without my feelings",
+      "jarId": "82ee6f66-4553-41e6-b617-6eabd0d02451",
+      "createdAt": "2026-07-05T16:26:55.421Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "99120a6e-e964-4f4c-80d8-7b071b68eabd",
+      "text": "Wait did i mention how we both saw each and didn't give a fuck? Yeah that's wht happened ummm not in a raging way umm like so fuking neutral.  I like that way",
+      "jarId": "neutral",
+      "createdAt": "2026-07-06T08:22:59.689Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "7f312080-e2fe-4295-88ac-73217a37123e",
+      "text": "Sometimes it scares me how the small things I think about actually comes true all of a sudden!🤌🏻",
+      "jarId": "neutral",
+      "createdAt": "2026-07-06T08:27:54.012Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "c4823d18-dfe7-4933-a3ba-0d5efda96bdc",
+      "text": "Aaaaaaaaaa now why am I getting so shyyyyyyyyyyy i mean embarrassed it's not like he saw my story or anything ....but broooooooooo look the wqy I started the damn poem😫😫 brooooooooooooooooooooo \"will he never come to the library ever agian?\" Aaaaaaaaaaaa that's soooooooo aaaaa fuck",
+      "jarId": "neutral",
+      "createdAt": "2026-07-06T08:58:24.791Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "bfedea7d-d7d9-41aa-ba12-d62cc31a21ad",
+      "text": "Did I mention I went to the hospital yesterday and now I hve 5 fvking tablet packets for a week 😫",
+      "jarId": "neutral",
+      "createdAt": "2026-07-06T09:01:11.730Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "9129bff5-fcd0-4956-b441-5803f50936e6",
+      "text": "Ik imma feel this from this sem onwards. \nAnd this is how it begins.\nYeah feeling of being left out from the whole fvking frnd grp umm yeah in comp scie. So I hv to stay alone harder thiss time ryt",
+      "jarId": "sadness",
+      "createdAt": "2026-07-07T05:49:19.364Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "fa23ea90-8159-4bae-86ed-1cd9956793e1",
+      "text": "The medicine makes me feel like vomiting all the time ( only in the morning dose )",
+      "jarId": "neutral",
+      "createdAt": "2026-07-07T05:50:19.946Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "fbd7c41b-e2a7-46c7-8b36-5571f9ebf01f",
+      "text": "For too long notes..? Option? Pinch and make it small or something..so tht it won't accidentally get deleted or archived",
+      "jarId": "4c65f91f-1353-4c4c-8361-6fa0f64c0a2e",
+      "createdAt": "2026-07-07T17:48:22.348Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "421d884f-fca4-4d85-92bd-4d9d82cb0c29",
+      "text": "Thank you so so much<33\n- to the guy who wrote me a \"good luck\" on his notebook 🫠🩷 Good luck to you too 🍀 (cutest thing ever happened to me 😭😭)",
+      "jarId": "gratitude",
+      "createdAt": "2026-07-07T17:52:04.838Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "f13b953d-874c-4ca1-a9ae-d62437a2e428",
+      "text": "Goals printout",
+      "jarId": "de487622-8215-47b6-9736-5980cb3b54db",
+      "createdAt": "2026-07-09T10:35:13.860Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "fa0c3a62-71b4-40c7-842a-2587911345d2",
+      "text": "Saw someone like them near our scl today- was shocked-(not to mention saw someone another day in the past last dec or this jan in the bus too)",
+      "jarId": "82ee6f66-4553-41e6-b617-6eabd0d02451",
+      "createdAt": "2026-07-10T11:21:41.450Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "00f79a81-7263-49aa-8bd4-286b6d85f119",
+      "text": "There's one thing- like- only one side, one occasion that prevents someone from being 100% true and pure and kind and all.. like with this option they are heartless.\n\nAnd those moments makes them rethink the whole existence of them ,rather, other reminds them by telling that they don’t worth living and all..\n\nEveryday their goal is to correct this mistake but after heaing these..they stop for a moment and suddenly thinks ,isn't it just easy to be 100% unkind always not pure just bad and all .\nwhy tryna do all these",
+      "jarId": "sadness",
+      "createdAt": "2026-07-11T18:13:51.123Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "9e7499b6-6741-4236-b119-a8709b81fbc6",
+      "text": "The way she told that 🤌🏻 mockingly smiling signing others with eyes😬 bro u think it's something to joke around? If u talk about this without taking it personally,, see how inappropriate it is? Aren't yall adults? 🤷🏻‍♀️ depression is not something that age matters bro. She be like u so small and still stressed? Bro who even told ya im stressed? You assumed that part also by yourself.  Aren't u young too? Brooo don’t do that broo..ppl are different learn it be mature that's what adlting means. Or you want me to teach you that lol",
+      "jarId": "0c53e623-c746-4cbf-b3e3-1a86b7b9f887",
+      "createdAt": "2026-07-12T06:40:15.598Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "9332027f-a7f0-45b5-92da-926879c84ae2",
+      "text": "I hate when ppl hint bad things  and mock you infront of everyone broooojust be direct that's so fucking good than that",
+      "jarId": "0c53e623-c746-4cbf-b3e3-1a86b7b9f887",
+      "createdAt": "2026-07-12T06:41:18.207Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "23a08c75-336c-4a9f-a75b-fc57123e0d2f",
+      "text": "Why tf am I so fucking weird",
+      "jarId": "sadness",
+      "createdAt": "2026-07-12T06:44:49.954Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "93560f6d-8067-4bbe-9c6d-b8d51742a5d1",
+      "text": "Fuck u all you all we see it when i do it fuck u all again i remember every fucking tjing",
+      "jarId": "0c53e623-c746-4cbf-b3e3-1a86b7b9f887",
+      "createdAt": "2026-07-12T06:45:28.024Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "32623366-2a1a-4672-95c2-f473a25bf760",
+      "text": "Today morning bus song list was👌🏻 \nPem kavak liyuu nuba,mee nagaraya,purapooya hadata,mee prathama vadanthayai etc etc",
+      "jarId": "neutral",
+      "createdAt": "2026-07-13T03:09:23.257Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "4b155448-3a69-46fe-8fb2-2f3fbeb24aa1",
+      "text": "I feel irritated with rex sometimes 😬",
+      "jarId": "0c53e623-c746-4cbf-b3e3-1a86b7b9f887",
+      "createdAt": "2026-07-13T09:03:37.836Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "46c83c10-3183-4351-84c3-36670592f3d0",
+      "text": "Ubookpn",
+      "jarId": "0c53e623-c746-4cbf-b3e3-1a86b7b9f887",
+      "createdAt": "2026-07-13T09:04:02.047Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "f3c02216-3e58-4432-93de-084290dfdd43",
+      "text": "I hate frnds to lovrrs again",
+      "jarId": "82ee6f66-4553-41e6-b617-6eabd0d02451",
+      "createdAt": "2026-07-13T17:20:50.273Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "57bddf0e-b9ca-4318-9642-0e400bab419c",
+      "text": "Outta league \nApplied for both but different way",
+      "jarId": "82ee6f66-4553-41e6-b617-6eabd0d02451",
+      "createdAt": "2026-07-13T17:23:04.963Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "ab6faede-ac4f-4eef-852b-9d64aa42bed9",
+      "text": "When u randomly realize that u love him, still love him, but you don't really want him in ur life !",
+      "jarId": "82ee6f66-4553-41e6-b617-6eabd0d02451",
+      "createdAt": "2026-07-16T11:35:22.046Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "24390c92-332d-4dd7-975d-fe27b00c35fd",
+      "text": "Ppl don't really like to hear thr truth tbh🤷🏻‍♀️",
+      "jarId": "e4504c63-ec44-412c-b0b2-ad1dda6982d5",
+      "createdAt": "2026-07-16T12:10:00.426Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "0e08b27d-47ad-4985-9243-c3e7caa5a880",
+      "text": "Someone who tries to understand you, even when you're a weirdo, and tries to understand your soul instead of judging you from the outside, considering ur pov too>>>>>>>>>>",
+      "jarId": "82ee6f66-4553-41e6-b617-6eabd0d02451",
+      "createdAt": "2026-07-19T13:16:44.235Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "c23c6000-311c-4562-b8e6-b8c89e87e388",
+      "text": "Idk how but everyday something Or other reminds me hoe he is not the one. How he hurts me just because he is careless or idk wht .whatevr",
+      "jarId": "82ee6f66-4553-41e6-b617-6eabd0d02451",
+      "createdAt": "2026-07-19T13:26:35.876Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "a693de96-326d-4c9a-a596-c2556f9a482b",
+      "text": "Does my type guy in my batch really hve gf cause why is he kinda giving signs umm like not really but kinda reacting to my moments",
+      "jarId": "neutral",
+      "createdAt": "2026-07-19T13:28:07.053Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "f87dd4e5-73f3-483b-b98c-09307ccc1fa8",
+      "text": "Ah yeah yesterday 689 song list was so calm",
+      "jarId": "neutral",
+      "createdAt": "2026-07-19T13:29:33.319Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "f57b220c-ad44-4d3b-b3ec-e70aef1fcf6d",
+      "text": "+2000\n(4000+2000=6000)",
+      "jarId": "32f59705-e3e5-4633-a33b-5a5b0a38a8c2",
+      "createdAt": "2026-07-20T05:31:30.773Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "91958666-efc2-402a-84db-fe40accca8a7",
+      "text": "Ngl that guy is handsome bro... he sits infront of me all the time but I saw him clearly only today qhen he wasn't infrontof me. Btw im dumb i took off the main plug and after tht why tf I asked for him and the other bro to take their ones off bro main switch already off fuck they should have think im dumb aaarghhh stresss anyway back to the main point...HE IS SO HANDSOME FU K Why tf he flirted with me the other day? Bruhhhh  imeannn im not pretty tht much😫 btw he was the reason I asked rex to teach how to flirt too..anyway HE IS HANDOME !",
+      "jarId": "neutral",
+      "createdAt": "2026-07-21T13:02:07.204Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "54303295-f7e7-4741-9262-3f27b3a16e1b",
+      "text": "That guy I've been ignoring(not really 😏)is so handsome yall.. I saw him clearly today😫HANDSOME PERIOD 🫠",
+      "jarId": "neutral",
+      "createdAt": "2026-07-21T13:04:57.139Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "5c4c6e15-7e07-492d-ae78-a1d2400c7fb1",
+      "text": "Queen and poet",
+      "jarId": "483e5281-3391-4b2e-b00d-b0f67f4cdf4d",
+      "createdAt": "2026-07-22T06:52:31.315Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "a9f126ed-28e8-4292-8784-ecfec258622b",
+      "text": "I remember things honey ☝🏻",
+      "jarId": "e4504c63-ec44-412c-b0b2-ad1dda6982d5",
+      "createdAt": "2026-07-22T07:50:04.715Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "f2e8f21c-d0b2-4f73-b2ab-9b75c583ad4c",
+      "text": "Im fuking angry rn due to many fucking reasons fuck you all",
+      "jarId": "0c53e623-c746-4cbf-b3e3-1a86b7b9f887",
+      "createdAt": "2026-07-22T14:01:39.335Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "cb218d1a-6ed3-462e-bf4f-67cdb38d9fd9",
+      "text": "Aaa that eye contact 😭😫🫠 aaaaaaaaaa i can't 😭😭😭😭😭😭😭😭😭😭\nYeah tht handsome guy..",
+      "jarId": "neutral",
+      "createdAt": "2026-07-23T05:06:32.652Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "9c6ae3ec-f042-4872-9308-99bc7e550e40",
+      "text": "Self respect is also important. After tolerating more than twice,  I value my self respect keeping kindness and thinking from their pov aside for a while",
+      "jarId": "e4504c63-ec44-412c-b0b2-ad1dda6982d5",
+      "createdAt": "2026-07-23T16:26:40.569Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "2fcf6c7a-1661-4796-8df7-4b4ddc52b15d",
+      "text": "Yk wht that's so unfair to keep it a secret from is. I cried a lot today. Like bruhh we didn't even said good bye for the last time.why hide from me? I love him a lot. Why hide he died 😢🥺😬😬 i can't even ........ aaaaaaa howwwwww yall mislead me I hatethat! The moment I heard the news before feeling sad i felt mad for not even letting me know!!! Fuck! Anyway I still can't believe he died 😬😬 ik even he didn't at that time, by now he would probably be gone..still....the way he died🥺🥺🥺🥺🥺🥺when i imagine it from my mind i can't control my tears broo wtf☹️☹️☹️☹️and me getting to know it now?????? This is the craziest shit.",
+      "jarId": "neutral",
+      "createdAt": "2026-07-23T16:40:16.787Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "ee600e1d-6c20-4df4-adb9-8bae5358aa1a",
+      "text": "Yk wht that's so unfair to keep it a secret from is. I cried a lot today. Like bruhh we didn't even said good bye for the last time.why hide from me? I love him a lot. Why hide he died 😢🥺😬😬 i can't even ........ aaaaaaa howwwwww yall mislead me I hatethat! The moment I heard the news before feeling sad i felt mad for not even letting me know!!! Fuck! Anyway I still can't believe he died 😬😬 ik even he didn't at that time, by now he would probably be gone..still....the way he died🥺🥺🥺🥺🥺🥺when i imagine it from my mind i can't control my tears broo wtf☹️☹️☹️☹️and me getting to know it now?????? This is the craziest shit.",
+      "jarId": "sadness",
+      "createdAt": "2026-07-23T16:40:22.363Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "23bcf3a7-5da1-4ac8-a803-40410b7980d7",
+      "text": "Yk that feeling when something so big happened,  something so fvking sad..and u hve no one to share it with..not even just mentioning it ,not even in a joking way or just n a updating way like I did before..",
+      "jarId": "sadness",
+      "createdAt": "2026-07-23T16:44:17.956Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "81939280-b90d-47cf-9894-717205929166",
+      "text": "Idk wht these 2 frnds are doing 🤷🏻‍♀️🤷🏻‍♀️ sitting around me. Anyway, I think the one next to me noticed my reaction when the handsome one did something.. I mean.. usual .. btw they know how to do it.  But not the other guy. The handsome one kinda ykw I mean..",
+      "jarId": "neutral",
+      "createdAt": "2026-07-24T09:34:23.536Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "efa425ec-818f-454f-9fd4-9663f603ba15",
+      "text": "\"Usual\" but from my side (accidentally but who cares)😏",
+      "jarId": "neutral",
+      "createdAt": "2026-07-24T13:31:51.124Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "ded195cc-8a81-4921-8d9d-ee510b455769",
+      "text": "Again I say bro is handsome! While I was in a call he passed me by and bruhhhh🤌🏻\nBro drinks water to glance at me 😏 i think he noticed my book..the lap handler or is it because Idgf, he shook his head twice? Im crazy to go from other side today 😪",
+      "jarId": "neutral",
+      "createdAt": "2026-07-24T13:36:04.059Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "430d8da9-465f-494f-83d1-bf7a7729c7b7",
+      "text": "Anyway, I couldn’t control the smile at the bus. That handsome bro's frnd smiled mocking way and I controlled my smile somehow... no actually after a while Iooked at phone and smiled. Anyway im sure they still don’t know whts going inside my mind. Tbh the handsome guy is attractive.",
+      "jarId": "neutral",
+      "createdAt": "2026-07-24T13:38:43.160Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "69eafcca-68f0-4b94-83be-8bde9a7675af",
+      "text": "It's all true.. he never knew me.. I was just being delulu. Everything was coincidences... I get it all now..",
+      "jarId": "82ee6f66-4553-41e6-b617-6eabd0d02451",
+      "createdAt": "2026-07-25T14:42:25.874Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "3c27cab2-f2bc-4f7c-aa59-2e17b77f27b4",
+      "text": "The voices... it's not about the reality anymore. Im 100% sure about it",
+      "jarId": "sadness",
+      "createdAt": "2026-07-25T14:44:11.617Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "1211f53c-9f45-491f-b89c-843f6ac6350f",
+      "text": "Spiderman wuth no gwen",
+      "jarId": "483e5281-3391-4b2e-b00d-b0f67f4cdf4d",
+      "createdAt": "2026-07-29T01:15:20.033Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "b27d78ed-4336-4e55-a3df-115d6ce3aae0",
+      "text": "There's light that never goes out",
+      "jarId": "483e5281-3391-4b2e-b00d-b0f67f4cdf4d",
+      "createdAt": "2026-07-29T01:17:58.162Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "6c223ff0-e602-4bbe-b559-e9e060815a68",
+      "text": "Today I sat next to a guy in the bus..his hair was so cuteeeeee...I was tired af and while sleeping (just resting,eyes closed)I leaned a bit to him. I checked whether it was uncomfortable to him too..I mean I went afar after a while giving some space and he came closer and I realized nothing ws uncomfortable...bro couldn't really stay still..Anyway one time I opened my eyes and keep going like tht without closing them again I catched him glancing me...Anyway he is chubby too..a comfortable kinda person..that's why I decided to lean a bit too.. also reminded me of a bit of Aiden. Not the sighing part..HE IS CUTE! That's all !",
+      "jarId": "eead602c-f24c-4e4b-af61-c2ad807ce97d",
+      "createdAt": "2026-07-30T13:57:37.153Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "babf09c1-49f7-46e5-92bc-3953c33e072f",
+      "text": "Idk eht happened suddenly but i feel like im trapped sgsin from every possible way",
+      "jarId": "eead602c-f24c-4e4b-af61-c2ad807ce97d",
+      "createdAt": "2026-08-02T10:34:40.681Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "1c74b0ed-8134-45db-8ff7-81cc000badcb",
+      "text": "-2000(6000-2000=4000)",
+      "jarId": "32f59705-e3e5-4633-a33b-5a5b0a38a8c2",
+      "createdAt": "2026-08-02T15:59:19.201Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "10de6dac-5c2b-473b-9b93-a6985981a03a",
+      "text": "I panicked than I thought",
+      "jarId": "eead602c-f24c-4e4b-af61-c2ad807ce97d",
+      "createdAt": "2026-08-05T14:30:42.281Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "09948788-c43a-4ada-87af-6b64afac009c",
+      "text": "Saw him today after 6 months. He didn't see me. Yeah that's it",
+      "jarId": "82ee6f66-4553-41e6-b617-6eabd0d02451",
+      "createdAt": "2026-08-08T13:24:40.884Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "193ae793-16a2-4bdb-b25b-fc38adb5f057",
+      "text": "My heart aches both of the sides",
+      "jarId": "sadness",
+      "createdAt": "2026-08-08T16:02:42.980Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "204e701c-6536-4865-aa8b-153958f75385",
+      "text": "Call me when you hear this",
+      "jarId": "483e5281-3391-4b2e-b00d-b0f67f4cdf4d",
+      "createdAt": "2026-08-11T01:57:53.157Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "188bc6b7-9a86-4ddc-931a-63c13322ee4d",
+      "text": "5500",
+      "jarId": "32f59705-e3e5-4633-a33b-5a5b0a38a8c2",
+      "createdAt": "2026-08-11T01:58:23.320Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "51d9fadc-ead5-428e-b3c3-ffbac00e6870",
+      "text": "I wish I had known some things earlier in life. 😕",
+      "jarId": "e4504c63-ec44-412c-b0b2-ad1dda6982d5",
+      "createdAt": "2026-08-14T13:00:41.746Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "c1f3c193-9e40-4f94-975e-8d2cbbadcd52",
+      "text": "Haur treatment",
+      "jarId": "de487622-8215-47b6-9736-5980cb3b54db",
+      "createdAt": "2026-08-19T01:25:03.286Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "64e0f71a-7c6a-4358-ba2c-ee3e250b330b",
+      "text": "Well...wht i miss now huh guurrlllllll btw u only hv tomorrow",
+      "jarId": "eead602c-f24c-4e4b-af61-c2ad807ce97d",
+      "createdAt": "2026-08-19T03:41:23.279Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "a60af9ec-708c-4683-bcf7-92fe1395e8ca",
+      "text": "Im sosad with no reason (there is a reason but a reason I shouldn't feel sad 😭😭)",
+      "jarId": "eead602c-f24c-4e4b-af61-c2ad807ce97d",
+      "createdAt": "2026-08-20T13:48:20.735Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "f6d13cf2-77a2-4243-ae9e-d4d2a4961efd",
+      "text": "I hate love",
+      "jarId": "82ee6f66-4553-41e6-b617-6eabd0d02451",
+      "createdAt": "2026-08-22T11:06:07.206Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "98640b9a-6942-4137-a048-f8b5e0b66ee3",
+      "text": "I hate that sh*t called \"love\"",
+      "jarId": "e4504c63-ec44-412c-b0b2-ad1dda6982d5",
+      "createdAt": "2026-08-22T11:07:32.897Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "57f506ce-82e1-4cc0-82a9-ab1e43c3a06c",
+      "text": "Yesterday I was sad and had to talk to rex too. I wrote a poem too. I don’t know wht happened suddenly. It started Wednesday(19) and 20th it continued in tiny.i just ignored.  yesterday I realized wht it actually was.but still I can't believe it.",
+      "jarId": "eead602c-f24c-4e4b-af61-c2ad807ce97d",
+      "createdAt": "2026-08-22T11:12:47.889Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "7511a2af-cf5b-4889-b5b0-1df71c4e6936",
+      "text": "Remebering all fvking thing just to cry and forget it all again 🤌🏻 at least i slept it away! Proud!",
+      "jarId": "eead602c-f24c-4e4b-af61-c2ad807ce97d",
+      "createdAt": "2026-08-22T12:58:00.341Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "e18d98e9-24f0-413f-a793-4d3c3b380531",
+      "text": "Thisus,pls don’t hate me. I don’t hate you too.",
+      "jarId": "unsent",
+      "createdAt": "2026-08-23T02:45:21.008Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "22f5b681-e5b4-4e40-981a-b0e8f05c2e80",
+      "text": "Lemme be me tf u mean ? Hinting? Dramatic? Whatever it's upto me bruh",
+      "jarId": "0c53e623-c746-4cbf-b3e3-1a86b7b9f887",
+      "createdAt": "2026-08-28T14:57:27.813Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "59c4b882-01b6-4b52-bf22-d69618780f7f",
+      "text": "Ans yeah talking behind ik u do idgaf lol.",
+      "jarId": "0c53e623-c746-4cbf-b3e3-1a86b7b9f887",
+      "createdAt": "2026-08-28T14:57:58.012Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "26d0d469-6adb-4c45-a56e-06a460fdead3",
+      "text": "Yall just imagining me saying things yall tell",
+      "jarId": "0c53e623-c746-4cbf-b3e3-1a86b7b9f887",
+      "createdAt": "2026-08-28T14:58:27.327Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "3313d019-161a-4634-adc7-160e8493ff0a",
+      "text": "Why tf I even thought those kinda frnds even try to understand me",
+      "jarId": "0c53e623-c746-4cbf-b3e3-1a86b7b9f887",
+      "createdAt": "2026-08-28T15:53:29.022Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "0df92bac-25a1-4ed3-9bc2-1653b02b8842",
+      "text": "Aaaa i can't concentrate",
+      "jarId": "eead602c-f24c-4e4b-af61-c2ad807ce97d",
+      "createdAt": "2026-09-09T09:11:41.419Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "7cb3b636-1095-4710-aed4-9acea1cc7f87",
+      "text": "Why tf am I giggling now",
+      "jarId": "82ee6f66-4553-41e6-b617-6eabd0d02451",
+      "createdAt": "2026-09-11T04:58:01.742Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "aac7af05-88f2-4343-a96f-f1c527501de2",
+      "text": "Concentrate pls",
+      "jarId": "eead602c-f24c-4e4b-af61-c2ad807ce97d",
+      "createdAt": "2026-09-11T04:58:42.128Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "7aabc46f-5961-4b3c-a60c-529c6bf2ba05",
+      "text": "I wanna cry",
+      "jarId": "eead602c-f24c-4e4b-af61-c2ad807ce97d",
+      "createdAt": "2026-09-12T11:08:59.532Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "52b906af-356a-4ca2-8fb3-1fefacfb770c",
+      "text": "I fvked up today's exam",
+      "jarId": "eead602c-f24c-4e4b-af61-c2ad807ce97d",
+      "createdAt": "2026-09-12T11:09:21.026Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "382c1fd4-a3f1-42b4-b065-44aa1497db5e",
+      "text": "That's crazy",
+      "jarId": "eead602c-f24c-4e4b-af61-c2ad807ce97d",
+      "createdAt": "2026-09-12T11:09:36.924Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "158a89f4-2567-456b-8ace-0daf14832c35",
+      "text": "Anehhh i wanted to it  better i mean i could have if i had time 😭😭😭😭😭😭😭😭😭😭",
+      "jarId": "eead602c-f24c-4e4b-af61-c2ad807ce97d",
+      "createdAt": "2026-09-12T11:10:22.326Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "d0d3094a-c082-4d11-a2e4-b5084bcf4c71",
+      "text": "The handsome guy who vanished is back !",
+      "jarId": "eead602c-f24c-4e4b-af61-c2ad807ce97d",
+      "createdAt": "2026-09-15T06:33:06.902Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "77e3bcda-7d4a-4b53-af50-95dcec8ea0c6",
+      "text": "Earlier at that time  when I liked him and wanted him, when I see a girl related thing with him I get jealous +sad . But now I don't  feel jealous even tho some parts of me still likes him maybe because i don't want him.",
+      "jarId": "82ee6f66-4553-41e6-b617-6eabd0d02451",
+      "createdAt": "2026-09-09T09:15:33.312Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "c8b9f022-eddf-4911-9b2f-e1588f3a9d42",
+      "text": "Hi",
+      "jarId": "neutral",
+      "createdAt": "2026-09-15T08:23:52.184Z",
+      "isLocked": true,
+      "unlockAt": "2026-10-15T08:23:52.173Z"
+    },
+    {
+      "id": "139f2103-b17b-4c92-a07c-5526917563ea",
+      "text": "Well.. im sad :( the handsome guy is flirting with other girls (-_-)/~~~",
+      "jarId": "eead602c-f24c-4e4b-af61-c2ad807ce97d",
+      "createdAt": "2026-09-18T06:26:17.149Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "83544ead-6f82-4475-af63-2e41f690c401",
+      "text": "Mt heartuuuuuuu(ToT)",
+      "jarId": "eead602c-f24c-4e4b-af61-c2ad807ce97d",
+      "createdAt": "2026-09-18T06:27:26.300Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "d10c8766-cd43-4e1c-aeb3-264e3f6ff608",
+      "text": "Oky bro lost me",
+      "jarId": "eead602c-f24c-4e4b-af61-c2ad807ce97d",
+      "createdAt": "2026-09-18T10:03:00.076Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "7039f485-b510-47fb-a162-98f4881d4c1d",
+      "text": "It's been a while that im not being myself",
+      "jarId": "eead602c-f24c-4e4b-af61-c2ad807ce97d",
+      "createdAt": "2026-09-22T08:10:46.906Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "a7352227-749b-4e80-ba51-52e1d11bcc55",
+      "text": "Idk why but both rex and tom are ignoring me. Rex do from time to time,busy with girl and all. Tom normally doesn't do tht. Idk why",
+      "jarId": "eead602c-f24c-4e4b-af61-c2ad807ce97d",
+      "createdAt": "2026-09-22T15:29:48.559Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "c1137374-3276-49c6-9bf2-6b0caf708cb8",
+      "text": "Boys really need only one thing from a girl! love,a gf! What about being frnds with a girl? Brooo why",
+      "jarId": "e4504c63-ec44-412c-b0b2-ad1dda6982d5",
+      "createdAt": "2026-09-22T15:32:59.903Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "05ad9c09-3905-4d67-9c47-8fcae981600d",
+      "text": "I've changed :-( wtf is wrong with me",
+      "jarId": "eead602c-f24c-4e4b-af61-c2ad807ce97d",
+      "createdAt": "2026-09-23T03:19:30.913Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "783424b5-b565-44c2-8a7a-097028e154af",
+      "text": "Drafts almost completed",
+      "jarId": "8bc87a9b-d1d0-40e5-88ac-1d58881c3389",
+      "createdAt": "2026-09-23T03:21:21.204Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "ed37d3f5-b2e1-46c0-9409-970ce5d4122f",
+      "text": "Sudden thoughts quick upload and later u can add to jars",
+      "jarId": "4c65f91f-1353-4c4c-8361-6fa0f64c0a2e",
+      "createdAt": "2026-09-23T03:24:24.649Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "2beb63cd-3a03-4315-99aa-e2c480f2b807",
+      "text": "First first, we need to buy a pen for the the tab, then we'll make a video where I'm right in the writing in the not pad in the tablet. And then we make that video ,edit with the voice.that is for the video section. and it does not change  what I'm doing already.  Continue that on the post section.",
+      "jarId": "8bc87a9b-d1d0-40e5-88ac-1d58881c3389",
+      "createdAt": "2026-09-23T05:28:37.244Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "384b2650-d350-48a8-9be8-04e9bfec05df",
+      "text": "And I also have an idea I mean, I had the idea of  just typing it while screen record on. the thoughts, just the thoughts I use. the thoughts like I used to write in my thread account",
+      "jarId": "8bc87a9b-d1d0-40e5-88ac-1d58881c3389",
+      "createdAt": "2026-09-23T05:30:04.486Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "2a87780d-822a-4d96-a520-baa395b91c10",
+      "text": "Bro sat on the perfect seat 😏i remember the flirting with the girl other day tho😒",
+      "jarId": "eead602c-f24c-4e4b-af61-c2ad807ce97d",
+      "createdAt": "2026-09-24T04:11:51.752Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "ab0cb59f-79e1-4a8e-a80d-3edfe2b71bd8",
+      "text": "After seeing him, I cannot tell he is younger!!! Aaaaaaa I should learn how to appear older I meannnn",
+      "jarId": "eead602c-f24c-4e4b-af61-c2ad807ce97d",
+      "createdAt": "2026-09-24T05:05:08.570Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "31b77d7c-7c1d-4326-bcf8-6b93fd77fd0d",
+      "text": "Everytime imma almost looked bro start looking at every girl but me. Like- telling me he is not interested",
+      "jarId": "eead602c-f24c-4e4b-af61-c2ad807ce97d",
+      "createdAt": "2026-09-24T06:36:57.418Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "7ca5a9cf-db04-4a8e-9f90-3c3d5736f209",
+      "text": "Wait did i mention that he is handsome he isssss i stile some glances todayyyyyy",
+      "jarId": "eead602c-f24c-4e4b-af61-c2ad807ce97d",
+      "createdAt": "2026-09-25T17:15:54.570Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "ffedea66-076e-42d6-9e3a-1c29aa39d6fc",
+      "text": "I normally stay out of problems as possible. But look like I ran into one recently. Imma stop ig broooooo crazyyyyyyy",
+      "jarId": "eead602c-f24c-4e4b-af61-c2ad807ce97d",
+      "createdAt": "2026-09-26T15:08:23.361Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "9c3d8154-4ad5-4d91-b577-188b6ff75842",
+      "text": "I should start hating him ,simply because he showed me that he does too. not because I wanna stop liking him. That wull also eventually happen.",
+      "jarId": "82ee6f66-4553-41e6-b617-6eabd0d02451",
+      "createdAt": "2026-09-28T05:40:59.298Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "24da13e0-c956-444b-b8d3-a353dde81653",
+      "text": "Bro the things ive being writing here in love jar is so crazy and messed up lol lol lol",
+      "jarId": "82ee6f66-4553-41e6-b617-6eabd0d02451",
+      "createdAt": "2026-09-28T05:45:52.249Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "5842d776-d5ab-4d3e-aff9-6ce44f8f73ef",
+      "text": "0",
+      "jarId": "32f59705-e3e5-4633-a33b-5a5b0a38a8c2",
+      "createdAt": "2026-09-28T10:15:39.927Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "f11b4be2-d81e-48f7-b191-b7a6f4e73791",
+      "text": "Now he is not the person i remember.",
+      "jarId": "82ee6f66-4553-41e6-b617-6eabd0d02451",
+      "createdAt": "2026-09-29T09:22:04.088Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "bfde98d3-0995-4d42-97a3-1588ebbd041e",
+      "text": "Im glad thse are 'unsent' lol",
+      "jarId": "unsent",
+      "createdAt": "2026-09-29T10:37:08.102Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "f6e8b20c-a11c-4936-8765-504eb19bfbc2",
+      "text": "I don’t wanna   bruhhhhh😂",
+      "jarId": "82ee6f66-4553-41e6-b617-6eabd0d02451",
+      "createdAt": "2026-09-30T12:39:15.811Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "b579598d-9250-4d13-8dd1-19d431a43ca3",
+      "text": "Add pics",
+      "jarId": "4c65f91f-1353-4c4c-8361-6fa0f64c0a2e",
+      "createdAt": "2026-09-30T13:28:35.212Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "fdbe4711-fda6-445d-8aa1-e900d66923b4",
+      "text": "Add voice",
+      "jarId": "4c65f91f-1353-4c4c-8361-6fa0f64c0a2e",
+      "createdAt": "2026-09-30T13:29:04.706Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "c5d1f27b-909c-4efe-9ae1-3f80e7fc109f",
+      "text": "I learned 2 things .\n\n1. I should not be too frndly  when talking to a stranger. (Frndly+shy+nervous is a no)\nAdd some elegance. \n\n2. My goals. Path. Yeah I have one but I felt like it's a no.",
+      "jarId": "e4504c63-ec44-412c-b0b2-ad1dda6982d5",
+      "createdAt": "2026-10-01T14:13:48.102Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "c427805b-9d9f-46c2-822d-2626725a4368",
+      "text": "Bro today wore the same green color I also have. Anyway I looked at him suddenly when he was staring my side. Maybe he mistook tht glance as a frown,he kinda ignored me after tht. his nervousness stopped too.bro did studoes seriously. Bro went to eat early. 12.50😏 and whole in was standing near washroom bro went back. Anyway I was distracted with phone and last time I smiled to the phone bro stood up and went home !!",
+      "jarId": "eead602c-f24c-4e4b-af61-c2ad807ce97d",
+      "createdAt": "2026-10-01T14:17:57.517Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "32eaeb56-ce0b-4e4b-be3e-485db8076bde",
+      "text": "Let's see wht bro gonna do tomorrow..btw bro looks kinda small with that type of clothes. Oh saw him learning something bout circuits",
+      "jarId": "eead602c-f24c-4e4b-af61-c2ad807ce97d",
+      "createdAt": "2026-10-01T14:19:37.952Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "55217439-5a80-4e42-bcf8-ec40add5831c",
+      "text": "Suddenly it remembered i need money",
+      "jarId": "eead602c-f24c-4e4b-af61-c2ad807ce97d",
+      "createdAt": "2026-10-02T04:26:23.441Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "1978c6fb-addb-4553-9e59-b93709fb3737",
+      "text": "Btw the handsome guy is absent",
+      "jarId": "eead602c-f24c-4e4b-af61-c2ad807ce97d",
+      "createdAt": "2026-10-02T04:26:43.888Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "56a3ce08-608e-46d3-977b-63e7251a6e07",
+      "text": "Also book review my own review",
+      "jarId": "8bc87a9b-d1d0-40e5-88ac-1d58881c3389",
+      "createdAt": "2026-10-02T04:27:31.761Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "662637b3-2369-487e-a7c6-62bd22ff1a86",
+      "text": "Recently when I go infront of the mirror i felt  that my little self would be so grateful and proud of me who i am today . And my Futsal also will think the same ryt? Wait so my future self is there encouraging me ryt? Glad I have myself!! Grateful!",
+      "jarId": "gratitude",
+      "createdAt": "2026-10-02T04:31:30.874Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "dd5be8c9-65cc-46f8-8b4d-bab9c1661e40",
+      "text": "Loading time is too much when u open the app",
+      "jarId": "4c65f91f-1353-4c4c-8361-6fa0f64c0a2e",
+      "createdAt": "2026-10-02T18:30:02.617Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "1371a6b0-5959-4f96-8b71-dac6fcd8af68",
+      "text": "Touch pen, fragrance candle, phone holder",
+      "jarId": "de487622-8215-47b6-9736-5980cb3b54db",
+      "createdAt": "2026-10-02T18:31:02.899Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "47918ce7-dbe7-4e13-be81-e54727a0fc0c",
+      "text": "Search jars by name, inside jar search by keyword",
+      "jarId": "4c65f91f-1353-4c4c-8361-6fa0f64c0a2e",
+      "createdAt": "2026-10-02T18:32:01.106Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "690e210b-f76e-4594-8c60-201002c166d9",
+      "text": "Yesterday 2005 bro talked to me again. Bro waited till I come at 6 and bro was caught following me around during lunch too",
+      "jarId": "eead602c-f24c-4e4b-af61-c2ad807ce97d",
+      "createdAt": "2026-10-07T01:26:36.356Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "41a43c2d-abd7-4e15-abfb-0f213746d819",
+      "text": "Well... 😫😫❤️❤️hahsishisjsbssnjsjskkk",
+      "jarId": "eead602c-f24c-4e4b-af61-c2ad807ce97d",
+      "createdAt": "2026-10-08T04:25:48.677Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "9e7d8bb7-e235-4acb-ba47-c45bfeddcb99",
+      "text": ":(( can't see",
+      "jarId": "eead602c-f24c-4e4b-af61-c2ad807ce97d",
+      "createdAt": "2026-10-08T04:26:07.654Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "8429752f-f33c-484d-b1cf-82ea2c2ad744",
+      "text": "Yk wht He had been there!!I DIDN'T SE!!AAAAAAAAAA SO UNFAIR!!!!!!!! I SAW HIM ONLY WHEN HE WAS GOING HOME, WHEN I WAS STUDYING DOWNSTAIRS I!!!!!!FUCK",
+      "jarId": "eead602c-f24c-4e4b-af61-c2ad807ce97d",
+      "createdAt": "2026-10-09T11:55:24.217Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "2aba6f90-d4d4-4d49-8a93-930f717bc689",
+      "text": "Aaaaaaa",
+      "jarId": "eead602c-f24c-4e4b-af61-c2ad807ce97d",
+      "createdAt": "2026-10-11T02:04:34.204Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "4cc12675-02d6-4fca-8520-f8898c32e95f",
+      "text": "Im so dumb . I have been exaggerating a atomic crush way too much. Just an attraction",
+      "jarId": "eead602c-f24c-4e4b-af61-c2ad807ce97d",
+      "createdAt": "2026-10-11T03:43:29.420Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "de3bf85b-88a5-4895-b0ec-27f4295afb89",
+      "text": "Blouse sleeved",
+      "jarId": "de487622-8215-47b6-9736-5980cb3b54db",
+      "createdAt": "2026-10-12T02:44:32.444Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "7effb646-c26c-4c4e-9c7c-5fe64d607796",
+      "text": "Backpack",
+      "jarId": "de487622-8215-47b6-9736-5980cb3b54db",
+      "createdAt": "2026-10-12T02:45:05.493Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "398262f4-7300-4a3b-8813-ba261dc7c3c3",
+      "text": "Done button when done only for the jars I choose",
+      "jarId": "4c65f91f-1353-4c4c-8361-6fa0f64c0a2e",
+      "createdAt": "2026-10-12T02:47:54.633Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "f0874d03-0ada-45bc-8991-8a56ae02212c",
+      "text": "Folders (same jar it is from)inside archive",
+      "jarId": "4c65f91f-1353-4c4c-8361-6fa0f64c0a2e",
+      "createdAt": "2026-10-12T02:48:41.476Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "527149f3-ddab-4d95-a19a-cbf60975a3e9",
+      "text": "Sereinthea new ideas",
+      "jarId": "aa7a6c32-5eab-4d4a-bb9c-eff1678fdc43",
+      "createdAt": "2026-10-12T02:50:55.118Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "cb6165e0-72d5-411e-a428-5abf4b748e23",
+      "text": "This app update",
+      "jarId": "aa7a6c32-5eab-4d4a-bb9c-eff1678fdc43",
+      "createdAt": "2026-10-12T02:51:09.112Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "094a2e78-f12c-48ba-8efc-e2a01d7ecb7e",
+      "text": "Linked in update",
+      "jarId": "aa7a6c32-5eab-4d4a-bb9c-eff1678fdc43",
+      "createdAt": "2026-10-12T02:51:17.667Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "e62ee679-f11f-4ce4-9977-7ca8d0070103",
+      "text": "Seek a part time",
+      "jarId": "aa7a6c32-5eab-4d4a-bb9c-eff1678fdc43",
+      "createdAt": "2026-10-12T02:51:26.249Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "970cc197-f675-44f7-9ba6-4d6f33518622",
+      "text": "Other dayouts",
+      "jarId": "aa7a6c32-5eab-4d4a-bb9c-eff1678fdc43",
+      "createdAt": "2026-10-12T02:51:59.052Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "9659c698-17b5-4641-9bc3-d62d2cc5862d",
+      "text": "Real post template",
+      "jarId": "8bc87a9b-d1d0-40e5-88ac-1d58881c3389",
+      "createdAt": "2026-10-12T02:54:57.627Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "09e4a20e-f293-421d-a82f-c318ef3e531c",
+      "text": "Im grateful for whatever good thing happend to me so far. Even very tiny details,  im grateful.",
+      "jarId": "gratitude",
+      "createdAt": "2026-10-12T02:56:23.976Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "0ee3f03b-203b-44d2-b1f0-5f35aa854058",
+      "text": "Im getting angry too much rn wtf is wrong with u",
+      "jarId": "0c53e623-c746-4cbf-b3e3-1a86b7b9f887",
+      "createdAt": "2026-10-12T05:14:45.106Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "3888155c-dd1d-43cb-9464-77665d1a60ab",
+      "text": "For the 2629894901898 th time bro is so eww eww eewwwww hope it ends here . .",
+      "jarId": "eead602c-f24c-4e4b-af61-c2ad807ce97d",
+      "createdAt": "2026-10-12T05:19:09.505Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "0d62a325-327a-4610-abda-3e9bd5611e42",
+      "text": "Well...it hurts",
+      "jarId": "eead602c-f24c-4e4b-af61-c2ad807ce97d",
+      "createdAt": "2026-10-13T03:13:25.566Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "99ae4489-1745-4668-97b7-afc25663f36f",
+      "text": "Well...no need for tearrs here oky? Well I guess it  is just the fact me thinking \"finally something mutual \" going wrong",
+      "jarId": "eead602c-f24c-4e4b-af61-c2ad807ce97d",
+      "createdAt": "2026-10-13T03:16:09.216Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "453ceca9-1421-4dea-8e1c-c275ca5489a1",
+      "text": "thank you for at least making sure my heart can still feel the pain.at least you reminded me that I'm still capable of feeling something.",
+      "jarId": "eead602c-f24c-4e4b-af61-c2ad807ce97d",
+      "createdAt": "2026-10-13T03:36:25.515Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "0ecfb46f-028a-4f8c-83ad-8fc98314ec95",
+      "text": "Wait why i didn't mention yesterday 's eye contact!!! I felt that enery of a power couple. I never experienced it.  A serious stare , so sudden, hidden nervousness-Both me and him , a planned coincidence, just a split second,  still it's not a glance ,we stare, dive deep into ur eyes...,kinda arrogant, no breaking tht arrogance just for ya vibe.. ahhh that energy...... power couple ahhhh energy jaaakakkskskshdkdjsj",
+      "jarId": "eead602c-f24c-4e4b-af61-c2ad807ce97d",
+      "createdAt": "2026-10-14T12:42:10.802Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "ad0ff793-4c82-4d66-b772-33d87c5109c1",
+      "text": "Drag a note from one bar to another jar",
+      "jarId": "4c65f91f-1353-4c4c-8361-6fa0f64c0a2e",
+      "createdAt": "2026-10-14T12:46:25.049Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "02b4a8f9-fe5b-456e-8215-95ea6bb0b088",
+      "text": "Jar activities per month. Like this jar is used the most this month..likewise sorting jar vise activities per month",
+      "jarId": "4c65f91f-1353-4c4c-8361-6fa0f64c0a2e",
+      "createdAt": "2026-10-14T12:48:31.911Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "76d779bc-4797-4443-a977-7eaad6f28e88",
+      "text": "The feeling of u r all alone, like completely alone, left out , no one gaf about u, literally alone af..that feeling is so carzy..no one is there not a friend not fam no lover not even a pet not even stranger, never seen,just nothing...I mean it happened so suddenly .. not like I had ppl earlier, but there was a sense of not alone somehow..that sense is gone completely.  I love being with myself but this feeling...it makes me down a bit",
+      "jarId": "sadness",
+      "createdAt": "2026-10-14T13:26:44.346Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "ba3ae5cf-69e7-454b-8f9f-7b5d2fccbcad",
+      "text": "Handsome is absent today. Anyway yesterday he was there.. beo can now recognize me even by the sound of my footsteps. I noticed more than once he looks sideway qhen im about to pass him. He now sits afar but still iykyk...I rhino he mistook that glance that day..Anyway.. the cutest thing was.....",
+      "jarId": "eead602c-f24c-4e4b-af61-c2ad807ce97d",
+      "createdAt": "2026-10-16T10:56:56.576Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "8564480c-427e-4f14-8435-5cde3ba6a3b6",
+      "text": "Soo the cutest thing was..... before he leave he stand up and do his his things wondering here and there , and i also took my chnce to steal some glances and when he was about to leave he looked at me for a while until I look back and until our eyes meet.............like bidding farewell.... oh I forgot one moment, when he came back he stared again aaaaaaa i was doing something but our eyes met 🥹",
+      "jarId": "eead602c-f24c-4e4b-af61-c2ad807ce97d",
+      "createdAt": "2026-10-16T11:01:24.330Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "6ba9d0be-3b48-4395-abd9-3591d67c2a07",
+      "text": "Is there exist something called \neye-contact-ship ? Cause im experiencing that lately with someone 😭❤️",
+      "jarId": "eead602c-f24c-4e4b-af61-c2ad807ce97d",
+      "createdAt": "2026-10-16T11:03:09.391Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "88b4f45c-5262-4d91-ae0b-4a25ae1a7a21",
+      "text": "Tech name",
+      "jarId": "aa7a6c32-5eab-4d4a-bb9c-eff1678fdc43",
+      "createdAt": "2026-10-19T02:53:39.903Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "029ae848-f3a1-46aa-b222-9d2d92f20675",
+      "text": "Ohhhh i forgot to mention, he came yesterday;late. That was seeing him after Sunday. Oh yes! He was there on sunday too..Sunday nothing special.  Yesterday ummmm just both tryna make eye contact which is so cute.. he is soooooo handsome.. is he wearing my blouse color purposely? That one blouse...maybe i should wear it again. No farewell eye contact:( maybe my glare qas too sharp for him to look ummalmpst eye contact when he stood up to go... he is tall bit small. His height is what makes hom look not small",
+      "jarId": "eead602c-f24c-4e4b-af61-c2ad807ce97d",
+      "createdAt": "2026-10-23T02:13:55.711Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "7d8da76b-f21d-46d9-8425-5c769a71c6ca",
+      "text": "Animation concept",
+      "jarId": "8bc87a9b-d1d0-40e5-88ac-1d58881c3389",
+      "createdAt": "2026-10-27T09:30:31.427Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "4944b076-bed2-43d5-9b8e-9128696a8dcf",
+      "text": "Website for Sereinthea",
+      "jarId": "8bc87a9b-d1d0-40e5-88ac-1d58881c3389",
+      "createdAt": "2026-10-29T02:48:19.832Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "b6bf80d3-c135-4937-ac0b-4bc01fef08d6",
+      "text": "Add #Sereinthea for every post",
+      "jarId": "8bc87a9b-d1d0-40e5-88ac-1d58881c3389",
+      "createdAt": "2026-10-29T02:48:44.200Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "0e8c5f5a-52d7-467a-8b6f-1454f4e16445",
+      "text": "Girlllllll don’t blushhhhhh😫😫😫",
+      "jarId": "eead602c-f24c-4e4b-af61-c2ad807ce97d",
+      "createdAt": "2026-10-30T04:31:10.384Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "9ad43c1e-9798-4433-892f-987a570fcbc2",
+      "text": "He has a gf pls girl maybe more ..so pls control urself",
+      "jarId": "eead602c-f24c-4e4b-af61-c2ad807ce97d",
+      "createdAt": "2026-10-30T04:58:54.956Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "19e592fd-718f-4d0b-9cca-95e6e460087f",
+      "text": "I feel peaceful",
+      "jarId": "433123dc-770a-45b6-b3bf-56d8133f7bea",
+      "createdAt": "2026-11-03T05:08:01.077Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "091db1a6-2392-4a8d-90fe-767ec826e891",
+      "text": "Anger jar is very interesting to read when im not angry lol 🫴🏻",
+      "jarId": "0c53e623-c746-4cbf-b3e3-1a86b7b9f887",
+      "createdAt": "2026-11-05T19:46:02.555Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "8501ed37-0148-4235-8fbb-10ed3c967a7a",
+      "text": "My traumatic imagination story. Caring,small cute actions , attempts, following   oh the hack , ..like why not turn my trauma to a story?",
+      "jarId": "999579c0-6f2a-43fa-9b07-e2e0229d9dae",
+      "createdAt": "2026-11-07T05:07:33.667Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "c59b2c96-6ab7-4ab7-a77b-96eff4ee45f1",
+      "text": "\"She's beautiful!\"(not ugly)\nSilence \n😂",
+      "jarId": "82ee6f66-4553-41e6-b617-6eabd0d02451",
+      "createdAt": "2026-11-09T14:43:59.923Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "6bdc9e30-a380-4188-90f5-769b11af5836",
+      "text": "\" she still likes him, paw ane\"\n😂🫴🏻",
+      "jarId": "82ee6f66-4553-41e6-b617-6eabd0d02451",
+      "createdAt": "2026-11-09T14:44:46.878Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "3ce6c5d1-5542-45f0-9c71-43c03b1fc646",
+      "text": "When did I die? I don’t know . Why did i die? I have no clue. Or , Maybe too many clues",
+      "jarId": "999579c0-6f2a-43fa-9b07-e2e0229d9dae",
+      "createdAt": "2026-11-14T10:17:59.335Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "62c8a890-f8e9-4a3e-a3bf-27d1e4810e67",
+      "text": "Is my death the reason that i feel something is wrong with me?",
+      "jarId": "999579c0-6f2a-43fa-9b07-e2e0229d9dae",
+      "createdAt": "2026-11-14T10:19:03.126Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "f2f7c5c8-3d1f-4090-96c5-8f2eac35f928",
+      "text": "My study method",
+      "jarId": "aa7a6c32-5eab-4d4a-bb9c-eff1678fdc43",
+      "createdAt": "2026-11-15T00:27:05.387Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "9b04b4b6-8edb-4c67-acbf-d14321773ce9",
+      "text": "Cv update",
+      "jarId": "aa7a6c32-5eab-4d4a-bb9c-eff1678fdc43",
+      "createdAt": "2026-11-16T06:06:56.391Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "d41ff1c9-f90c-4bd4-81b9-9e7c3b783365",
+      "text": "Research",
+      "jarId": "aa7a6c32-5eab-4d4a-bb9c-eff1678fdc43",
+      "createdAt": "2026-11-16T06:07:04.194Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "f6d96d12-655e-4870-a330-85a915bde21b",
+      "text": "Specs",
+      "jarId": "aa7a6c32-5eab-4d4a-bb9c-eff1678fdc43",
+      "createdAt": "2026-11-16T06:36:22.903Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "024a4f31-dc7d-447e-bc0e-a66e94d6c4ee",
+      "text": "Filling",
+      "jarId": "aa7a6c32-5eab-4d4a-bb9c-eff1678fdc43",
+      "createdAt": "2026-11-16T07:49:27.564Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "97a4952c-a1a3-4313-9f7e-788084618183",
+      "text": "Git hub change",
+      "jarId": "aa7a6c32-5eab-4d4a-bb9c-eff1678fdc43",
+      "createdAt": "2026-11-19T09:27:43.715Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "21c6ae87-1104-4df0-97b2-5641991be801",
+      "text": "Chose my dp\nReal acc his\nUnfollow?\nGenz so fr?vibe w me?",
+      "jarId": "e0231b3c-f33c-4cb7-8412-c6ba9042e117",
+      "createdAt": "2026-11-21T01:19:28.124Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "f798cf86-4f89-4ccb-9d0f-0faaa6a8bfa3",
+      "text": "Yellow guy no on",
+      "jarId": "e0231b3c-f33c-4cb7-8412-c6ba9042e117",
+      "createdAt": "2026-11-21T02:37:42.404Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "7e6872bc-1a84-4207-8761-794b342698d3",
+      "text": "My 1yr notr",
+      "jarId": "e0231b3c-f33c-4cb7-8412-c6ba9042e117",
+      "createdAt": "2026-11-21T02:37:52.882Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "f4da76ae-85c2-4e14-be97-51772838cfad",
+      "text": "Grad story",
+      "jarId": "e0231b3c-f33c-4cb7-8412-c6ba9042e117",
+      "createdAt": "2026-11-21T03:54:43.101Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "b3b12e45-a41a-4996-8598-b87800b45e8b",
+      "text": "My sectet,hos scl gurl",
+      "jarId": "e0231b3c-f33c-4cb7-8412-c6ba9042e117",
+      "createdAt": "2026-11-24T05:18:54.282Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "8948c4f2-3dde-4c6f-ba6c-f88634e3035c",
+      "text": "Teach",
+      "jarId": "e0231b3c-f33c-4cb7-8412-c6ba9042e117",
+      "createdAt": "2026-11-24T05:19:06.156Z",
+      "isLocked": false,
+      "unlockAt": null
+    }
+  ],
+  "archive": [
+    {
+      "id": "70d81561-78b7-4008-991d-31e08b21a749",
+      "text": "I was in the library today doing intern work oky then i sent an email to uni research thing and i went out for a while. When i came back i saw that the mail got the reply already askingme to a meeting(UNEXPECTED) I wasn't even prepared for a meeting!! I was stressed af, somehow i asked for an online meeting. And when i came back a boy has came and was sitting next to me.i ws nervous with that uni tjing.i stopped intern work too for the research thing..i got medicine too likewise i did my work but so fast . Ithink my nervousness was shown .I also asked that boy to use his plug to charge my phone and we did our things. And thenn when he was leaving, i thanked him for the plug and thenn i was thinking how kind and not uncomfortable he was and i felt he was behind me standing. Thenn he showed me a notebookkkk and he had written \"good luck\" on itttttt for meeee... i was kinda shocked plus was stressed somehow i managed to say thank you!!! That was cute af😫😫😫 after he went i realized he had also placed my bag on the chair , which was on the floor🫠Cutest thing ever happened to meeee. Straight out from a book🫠🫠💗💗💗",
+      "jarId": "neutral",
+      "createdAt": "2026-07-07T17:46:34.548Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "cf5e046d-6dcf-47b5-975d-e8cdcc43c60b",
+      "text": "Broooooo what the actual fuck?!\n\nLike I be writing a whole ass poem outta nowhere just because I felt like and als he appears after decades! \n\nIm talking about the guy in the library. Yeah wrote something and posted it on ig story and went to eat.. then came back and even when climbing the stairs I was thinking about how he is my type but how he is not my type too because of age. And bro like pure coincidence and I looked at someone accidentally and he was him- no specs but him.near the door.\n\nAnyways it's obvious ig. Umm yeah kinda hurt umm very very slightly. But yeah",
+      "jarId": "neutral",
+      "createdAt": "2026-07-06T08:20:30.211Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "21d55f8c-e7c8-4358-beb6-8d8585daa844",
+      "text": "Tempered",
+      "jarId": "de487622-8215-47b6-9736-5980cb3b54db",
+      "createdAt": "2026-07-09T08:53:05.147Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "2b742a05-1128-414b-a7ce-d2e78c415814",
+      "text": "Yk wht i suddenly miss him. After writing poems on wall and hearing his name almost near my ears",
+      "jarId": "eead602c-f24c-4e4b-af61-c2ad807ce97d",
+      "createdAt": "2026-09-26T15:16:07.004Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "d74d8acd-b48e-4bd4-943e-d4e061c8f3bd",
+      "text": "Phone cover",
+      "jarId": "de487622-8215-47b6-9736-5980cb3b54db",
+      "createdAt": "2026-07-09T08:52:52.904Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "40e52b34-a5f5-4d15-94e9-998fc4b3a3f0",
+      "text": "Umbrella",
+      "jarId": "de487622-8215-47b6-9736-5980cb3b54db",
+      "createdAt": "2026-07-09T08:52:42.190Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "8516fdc0-086a-4fa9-ab8c-72042e6a5d5c",
+      "text": "Intern viva prep",
+      "jarId": "aa7a6c32-5eab-4d4a-bb9c-eff1678fdc43",
+      "createdAt": "2026-11-08T04:07:00.223Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "344c8ba2-98fb-49ed-afb0-89d8a8794b13",
+      "text": "Ngl story",
+      "jarId": "e0231b3c-f33c-4cb7-8412-c6ba9042e117",
+      "createdAt": "2026-06-29T08:59:06.329Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "b55b611a-d5f5-4452-9fe4-311a5e608a9d",
+      "text": "How to flirt",
+      "jarId": "e0231b3c-f33c-4cb7-8412-c6ba9042e117",
+      "createdAt": "2026-07-10T09:34:39.581Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "3191d77f-9b9a-4758-b7c8-59df97019a0c",
+      "text": "Yusad bday gift",
+      "jarId": "e0231b3c-f33c-4cb7-8412-c6ba9042e117",
+      "createdAt": "2026-07-10T09:34:50.657Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "301fc577-18b1-41d0-bb2b-269c2361ef0f",
+      "text": "Bdy c",
+      "jarId": "e0231b3c-f33c-4cb7-8412-c6ba9042e117",
+      "createdAt": "2026-11-21T01:27:12.152Z",
+      "isLocked": false,
+      "unlockAt": null
+    },
+    {
+      "id": "4be59f5d-3e5e-4f6c-83db-857c2eca5251",
+      "text": "Lecturer",
+      "jarId": "e0231b3c-f33c-4cb7-8412-c6ba9042e117",
+      "createdAt": "2026-11-21T05:57:03.260Z",
+      "isLocked": false,
+      "unlockAt": null
+    }
+  ],
+  "theme": "sage",
+  "dark": "true",
+  "exportedAt": "2026-12-04T02:48:27.597Z"
+}

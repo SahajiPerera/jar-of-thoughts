@@ -18,7 +18,8 @@ A warm, personal emotional keepsake app where you write thoughts on digital pape
 ### Jars
 - 7 default jars: Love ❤️, Life 🌿, Sadness 🌧, Neutral ☁️, Dreams ✨, Gratitude 🌻, Unsent Words 🔥
 - Add custom jars with your own name, emoji, and colour
-- Rename or delete any jar (long-press on mobile, right-click on desktop)
+- Edit a jar's name, emoji, or colour, or delete it (long-press on mobile, right-click on desktop)
+- Choose from an expanded set of emojis and colours when creating a jar
 - Handwritten label on each jar showing its name
 
 ### Thoughts
@@ -26,11 +27,15 @@ A warm, personal emotional keepsake app where you write thoughts on digital pape
 - Relative time display ("Written 8 months ago")
 - Time capsule locking: lock a thought for 1 month / 3 months / 6 months / 1 year
 - Locked thoughts show as sealed in the jar until the date arrives
+- Delete a locked time capsule before its unlock date
 - Move thoughts between jars
+- Pin thoughts to keep them at the top of their jar
+- Edit thoughts after writing them
 - Archive instead of delete
 
 ### Shelf System
 - Responsive rack layout: jars automatically reflow into shelf rows based on screen width
+- Drag jars to snap them into shelf positions; occupied positions swap, lower shelves auto-scroll into view, and the layout is saved on this device
 - Desktop: more jars per shelf row; Mobile: fewer, more rows
 - Smooth reflow animation when screen resizes or new jars are added
 - Scrollable shelves with fire + archive bar fixed at the bottom

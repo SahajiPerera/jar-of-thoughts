@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 
 const DEFAULT_JARS = [
   { id: 'love', name: 'Love', emoji: '❤️', color: '#f4b8cb' },
@@ -10,27 +10,85 @@ const DEFAULT_JARS = [
   { id: 'unsent', name: 'Unsent Words', emoji: '🔥', color: '#f0a890' },
 ]
 
+function normalizePositions(jars) {
+  const usedPositions = new Set()
+  const normalized = jars.map(jar => ({ ...jar }))
+  const jarsNeedingPositions = []
+
+  normalized.forEach(jar => {
+    const position = jar.shelfPosition
+    if (Number.isInteger(position) && position >= 0 && !usedPositions.has(position)) {
+      usedPositions.add(position)
+    } else {
+      jarsNeedingPositions.push(jar)
+    }
+  })
+
+  let nextPosition = 0
+  jarsNeedingPositions.forEach(jar => {
+    while (usedPositions.has(nextPosition)) nextPosition += 1
+    jar.shelfPosition = nextPosition
+    usedPositions.add(nextPosition)
+  })
+
+  return normalized
+}
+
 function loadJars() {
   const stored = localStorage.getItem('jot_jars')
-  if (stored) return JSON.parse(stored)
-  localStorage.setItem('jot_jars', JSON.stringify(DEFAULT_JARS))
-  return DEFAULT_JARS
+  const jars = stored ? JSON.parse(stored) : DEFAULT_JARS
+  const normalized = normalizePositions(jars)
+
+  if (!stored || normalized.some((jar, index) => jar.shelfPosition !== jars[index]?.shelfPosition)) {
+    localStorage.setItem('jot_jars', JSON.stringify(normalized))
+  }
+
+  return normalized
 }
 
 export function useJars() {
   const [jars, setJars] = useState(() => loadJars())
 
+  useEffect(() => {
+    localStorage.setItem('jot_jars', JSON.stringify(jars))
+  }, [jars])
+
   function addJar(jar) {
-    const updated = [...jars, { ...jar, id: crypto.randomUUID() }]
-    setJars(updated)
-    localStorage.setItem('jot_jars', JSON.stringify(updated))
+    setJars(previous => {
+      const occupiedPositions = new Set(previous.map(j => j.shelfPosition))
+      let shelfPosition = 0
+      while (occupiedPositions.has(shelfPosition)) shelfPosition += 1
+      return [...previous, { ...jar, id: crypto.randomUUID(), shelfPosition }]
+    })
   }
 
   function deleteJar(id) {
-    const updated = jars.filter(j => j.id !== id)
-    setJars(updated)
-    localStorage.setItem('jot_jars', JSON.stringify(updated))
+    setJars(previous => previous.filter(j => j.id !== id))
   }
 
-  return { jars, addJar, deleteJar }
+  function updateJar(id, changes) {
+    setJars(previous => previous.map(jar => (
+      jar.id === id ? { ...jar, ...changes } : jar
+    )))
+  }
+
+  function reorderJars(id, targetPosition) {
+    if (!Number.isInteger(targetPosition) || targetPosition < 0) return
+
+    setJars(previous => {
+      const movedJar = previous.find(j => j.id === id)
+      if (!movedJar || movedJar.shelfPosition === targetPosition) return previous
+
+      const displacedJar = previous.find(j => j.shelfPosition === targetPosition)
+      return previous.map(jar => {
+        if (jar.id === id) return { ...jar, shelfPosition: targetPosition }
+        if (displacedJar && jar.id === displacedJar.id) {
+          return { ...jar, shelfPosition: movedJar.shelfPosition }
+        }
+        return jar
+      })
+    })
+  }
+
+  return { jars, addJar, deleteJar, reorderJars, updateJar }
 }

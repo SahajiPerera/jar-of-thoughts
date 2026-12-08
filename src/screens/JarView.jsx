@@ -1,6 +1,6 @@
 import { useParams, useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { ArrowLeft, Shuffle, Lock } from 'lucide-react'
+import { ArrowLeft, Shuffle, Trash2 } from 'lucide-react'
 import dayjs from 'dayjs'
 import relativeTime from 'dayjs/plugin/relativeTime'
 import { useJars } from '../hooks/useJars'
@@ -12,7 +12,7 @@ export default function JarView() {
   const { jarId } = useParams()
   const navigate = useNavigate()
   const { jars } = useJars()
-  const { thoughts } = useThoughts()
+  const { thoughts, deleteThought } = useThoughts()
 
   const jar = jars.find(j => j.id === jarId)
   const jarThoughts = thoughts
@@ -24,6 +24,12 @@ export default function JarView() {
     if (!unlocked.length) return
     const random = unlocked[Math.floor(Math.random() * unlocked.length)]
     navigate(`/chit/${random.id}`)
+  }
+
+  function handleDeleteLockedThought(thoughtId) {
+    if (window.confirm('Delete this time capsule permanently? This cannot be undone.')) {
+      deleteThought(thoughtId)
+    }
   }
 
   if (!jar) return (
@@ -179,6 +185,20 @@ export default function JarView() {
 
             {!thought.isLocked && (
               <div style={{ color: 'var(--muted)', fontSize: '16px' }}>›</div>
+            )}
+            {thought.isLocked && (
+              <button
+                type="button"
+                aria-label="Delete time capsule"
+                title="Delete time capsule"
+                onClick={event => {
+                  event.stopPropagation()
+                  handleDeleteLockedThought(thought.id)
+                }}
+                style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--muted)', padding: '8px', flexShrink: 0 }}
+              >
+                <Trash2 size={16} />
+              </button>
             )}
           </motion.div>
         ))}
