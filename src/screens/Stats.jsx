@@ -8,6 +8,8 @@ import { Capacitor } from '@capacitor/core'
 import { useJars } from '../hooks/useJars'
 import { useThoughts } from '../hooks/useThoughts'
 import { useTheme } from '../hooks/useTheme'
+import { useAuth } from '../hooks/useAuth'
+import { useData } from '../hooks/useData'
 import AppHeader from '../components/AppHeader'
 
 function SectionTitle({ children, color }) {
@@ -86,9 +88,14 @@ export default function Stats() {
   const navigate = useNavigate()
   const { jars } = useJars()
   const { thoughts, archive } = useThoughts()
+  const { user, logOut } = useAuth()
+  const { importAll } = useData()
   const c = useTheme()
   const fileInputRef = useRef(null)
   const [importDone, setImportDone] = useState(false)
+  const [importing, setImporting] = useState(false)
+  const [loggingOut, setLoggingOut] = useState(false)
+  const [monthOffset, setMonthOffset] = useState(0)
 
   async function handleExport() {
     const backup = {
@@ -136,34 +143,44 @@ export default function Stats() {
     }
   }
 
-  function handleImportFile(e) {
+  async function handleImportFile(e) {
     const file = e.target.files[0]
     if (!file) return
-    const reader = new FileReader()
-    reader.onload = () => {
-      try {
-        const data = JSON.parse(reader.result)
-        if (!Array.isArray(data.jars) || !Array.isArray(data.thoughts)) {
-          alert('That file doesn\'t look like a Jar of Thoughts backup.')
-          return
-        }
-        const ok = window.confirm('This will replace all your current jars and thoughts with the contents of this backup. Continue?')
-        if (!ok) return
-
-        localStorage.setItem('jot_jars', JSON.stringify(data.jars))
-        localStorage.setItem('jot_thoughts', JSON.stringify(data.thoughts))
-        localStorage.setItem('jot_archive', JSON.stringify(data.archive || []))
-        if (data.theme) localStorage.setItem('jot_theme', data.theme)
-        if (data.dark) localStorage.setItem('jot_dark', data.dark)
-
-        setImportDone(true)
-        setTimeout(() => window.location.reload(), 800)
-      } catch {
-        alert('Could not read that file — make sure it\'s an unmodified backup .json file.')
+    try {
+      const data = JSON.parse(await file.text())
+      if (!Array.isArray(data.jars) || !Array.isArray(data.thoughts)) {
+        throw new Error('That file does not look like a Jar of Thoughts backup.')
       }
+      const ok = window.confirm('This will replace all current jars, thoughts, and archive entries with this backup. Continue?')
+      if (!ok) return
+
+      setImporting(true)
+      await importAll({
+        jars: data.jars,
+        thoughts: data.thoughts,
+        archive: data.archive || [],
+      })
+      if (data.theme) localStorage.setItem('jot_theme', data.theme)
+      if (data.dark !== undefined && data.dark !== null) localStorage.setItem('jot_dark', data.dark)
+      setImportDone(true)
+    } catch (error) {
+      console.error('Could not restore the backup:', error)
+      alert(`Could not restore the backup: ${error.message || 'Check that the file is valid and try again.'}`)
+    } finally {
+      setImporting(false)
+      e.target.value = ''
     }
-    reader.readAsText(file)
-    e.target.value = ''
+  }
+
+  async function handleLogOut() {
+    setLoggingOut(true)
+    try {
+      await logOut()
+    } catch (error) {
+      console.error('Could not sign out:', error)
+      alert(`Could not sign out: ${error.message || 'Please try again.'}`)
+      setLoggingOut(false)
+    }
   }
 
   const total = thoughts.length
@@ -190,9 +207,23 @@ export default function Stats() {
     }
   })
 
+  const selectedMonth = dayjs().subtract(monthOffset, 'month')
+  const selectedKey = selectedMonth.format('YYYY-MM')
+  const allThoughts = [...thoughts, ...archive]
+  const monthJarCounts = jars
+    .map(jar => ({
+      ...jar,
+      count: allThoughts.filter(thought => (
+        thought.jarId === jar.id && dayjs(thought.createdAt).format('YYYY-MM') === selectedKey
+      )).length,
+    }))
+    .filter(jar => jar.count > 0)
+    .sort((a, b) => b.count - a.count)
+  const monthTotal = monthJarCounts.reduce((sum, jar) => sum + jar.count, 0)
+
   const activeDays = new Set(thoughts.map(t => dayjs(t.createdAt).format('YYYY-MM-DD'))).size
   const avgWords = total > 0
-    ? Math.round(thoughts.reduce((sum, t) => sum + t.text.trim().split(/\s+/).filter(Boolean).length, 0) / total)
+    ? Math.round(thoughts.reduce((sum, t) => sum + (t.text || '').trim().split(/\s+/).filter(Boolean).length, 0) / total)
     : 0
   const spanDays = first && latest
     ? Math.max(1, dayjs(latest.createdAt).diff(dayjs(first.createdAt), 'day') + 1)
@@ -210,9 +241,22 @@ export default function Stats() {
         </div>
 
         <div className="subpage-card" style={{ background: c.surface, border: `1px solid ${c.border}`, marginBottom: '16px' }}>
+          <SectionTitle color={c.muted}>Cloud account</SectionTitle>
+          <p style={{ fontSize: '13px', color: c.text, margin: '0 0 12px' }}>{user?.email}</p>
+          <button
+            type="button"
+            disabled={loggingOut}
+            onClick={handleLogOut}
+            style={{ background: 'none', color: c.text, border: `1px solid ${c.border}`, borderRadius: '10px', padding: '9px 16px', fontSize: '13px', fontWeight: 600, cursor: loggingOut ? 'wait' : 'pointer' }}
+          >
+            {loggingOut ? 'Signing out…' : 'Sign out'}
+          </button>
+        </div>
+
+        <div className="subpage-card" style={{ background: c.surface, border: `1px solid ${c.border}`, marginBottom: '16px' }}>
           <SectionTitle color={c.muted}>Backup &amp; restore</SectionTitle>
           <p style={{ fontSize: '12px', color: c.muted, marginBottom: '14px', lineHeight: 1.5 }}>
-            Save a copy of everything — jars, thoughts, and your archive — to a file you can store in Google Drive, Dropbox, or email to yourself.
+            Save your jars, thoughts, and archive to a backup file. Voice recordings stay on this device and are not included.
           </p>
           <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
             <button
@@ -222,11 +266,12 @@ export default function Stats() {
               <Download size={15} /> Export backup
             </button>
             <button
+              disabled={importing}
               onClick={() => fileInputRef.current?.click()}
-              style={{ display: 'flex', alignItems: 'center', gap: '6px', background: 'none', color: c.text, border: `1px solid ${c.border}`, borderRadius: '10px', padding: '9px 16px', fontSize: '13px', fontWeight: 600, cursor: 'pointer' }}
+              style={{ display: 'flex', alignItems: 'center', gap: '6px', background: 'none', color: c.text, border: `1px solid ${c.border}`, borderRadius: '10px', padding: '9px 16px', fontSize: '13px', fontWeight: 600, cursor: importing ? 'wait' : 'pointer' }}
             >
               {importDone ? <Check size={15} /> : <Upload size={15} />}
-              {importDone ? 'Restored!' : 'Import backup'}
+              {importing ? 'Restoring…' : importDone ? 'Restored!' : 'Import backup'}
             </button>
             <input
               ref={fileInputRef}
@@ -234,6 +279,7 @@ export default function Stats() {
               accept="application/json"
               onChange={handleImportFile}
               style={{ display: 'none' }}
+              disabled={importing}
             />
           </div>
         </div>
@@ -290,6 +336,45 @@ export default function Stats() {
                 </div>
               ) : (
                 <ActivityChart months={months} c={c} accent={c.accent} />
+              )}
+            </div>
+
+            <div className="subpage-card" style={{ background: c.surface, border: `1px solid ${c.border}` }}>
+              <SectionTitle color={c.muted}>Jar activity by month</SectionTitle>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '14px' }}>
+                <button
+                  onClick={() => setMonthOffset(offset => offset + 1)}
+                  aria-label="Previous month"
+                  style={{ background: 'none', border: `1px solid ${c.border}`, borderRadius: '8px', padding: '4px 10px', cursor: 'pointer', color: c.text }}
+                >
+                  ‹
+                </button>
+                <div style={{ fontSize: '14px', fontWeight: 600, color: c.text, textAlign: 'center' }}>
+                  {selectedMonth.format('MMMM YYYY')} · {monthTotal} thought{monthTotal !== 1 ? 's' : ''}
+                </div>
+                <button
+                  onClick={() => setMonthOffset(offset => Math.max(0, offset - 1))}
+                  disabled={monthOffset === 0}
+                  aria-label="Next month"
+                  style={{ background: 'none', border: `1px solid ${c.border}`, borderRadius: '8px', padding: '4px 10px', cursor: monthOffset === 0 ? 'default' : 'pointer', color: c.text, opacity: monthOffset === 0 ? 0.4 : 1 }}
+                >
+                  ›
+                </button>
+              </div>
+              {monthJarCounts.length === 0 ? (
+                <div className="subpage-empty" style={{ color: c.muted, padding: '16px 0' }}>No thoughts this month</div>
+              ) : (
+                monthJarCounts.map(jar => (
+                  <div key={jar.id} style={{ marginBottom: '12px' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '5px', gap: '8px' }}>
+                      <span style={{ fontSize: '13px', color: c.text }}>{jar.emoji} {jar.name}</span>
+                      <span style={{ fontSize: '12px', color: c.muted, fontWeight: 600 }}>{jar.count}</span>
+                    </div>
+                    <div style={{ height: '9px', background: c.border, borderRadius: '5px', overflow: 'hidden' }}>
+                      <div style={{ height: '100%', width: `${Math.round(jar.count / monthTotal * 100)}%`, background: jar.color, borderRadius: '5px' }} />
+                    </div>
+                  </div>
+                ))
               )}
             </div>
 

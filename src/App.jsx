@@ -1,6 +1,11 @@
 import { useEffect } from 'react'
-import { BrowserRouter, Routes, Route, useNavigate, useLocation } from 'react-router-dom'
+import { BrowserRouter, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import { App as CapacitorApp } from '@capacitor/app'
+import { closeTopOverlay } from './utils/backStack'
+import { AuthProvider } from './contexts/AuthProvider.jsx'
+import { useAuth } from './hooks/useAuth'
+import { DataProvider } from './contexts/DataProvider.jsx'
+import { useData } from './hooks/useData'
 import Home from './screens/Home'
 import JarView from './screens/JarView'
 import ChitView from './screens/ChitView'
@@ -8,6 +13,28 @@ import Write from './screens/Write'
 import Stats from './screens/Stats'
 import Search from './screens/Search'
 import Archive from './screens/Archive'
+import Login from './screens/Login'
+
+function ProtectedRoute({ children }) {
+  const { user, loading } = useAuth()
+  const { ready, error } = useData()
+
+  if (loading) return <main className="auth-page">Checking your account…</main>
+  if (!user) return <Navigate to="/login" replace />
+  if (error) {
+    return (
+      <main className="auth-page">
+        <section className="auth-card">
+          <h1>Could not sync your journal</h1>
+          <p role="alert">{error.message || 'Check your connection and Firestore security rules.'}</p>
+          <button type="button" onClick={() => window.location.reload()}>Try again</button>
+        </section>
+      </main>
+    )
+  }
+  if (!ready) return <main className="auth-page">Loading your journal…</main>
+  return children
+}
 
 // Handles Android's hardware/gesture back action.
 // Without this, the WebView has no idea your React Router routes
@@ -18,15 +45,28 @@ function AndroidBackButton() {
   const location = useLocation()
 
   useEffect(() => {
-    const listener = CapacitorApp.addListener('backButton', () => {
-      if (location.pathname === '/') {
-        // Already home — back button behaves like a normal Android app and exits.
+    let listener
+    let cancelled = false
+    CapacitorApp.addListener('backButton', () => {
+      if (closeTopOverlay()) return
+      if (location.pathname === '/' || location.pathname === '/login') {
         CapacitorApp.exitApp()
-      } else {
+      } else if (window.history.length > 1) {
         navigate(-1)
+      } else {
+        navigate('/')
       }
+    }).then(handle => {
+      if (cancelled) handle.remove()
+      else listener = handle
+    }).catch(error => {
+      console.error('Could not register Android back button listener:', error)
     })
-    return () => { listener.remove() }
+
+    return () => {
+      cancelled = true
+      listener?.remove()
+    }
   }, [location, navigate])
 
   return null
@@ -35,18 +75,24 @@ function AndroidBackButton() {
 export default function App() {
   return (
     <BrowserRouter>
-      <div style={{ backgroundColor: 'var(--bg)', minHeight: '100vh', color: 'var(--text)' }}>
-        <AndroidBackButton />
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/jar/:jarId" element={<JarView />} />
-          <Route path="/chit/:thoughtId" element={<ChitView />} />
-          <Route path="/write" element={<Write />} />
-          <Route path="/stats" element={<Stats />} />
-          <Route path="/search" element={<Search />} />
-          <Route path="/archive" element={<Archive />} />
-        </Routes>
-      </div>
+      <AuthProvider>
+        <DataProvider>
+          <div style={{ backgroundColor: 'var(--bg)', minHeight: '100vh', color: 'var(--text)' }}>
+            <AndroidBackButton />
+            <Routes>
+              <Route path="/login" element={<Login />} />
+              <Route path="/" element={<ProtectedRoute><Home /></ProtectedRoute>} />
+              <Route path="/jar/:jarId" element={<ProtectedRoute><JarView /></ProtectedRoute>} />
+              <Route path="/chit/:thoughtId" element={<ProtectedRoute><ChitView /></ProtectedRoute>} />
+              <Route path="/write" element={<ProtectedRoute><Write /></ProtectedRoute>} />
+              <Route path="/stats" element={<ProtectedRoute><Stats /></ProtectedRoute>} />
+              <Route path="/search" element={<ProtectedRoute><Search /></ProtectedRoute>} />
+              <Route path="/archive" element={<ProtectedRoute><Archive /></ProtectedRoute>} />
+              <Route path="*" element={<ProtectedRoute><Navigate to="/" replace /></ProtectedRoute>} />
+            </Routes>
+          </div>
+        </DataProvider>
+      </AuthProvider>
     </BrowserRouter>
   )
 }

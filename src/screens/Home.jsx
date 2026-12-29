@@ -1,11 +1,17 @@
 import { useState, useRef } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
-import { BarChart2, Search, Moon, Sun, Palette, Plus, X, Pencil, Trash2, Pin } from 'lucide-react'
+import { BarChart2, Search, Moon, Sun, Palette, Plus, X, Pencil, Trash2, Pin, ArrowRightLeft, Check, LogOut } from 'lucide-react'
 import { useJars } from '../hooks/useJars'
 import { useThoughts } from '../hooks/useThoughts'
+import { useAuth } from '../hooks/useAuth'
 import JarSVG from '../components/JarSVG'
 import { ChitPaper } from '../components/ChitPaper'
+import AudioPlayer from '../components/AudioPlayer'
+import VoiceRecorder from '../components/VoiceRecorder'
+import { fileToCompressedDataURL } from '../utils/images'
+import { deleteAudio, saveAudio } from '../utils/audioStore'
+import { useBackClose } from '../utils/backStack'
 
 // ─── Themes ──────────────────────────────────────────────────
 const THEMES = {
@@ -19,6 +25,16 @@ const THEMES = {
 const JAR_EMOJIS = ['🫙','💝','❤️','🌿','🌧','☁️','✨','🌻','🔥','🌊','🍃','🌸','🦋','⭐','🌙','☀️','🍀','🎵','🌈','💫','🕊️','📚','🎨','🎬','☕','🍎','🐶','🐱','🌹','💭','🎯','🏆','🧠','🛌','✈️','🏡','💌','🎁','🪴','🔮','🌅','⚡','🍂','❄️']
 const JAR_COLORS = ['#f4b8cb','#a8d5a2','#9ec5e8','#c8c8c8','#c5b8f0','#f5cc7a','#f0a890','#a8c8f0','#f0d8a8','#c8f0d8','#f0c8e8','#d8c8f0','#e57373','#ff8a65','#ffb74d','#fff176','#aed581','#4db6ac','#4dd0e1','#64b5f6','#7986cb','#ba68c8','#a1887f','#90a4ae']
 
+async function discardStagedAudio(audioId) {
+  if (!audioId) return
+  try {
+    await deleteAudio(audioId)
+  } catch (error) {
+    console.error('Could not clean up an unsaved voice note:', error)
+    alert('An unsaved voice note could not be removed from this device.')
+  }
+}
+
 // Stone slab — visually separate from wood racks
 const ACTION_BAR = {
   light: { bg: 'linear-gradient(180deg,#4A4744,#2E2C2A)', border: '#6B6762', hint: 'rgba(255,255,255,0.5)', delete: '#FF9A5C', archive: '#B8C4D8' },
@@ -26,7 +42,7 @@ const ACTION_BAR = {
 }
 
 // ─── Jar card size constants ──────────────────────────────────
-const JAR_W   = 72   // px per jar cell (including gap)
+const JAR_W   = 72
 const JAR_GAP = 8
 
 // ─── FirePit ─────────────────────────────────────────────────
@@ -89,15 +105,13 @@ function Label({ name, dark }) {
 }
 
 // ─── Single Shelf Row ─────────────────────────────────────────
-function Shelf({ jars: rowJars, rowIndex, t, dark, openJarId, onJarClick, onJarDoubleClick, onJarLongPress, onJarDragStart, onJarDrag, onJarDragEnd, countFor }) {
+function Shelf({ jars: rowJars, rowIndex, jarQuery, t, dark, openJarId, onJarClick, onJarDoubleClick, onJarLongPress, onJarDragStart, onJarDrag, onJarDragEnd, countFor }) {
   const slots = [...rowJars]
   while (slots.length < 4) slots.push(null)
 
   return (
     <div style={{marginBottom:'0'}}>
-      {/* Plank surface */}
       <div style={{background:t.shelfBg,borderTop:`3px solid ${t.shelfBorder}`,borderBottom:'2px solid rgba(0,0,0,0.18)',padding:'14px 12px 10px',boxShadow:`0 6px 20px ${t.shelfShadow}`,position:'relative',transition:'background 0.4s'}}>
-        {/* Wood grain lines */}
         {[10,25,45,65,82,92].map(pct => (
           <div key={pct} style={{position:'absolute',top:0,bottom:0,left:`${pct}%`,width:'1px',background:t.woodGrain,pointerEvents:'none'}}/>
         ))}
@@ -144,7 +158,7 @@ function Shelf({ jars: rowJars, rowIndex, t, dark, openJarId, onJarClick, onJarD
                     window.addEventListener('pointerup',cleanup)
                     window.addEventListener('pointercancel',cleanup)
                   }}
-                  style={{cursor:'grab',position:'relative',touchAction:'none',width:`${JAR_W}px`}}
+                  style={{cursor:'grab',position:'relative',touchAction:'none',width:`${JAR_W}px`,opacity:jarQuery&&!jar.name.toLowerCase().includes(jarQuery.toLowerCase())?0.2:1,transition:'opacity 0.2s'}}
                 >
                   <motion.div
                     animate={{y:openJarId===jar.id?-8:0,filter:openJarId===jar.id?'drop-shadow(0 10px 20px rgba(0,0,0,0.35))':'drop-shadow(0 3px 6px rgba(0,0,0,0.15))'}}
@@ -170,17 +184,62 @@ function Shelf({ jars: rowJars, rowIndex, t, dark, openJarId, onJarClick, onJarD
           ))}
         </div>
       </div>
-      {/* Shelf underside / depth */}
       <div style={{height:'6px',background:'rgba(0,0,0,0.18)',borderRadius:'0 0 2px 2px'}}/>
     </div>
   )
 }
 
 // ─── Modals ───────────────────────────────────────────────────
+function ImagePicker({ images, onChange, t }) {
+  async function handleFiles(event) {
+    const files = [...event.target.files].slice(0, Math.max(0, 4 - images.length))
+    try {
+      const addedImages = await Promise.all(files.map(file => fileToCompressedDataURL(file)))
+      onChange([...images, ...addedImages])
+    } catch (error) {
+      alert(`Could not add the selected image: ${error.message}`)
+    } finally {
+      event.target.value = ''
+    }
+  }
+
+  return (
+    <div style={{display:'flex',flexWrap:'wrap',gap:'8px',marginBottom:'14px'}}>
+      {images.map((src,index)=>(
+        <div key={`${index}-${src.slice(0,24)}`} style={{position:'relative'}}>
+          <img src={src} alt="" style={{width:'64px',height:'64px',objectFit:'cover',borderRadius:'10px'}}/>
+          <button type="button" aria-label="Remove picture" onClick={()=>onChange(images.filter((_,imageIndex)=>imageIndex!==index))} style={{position:'absolute',top:'-6px',right:'-6px',width:'20px',height:'20px',borderRadius:'50%',border:'none',background:'#e05555',color:'#fff',fontSize:'12px',cursor:'pointer',lineHeight:1}}>×</button>
+        </div>
+      ))}
+      {images.length < 4 && (
+        <label style={{width:'64px',height:'64px',borderRadius:'10px',border:`1px dashed ${t.panelBorder}`,display:'flex',alignItems:'center',justifyContent:'center',cursor:'pointer',fontSize:'20px',color:t.panelMuted}}>
+          📷
+          <input type="file" accept="image/*" multiple hidden onChange={handleFiles}/>
+        </label>
+      )}
+    </div>
+  )
+}
+
 function WriteModal({ jar, onSave, onClose, t }) {
   const [text,setText]=useState('')
   const [lock,setLock]=useState(false)
   const [opt,setOpt]=useState('1m')
+  const [images,setImages]=useState([])
+  const [voice,setVoice]=useState(null)
+  const [saving,setSaving]=useState(false)
+  const canSave = Boolean(text.trim() || voice)
+
+  async function submit() {
+    if (!canSave || saving) return
+    setSaving(true)
+    try {
+      await onSave(text.trim(),lock,unlockAt(),images,voice)
+    } finally {
+      setSaving(false)
+    }
+  }
+
   function unlockAt(){
     if(!lock)return null
     const n=new Date()
@@ -197,10 +256,12 @@ function WriteModal({ jar, onSave, onClose, t }) {
         style={{background:t.panelBg,borderRadius:'24px 24px 0 0',padding:'20px 20px 40px',width:'100%',maxWidth:'480px',boxShadow:'0 -8px 40px rgba(0,0,0,0.2)'}}>
         <motion.div drag="y" dragConstraints={{top:0,bottom:80}} dragElastic={0.2} onDragEnd={(_,i)=>{if(i.offset.y>60)onClose()}}
           style={{width:'48px',height:'5px',borderRadius:'3px',background:t.panelHandle,margin:'0 auto 20px',cursor:'grab',touchAction:'none'}}/>
-        <div style={{fontSize:'13px',fontWeight:600,color:t.writeBtnBg,marginBottom:'14px'}}>{jar.emoji} Writing into {jar.name}</div>
+        <div style={{fontSize:'13px',fontWeight:600,color:t.writeBtnBg,marginBottom:'14px'}}>{jar.emoji} {jar.isTodo ? 'Adding a task to' : 'Writing into'} {jar.name}</div>
         <div style={{background:t.chitBg,border:`1px solid ${t.chitBorder}`,borderRadius:'14px',padding:'14px',marginBottom:'14px',backgroundImage:`repeating-linear-gradient(transparent,transparent 27px,${t.chitLines} 27px,${t.chitLines} 28px)`,backgroundSize:'100% 28px'}}>
-          <textarea autoFocus value={text} onChange={e=>setText(e.target.value)} placeholder="What's on your mind..." style={{width:'100%',minHeight:'130px',background:'none',border:'none',outline:'none',resize:'none',fontSize:'15px',lineHeight:'28px',color:t.panelText,fontFamily:'Inter,sans-serif'}}/>
+          <textarea autoFocus value={text} onChange={e=>setText(e.target.value)} placeholder={jar.isTodo ? 'Add a task...' : "What's on your mind..."} style={{width:'100%',minHeight:'130px',background:'none',border:'none',outline:'none',resize:'none',fontSize:'15px',lineHeight:'28px',color:t.panelText,fontFamily:'Inter,sans-serif'}}/>
         </div>
+        <ImagePicker images={images} onChange={setImages} t={t}/>
+        <VoiceRecorder value={voice} onChange={setVoice} t={t}/>
         <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',padding:'10px 14px',marginBottom:'14px',background:t.toggleBg,borderRadius:'12px'}}>
           <span style={{fontSize:'13px',color:t.panelMuted}}>🔒 Lock as time capsule?</span>
           <button onClick={()=>setLock(!lock)} style={{width:'36px',height:'20px',borderRadius:'10px',background:lock?t.writeBtnBg:t.panelHandle,border:'none',cursor:'pointer',position:'relative',transition:'background 0.2s'}}>
@@ -212,8 +273,8 @@ function WriteModal({ jar, onSave, onClose, t }) {
             <button key={v} onClick={()=>setOpt(v)} style={{padding:'5px 12px',borderRadius:'16px',fontSize:'12px',cursor:'pointer',border:`1px solid ${opt===v?t.writeBtnBg:t.panelBorder}`,background:opt===v?t.writeBtnBg:'transparent',color:opt===v?'#fff':t.panelMuted}}>{l}</button>
           ))}
         </div>}
-        <motion.button whileTap={{scale:0.97}} onClick={()=>text.trim()&&onSave(text.trim(),lock,unlockAt())} disabled={!text.trim()}
-          style={{width:'100%',padding:'14px',borderRadius:'28px',background:text.trim()?t.writeBtnBg:t.panelHandle,color:text.trim()?'#fff':t.panelMuted,border:'none',fontSize:'15px',fontWeight:500,cursor:text.trim()?'pointer':'not-allowed',transition:'all 0.2s'}}>
+        <motion.button whileTap={{scale:0.97}} onClick={submit} disabled={!canSave || saving}
+          style={{width:'100%',padding:'14px',borderRadius:'28px',background:canSave?t.writeBtnBg:t.panelHandle,color:canSave?'#fff':t.panelMuted,border:'none',fontSize:'15px',fontWeight:500,cursor:canSave&&!saving?'pointer':'not-allowed',transition:'all 0.2s'}}>
           Drop into jar ↓
         </motion.button>
       </motion.div>
@@ -255,11 +316,23 @@ function ColorPicker({ value, onChange, t }) {
   )
 }
 
+function TodoToggle({ value, onChange, t, marginBottom }) {
+  return (
+    <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',padding:'10px 14px',marginBottom,background:t.toggleBg,borderRadius:'12px'}}>
+      <span style={{fontSize:'13px',color:t.panelMuted}}>☑️ Use as a to-do list</span>
+      <button type="button" onClick={()=>onChange(!value)} style={{width:'36px',height:'20px',borderRadius:'10px',background:value?t.writeBtnBg:t.panelHandle,border:'none',cursor:'pointer',position:'relative',transition:'background 0.2s'}}>
+        <div style={{width:'14px',height:'14px',borderRadius:'50%',background:'#fff',position:'absolute',top:'3px',left:value?'19px':'3px',transition:'left 0.2s'}}/>
+      </button>
+    </div>
+  )
+}
+
 function JarOptionsModal({ jar, onUpdate, onDelete, onClose, t }) {
   const [mode,setMode]=useState('menu')
   const [name,setName]=useState(jar.name)
   const [emoji,setEmoji]=useState(jar.emoji)
   const [color,setColor]=useState(jar.color)
+  const [isTodo,setIsTodo]=useState(Boolean(jar.isTodo))
   return (
     <motion.div initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} onClick={e=>{if(e.target===e.currentTarget)onClose()}}
       style={{position:'fixed',inset:0,zIndex:400,display:'flex',alignItems:'flex-end',justifyContent:'center',background:'rgba(0,0,0,0.45)',backdropFilter:'blur(4px)'}}>
@@ -280,9 +353,10 @@ function JarOptionsModal({ jar, onUpdate, onDelete, onClose, t }) {
           <input autoFocus value={name} onChange={e=>setName(e.target.value)} style={{width:'100%',padding:'12px 14px',borderRadius:'12px',border:`1px solid ${t.panelBorder}`,background:t.chitBg,color:t.panelText,fontSize:'15px',outline:'none',fontFamily:'Inter,sans-serif'}}/>
           <EmojiPicker value={emoji} onChange={setEmoji} t={t}/>
           <ColorPicker value={color} onChange={setColor} t={t}/>
+          <TodoToggle value={isTodo} onChange={setIsTodo} t={t} marginBottom={0}/>
           <div style={{display:'flex',gap:'10px'}}>
             <button onClick={()=>setMode('menu')} style={{flex:1,padding:'12px',borderRadius:'14px',border:`1px solid ${t.panelBorder}`,background:t.closeBtnBg,cursor:'pointer',color:t.closeBtnColor,fontSize:'14px'}}>Back</button>
-            <button onClick={()=>{if(name.trim()){onUpdate({name:name.trim(),emoji,color});onClose()}}} disabled={!name.trim()} style={{flex:2,padding:'12px',borderRadius:'14px',border:'none',background:name.trim()?t.writeBtnBg:t.panelHandle,cursor:name.trim()?'pointer':'not-allowed',color:'#fff',fontSize:'14px',fontWeight:500}}>Save</button>
+            <button onClick={()=>{if(name.trim()){onUpdate({name:name.trim(),emoji,color,isTodo});onClose()}}} disabled={!name.trim()} style={{flex:2,padding:'12px',borderRadius:'14px',border:'none',background:name.trim()?t.writeBtnBg:t.panelHandle,cursor:name.trim()?'pointer':'not-allowed',color:'#fff',fontSize:'14px',fontWeight:500}}>Save</button>
           </div>
         </div>}
         {mode==='del'&&<div style={{display:'flex',flexDirection:'column',gap:'14px'}}>
@@ -301,6 +375,7 @@ function AddJarModal({ onAdd, onClose, t }) {
   const [name,setName]=useState('')
   const [emoji,setEmoji]=useState('🫙')
   const [color,setColor]=useState('#f4b8cb')
+  const [isTodo,setIsTodo]=useState(false)
   return (
     <motion.div initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} onClick={e=>{if(e.target===e.currentTarget)onClose()}}
       style={{position:'fixed',inset:0,zIndex:400,display:'flex',alignItems:'flex-end',justifyContent:'center',background:'rgba(0,0,0,0.45)',backdropFilter:'blur(4px)'}}>
@@ -320,11 +395,12 @@ function AddJarModal({ onAdd, onClose, t }) {
           <div style={{fontSize:'11px',color:t.panelMuted,marginBottom:'8px',textTransform:'uppercase',letterSpacing:'0.05em'}}>Emoji</div>
           <EmojiPicker value={emoji} onChange={setEmoji} t={t}/>
         </div>
-        <div style={{marginBottom:'20px'}}>
+        <div style={{marginBottom:'16px'}}>
           <div style={{fontSize:'11px',color:t.panelMuted,marginBottom:'8px',textTransform:'uppercase',letterSpacing:'0.05em'}}>Color</div>
           <ColorPicker value={color} onChange={setColor} t={t}/>
         </div>
-        <motion.button whileTap={{scale:0.97}} onClick={()=>{if(name.trim()){onAdd({name:name.trim(),emoji,color});onClose()}}} disabled={!name.trim()}
+        <TodoToggle value={isTodo} onChange={setIsTodo} t={t} marginBottom="20px"/>
+        <motion.button whileTap={{scale:0.97}} onClick={()=>{if(name.trim()){onAdd({name:name.trim(),emoji,color,isTodo});onClose()}}} disabled={!name.trim()}
           style={{width:'100%',padding:'14px',borderRadius:'28px',background:name.trim()?t.writeBtnBg:'#ccc',color:'#fff',border:'none',fontSize:'15px',fontWeight:500,cursor:name.trim()?'pointer':'not-allowed'}}>
           Add jar to shelf
         </motion.button>
@@ -334,7 +410,24 @@ function AddJarModal({ onAdd, onClose, t }) {
 }
 
 function EditThoughtModal({ thought, onSave, onClose, t }) {
-  const [text,setText]=useState(thought.text)
+  const [text,setText]=useState(thought.text || '')
+  const [images,setImages]=useState(thought.images || [])
+  const [voice,setVoice]=useState(null)
+  const [removeOld,setRemoveOld]=useState(false)
+  const [saving,setSaving]=useState(false)
+  const hasOld = Boolean(thought.audioId) && !removeOld
+  const canSave = Boolean(text.trim() || voice || hasOld)
+
+  async function submit() {
+    if (!canSave || saving) return
+    setSaving(true)
+    try {
+      await onSave(text.trim(),images,voice,removeOld)
+    } finally {
+      setSaving(false)
+    }
+  }
+
   return (
     <motion.div initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} onClick={e=>{if(e.target===e.currentTarget)onClose()}}
       style={{position:'fixed',inset:0,zIndex:300,display:'flex',alignItems:'flex-end',justifyContent:'center',background:'rgba(0,0,0,0.45)',backdropFilter:'blur(4px)'}}>
@@ -344,10 +437,39 @@ function EditThoughtModal({ thought, onSave, onClose, t }) {
         <div style={{background:t.chitBg,border:`1px solid ${t.chitBorder}`,borderRadius:'14px',padding:'14px',marginBottom:'14px'}}>
           <textarea autoFocus value={text} onChange={e=>setText(e.target.value)} style={{width:'100%',minHeight:'130px',background:'none',border:'none',outline:'none',resize:'none',fontSize:'15px',lineHeight:'28px',color:t.panelText,fontFamily:'Inter,sans-serif'}}/>
         </div>
+        <ImagePicker images={images} onChange={setImages} t={t}/>
+        {hasOld && !voice ? (
+          <div style={{display:'flex',alignItems:'center',gap:'8px',marginBottom:'14px'}}>
+            <div style={{flex:1,minWidth:0}}><AudioPlayer audioId={thought.audioId}/></div>
+            <button type="button" aria-label="Remove voice note" onClick={()=>setRemoveOld(true)} style={{background:'none',border:'none',cursor:'pointer',color:'#e05555',padding:'8px'}}><Trash2 size={16}/></button>
+          </div>
+        ) : (
+          <VoiceRecorder value={voice} onChange={setVoice} t={t}/>
+        )}
         <div style={{display:'flex',gap:'10px'}}>
           <button onClick={onClose} style={{flex:1,padding:'12px',borderRadius:'14px',border:`1px solid ${t.panelBorder}`,background:t.closeBtnBg,color:t.closeBtnColor,cursor:'pointer'}}>Cancel</button>
-          <button onClick={()=>text.trim()&&onSave(text.trim())} disabled={!text.trim()} style={{flex:2,padding:'12px',borderRadius:'14px',border:'none',background:text.trim()?t.writeBtnBg:t.panelHandle,color:'#fff',cursor:text.trim()?'pointer':'not-allowed',fontWeight:500}}>Save</button>
+          <button onClick={submit} disabled={!canSave || saving} style={{flex:2,padding:'12px',borderRadius:'14px',border:'none',background:canSave?t.writeBtnBg:t.panelHandle,color:'#fff',cursor:canSave&&!saving?'pointer':'not-allowed',fontWeight:500}}>Save</button>
         </div>
+      </motion.div>
+    </motion.div>
+  )
+}
+
+function MoveThoughtModal({ thought, jars, onMove, onClose, t }) {
+  return (
+    <motion.div initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} onClick={event=>{if(event.target===event.currentTarget)onClose()}}
+      style={{position:'fixed',inset:0,zIndex:400,display:'flex',alignItems:'flex-end',justifyContent:'center',background:'rgba(0,0,0,0.45)',backdropFilter:'blur(4px)'}}>
+      <motion.div initial={{y:'100%'}} animate={{y:0}} exit={{y:'100%'}} transition={{type:'spring',stiffness:300,damping:30}}
+        style={{background:t.panelBg,borderRadius:'24px 24px 0 0',padding:'20px 20px 40px',width:'100%',maxWidth:'480px',maxHeight:'70vh',overflowY:'auto'}}>
+        <div style={{fontFamily:'Playfair Display,serif',fontSize:'18px',color:t.panelText,marginBottom:'16px'}}>Move to which jar?</div>
+        <div style={{display:'flex',flexDirection:'column',gap:'8px'}}>
+          {jars.filter(jar=>jar.id!==thought.jarId).map(jar=>(
+            <button key={jar.id} onClick={()=>onMove(jar.id)} style={{display:'flex',alignItems:'center',gap:'12px',padding:'12px 14px',borderRadius:'12px',border:`1px solid ${t.panelBorder}`,background:t.chitBg,cursor:'pointer',color:t.panelText,fontSize:'14px'}}>
+              <span style={{fontSize:'20px'}}>{jar.emoji}</span>{jar.name}
+            </button>
+          ))}
+        </div>
+        <button onClick={onClose} style={{width:'100%',marginTop:'12px',padding:'12px',border:'none',background:'transparent',color:t.panelMuted,cursor:'pointer'}}>Cancel</button>
       </motion.div>
     </motion.div>
   )
@@ -388,8 +510,9 @@ function BurnOverlay({ onDone }) {
 // ─── Main Home ────────────────────────────────────────────────
 export default function Home() {
   const navigate = useNavigate()
+  const { logOut } = useAuth()
   const { jars, addJar, deleteJar, reorderJars, updateJar } = useJars()
-  const { thoughts, addThought, deleteThought, archiveThought, updateThought, deleteThoughtsInJar } = useThoughts()
+  const { thoughts, addThought, deleteThought, archiveThought, moveThought, updateThought } = useThoughts()
 
   const [dark, setDark]           = useState(() => localStorage.getItem('jot_dark') === 'true')
   const [themeName, setThemeName] = useState(() => localStorage.getItem('jot_theme') || 'amber')
@@ -402,6 +525,9 @@ export default function Home() {
   const [showAddJar, setShowAddJar] = useState(false)
   const [jarOptions, setJarOptions] = useState(null)
   const [editThought, setEditThought] = useState(null)
+  const [moveTarget, setMoveTarget] = useState(null)
+  const [jarQuery, setJarQuery] = useState('')
+  const [thoughtQuery, setThoughtQuery] = useState('')
   const containerRef = useRef(null)
   const draggedRef = useRef(false)
   const fireRef      = useRef(null)
@@ -410,6 +536,15 @@ export default function Home() {
   const theme = THEMES[themeName] || THEMES.amber
   const t     = dark ? theme.dark : theme.light
   const actionBar = dark ? ACTION_BAR.dark : ACTION_BAR.light
+
+  useBackClose(Boolean(openJarId && !writeJarId), closeJarPanel)
+  useBackClose(Boolean(writeJarId), () => setWriteJarId(null))
+  useBackClose(Boolean(viewThought), () => setViewThought(null))
+  useBackClose(Boolean(jarOptions), () => setJarOptions(null))
+  useBackClose(showThemePicker, () => setShowThemePicker(false))
+  useBackClose(showAddJar, () => setShowAddJar(false))
+  useBackClose(Boolean(editThought), () => setEditThought(null))
+  useBackClose(Boolean(moveTarget), () => setMoveTarget(null))
 
   // ── Fixed 4 jars per rack + at least 2 empty racks
   const jarsPerRow = 4
@@ -430,12 +565,23 @@ export default function Home() {
   function toggleDark()    { const n=!dark; setDark(n); localStorage.setItem('jot_dark',String(n)) }
   function selectTheme(k)  { setThemeName(k); localStorage.setItem('jot_theme',k) }
   function countFor(id)    { return thoughts.filter(th => th.jarId === id).length }
+  function closeJarPanel() {
+    setThoughtQuery('')
+    setOpenJarId(null)
+  }
+
+  async function handleLogOut() {
+    if (window.confirm('Log out of this device?')) await logOut()
+  }
+
   function handleJarClick(jar) {
     if (draggedRef.current) return
+    setThoughtQuery('')
     setOpenJarId(p => p === jar.id ? null : jar.id)
   }
   function handleJarDoubleClick(jar) {
     if (draggedRef.current) return
+    setThoughtQuery('')
     setOpenJarId(jar.id)
     setWriteJarId(jar.id)
   }
@@ -492,42 +638,98 @@ export default function Home() {
     reorderJars(jarId, rowIndex * jarsPerRow + columnIndex)
   }
 
-  function handleSaveThought(text, isLocked, unlockAt) {
-    addThought({ text, jarId: writeJarId, isLocked, unlockAt })
-    setWriteJarId(null); setOpenJarId(null)
+  async function handleSaveThought(text, isLocked, unlockAt, images, voice) {
+    let audioId = null
+    if (voice) {
+      try {
+        audioId = await saveAudio(voice.blob)
+      } catch (error) {
+        console.error('Could not save voice note:', error)
+        alert('Could not save the voice note.')
+        return
+      }
+    }
+
+    try {
+      const added = addThought({
+        text,
+        jarId: writeJarId,
+        isLocked,
+        unlockAt,
+        images,
+        audioId,
+        audioDuration: voice?.duration ?? null,
+      })
+      if (!added) {
+        await discardStagedAudio(audioId)
+        return
+      }
+      setWriteJarId(null)
+      closeJarPanel()
+    } catch (error) {
+      await discardStagedAudio(audioId)
+      console.error('Could not save thought:', error)
+      alert('Could not save the thought.')
+    }
+  }
+
+  // Deletes a thought and its voice note (if any)
+  function removeThought(id) {
+    const th = thoughts.find(x => x.id === id)
+    if (th?.audioId) deleteAudio(th.audioId)
+    deleteThought(id)
   }
 
   function handleDeleteLockedThought(thoughtId) {
     if (window.confirm('Delete this time capsule permanently? This cannot be undone.')) {
-      deleteThought(thoughtId)
+      removeThought(thoughtId)
     }
   }
 
   function handleDeleteJar(jarId) {
+    thoughts.filter(th => th.jarId === jarId && th.audioId).forEach(th => deleteAudio(th.audioId))
     deleteJar(jarId)
-    deleteThoughtsInJar(jarId)
-    if (openJarId === jarId) setOpenJarId(null)
+    if (openJarId === jarId) closeJarPanel()
     if (viewThought?.jarId === jarId) setViewThought(null)
   }
 
   function handleChitDrop(point) {
     if (!viewThought) return
-    const W = window.innerWidth, H = window.innerHeight
-    if (point.x < W*0.45 && point.y > H*0.6) {
-      setBurning(true); setTimeout(() => deleteThought(viewThought.id), 600); setViewThought(null)
-    } else if (point.x > W*0.55 && point.y > H*0.6) {
+    const { x, y } = point
+    if (!Number.isFinite(x) || !Number.isFinite(y)) return
+
+    const id = viewThought.id
+    const width = window.innerWidth
+    const height = window.innerHeight
+    if (y > height * 0.6 && x < width * 0.45) {
+      setBurning(true); setTimeout(() => removeThought(id), 600); setViewThought(null)
+    } else if (y > height * 0.6 && x > width * 0.55) {
       setArchiveOpen(true); setTimeout(() => setArchiveOpen(false), 1200)
-      archiveThought(viewThought.id); setViewThought(null)
+      archiveThought(id); setViewThought(null)
     }
   }
 
   const openJar = jars.find(j => j.id === openJarId)
+  const query = thoughtQuery.trim().toLowerCase()
   const openJarThoughts = openJar
-    ? thoughts.filter(th => th.jarId === openJar.id).sort((a,b) => (
-      (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0)
-      || new Date(b.createdAt) - new Date(a.createdAt)
-    ))
+    ? thoughts
+      .filter(thought => thought.jarId === openJar.id)
+      .filter(thought => {
+        if (!query) return true
+        const locked = thought.isLocked && thought.unlockAt && new Date(thought.unlockAt) > new Date()
+        return !locked && (thought.text || '').toLowerCase().includes(query)
+      })
+      .sort((a,b) => (
+        (openJar.isTodo ? (a.done ? 1 : 0) - (b.done ? 1 : 0) : 0)
+        || (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0)
+        || new Date(b.createdAt) - new Date(a.createdAt)
+      ))
     : []
+
+  const jarOpenThoughts = openJar
+    ? thoughts.filter(th => th.jarId === openJar.id && !(th.isLocked && th.unlockAt && new Date(th.unlockAt) > new Date()))
+    : []
+  const doneCount = jarOpenThoughts.filter(th => th.done).length
 
   return (
     <div style={{height:'100vh',minHeight:'100vh',background:t.pageBg,display:'flex',flexDirection:'column',position:'relative',overflow:'hidden',transition:'background 0.4s ease'}}>
@@ -538,7 +740,7 @@ export default function Home() {
       {/* ── Top bar ── */}
       <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',padding:'16px 16px 0',flexShrink:0}}>
         <div>
-          <h1 style={{fontFamily:'Playfair Display,serif',fontSize:'20px',fontWeight:600,color:t.titleColor,lineHeight:1.2,transition:'color 0.3s'}}>Jar of Thoughts</h1>
+          <h1 onClick={() => { closeJarPanel(); setViewThought(null) }} style={{cursor:'pointer',fontFamily:'Playfair Display,serif',fontSize:'20px',fontWeight:600,color:t.titleColor,lineHeight:1.2,transition:'color 0.3s'}}>Jar of Thoughts</h1>
           <p style={{fontSize:'11px',color:t.subtitleColor,marginTop:'1px',transition:'color 0.3s'}}>your quiet corner</p>
         </div>
         <div style={{display:'flex',gap:'6px',alignItems:'center'}}>
@@ -548,6 +750,7 @@ export default function Home() {
           <button onClick={toggleDark} style={{background:t.toggleBg,border:'none',borderRadius:'20px',padding:'5px 9px',cursor:'pointer',color:t.iconColor,display:'flex',alignItems:'center',transition:'all 0.3s'}}>
             {dark ? <Sun size={15}/> : <Moon size={15}/>}
           </button>
+          <button onClick={handleLogOut} aria-label="Log out" title="Log out" style={{background:'none',border:'none',cursor:'pointer',color:t.iconColor,padding:'6px'}}><LogOut size={17}/></button>
         </div>
       </div>
 
@@ -565,6 +768,16 @@ export default function Home() {
         </button>
       </div>
 
+      <div style={{padding:'8px 16px 0',flexShrink:0}}>
+        <input
+          value={jarQuery}
+          onChange={event=>setJarQuery(event.target.value)}
+          placeholder="Search jars by name..."
+          aria-label="Search jars by name"
+          style={{width:'100%',padding:'8px 14px',borderRadius:'20px',border:`1px solid ${t.panelBorder}`,background:t.panelBg,color:t.panelText,fontSize:'12px',outline:'none'}}
+        />
+      </div>
+
       {/* ── Hint ── */}
       <div style={{textAlign:'center',fontSize:'10px',color:t.hintText,letterSpacing:'0.06em',textTransform:'uppercase',padding:'8px 0 4px',flexShrink:0}}>
         drag to reorder · tap · hold for options · double-tap to write
@@ -577,6 +790,7 @@ export default function Home() {
             key={`rack-${rowIdx}`}
             jars={rowJars}
             rowIndex={rowIdx}
+            jarQuery={jarQuery}
             t={t}
             dark={dark}
             openJarId={openJarId}
@@ -589,7 +803,6 @@ export default function Home() {
             countFor={countFor}
           />
         ))}
-
       </div>
 
       {/* ── Fixed bottom action bar ── */}
@@ -612,21 +825,29 @@ export default function Home() {
         {openJarId && !writeJarId && (
           <motion.div initial={{opacity:0,y:'100%'}} animate={{opacity:1,y:0}} exit={{opacity:0,y:'100%'}} transition={{type:'spring',stiffness:260,damping:28}}
             style={{position:'fixed',bottom:0,left:0,right:0,background:t.panelBg,borderRadius:'24px 24px 0 0',padding:'16px 20px 40px',maxHeight:'65vh',overflowY:'auto',zIndex:100,boxShadow:'0 -8px 40px rgba(0,0,0,0.2)',transition:'background 0.3s'}}>
-            <motion.div drag="y" dragConstraints={{top:0,bottom:80}} dragElastic={0.2} onDragEnd={(_,i)=>{if(i.offset.y>60)setOpenJarId(null)}}
+            <motion.div drag="y" dragConstraints={{top:0,bottom:80}} dragElastic={0.2} onDragEnd={(_,i)=>{if(i.offset.y>60)closeJarPanel()}}
               style={{width:'48px',height:'5px',borderRadius:'3px',background:t.panelHandle,margin:'0 auto 16px',cursor:'grab',touchAction:'none'}}/>
             <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',marginBottom:'16px'}}>
               <div style={{display:'flex',alignItems:'center',gap:'8px'}}>
                 <div style={{fontFamily:'Playfair Display,serif',fontSize:'18px',color:t.panelText}}>{openJar?.emoji} {openJar?.name}</div>
                 <button onClick={()=>openJar&&setJarOptions(openJar)} style={{background:'none',border:'none',cursor:'pointer',color:t.panelMuted,padding:'4px'}}><Pencil size={14}/></button>
+                {openJar?.isTodo && <span style={{fontSize:'12px',color:t.panelMuted}}>{doneCount}/{jarOpenThoughts.length} done</span>}
               </div>
               <div style={{display:'flex',gap:'8px'}}>
                 <button onClick={()=>setWriteJarId(openJarId)} style={{background:t.writeBtnBg,color:'#fff',border:'none',borderRadius:'20px',padding:'7px 14px',fontSize:'13px',cursor:'pointer',fontWeight:500}}>+ Write</button>
-                <button onClick={()=>setOpenJarId(null)} style={{background:t.closeBtnBg,border:'none',borderRadius:'20px',padding:'7px 12px',fontSize:'13px',cursor:'pointer',color:t.closeBtnColor}}>Close</button>
+                <button onClick={closeJarPanel} style={{background:t.closeBtnBg,border:'none',borderRadius:'20px',padding:'7px 12px',fontSize:'13px',cursor:'pointer',color:t.closeBtnColor}}>Close</button>
               </div>
             </div>
+            <input
+              value={thoughtQuery}
+              onChange={event=>setThoughtQuery(event.target.value)}
+              placeholder="Search thoughts..."
+              aria-label="Search thoughts in this jar"
+              style={{width:'100%',padding:'9px 14px',borderRadius:'12px',border:`1px solid ${t.panelBorder}`,background:t.chitBg,color:t.panelText,fontSize:'13px',outline:'none',marginBottom:'12px'}}
+            />
             {openJarThoughts.length===0 ? (
               <div style={{textAlign:'center',padding:'40px 20px',color:t.panelMuted,fontSize:'14px',lineHeight:'1.7'}}>
-                This jar is empty.<br/><span style={{fontSize:'13px',opacity:0.7}}>Tap + Write to add a thought.</span>
+                {query ? 'No thoughts match.' : 'This jar is empty.'}<br/><span style={{fontSize:'13px',opacity:0.7}}>Tap + Write to add {openJar?.isTodo ? 'a task' : 'a thought'}.</span>
               </div>
             ) : (
               <div style={{display:'flex',flexDirection:'column',gap:'10px'}}>
@@ -635,7 +856,22 @@ export default function Home() {
                   return (
                     <motion.div key={thought.id} initial={{opacity:0,x:-10}} animate={{opacity:1,x:0}} transition={{delay:i*0.05}}
                       onClick={()=>!isLocked&&setViewThought(thought)}
-                      style={{background:t.chitBg,border:`1px solid ${isLocked?t.writeBtnBg+'44':t.chitBorder}`,borderRadius:'12px',padding:'14px 16px',cursor:isLocked?'default':'pointer',opacity:isLocked?0.75:1,backgroundImage:`repeating-linear-gradient(transparent,transparent 27px,${t.chitLines} 27px,${t.chitLines} 28px)`,backgroundSize:'100% 28px',transition:'background 0.3s',display:'flex',alignItems:'center',gap:'12px'}}>
+                      style={{background:t.chitBg,border:`1px solid ${isLocked?t.writeBtnBg+'44':t.chitBorder}`,borderRadius:'12px',padding:'14px 16px',cursor:isLocked?'default':'pointer',opacity:isLocked?0.75:(openJar?.isTodo&&thought.done?0.55:1),backgroundImage:`repeating-linear-gradient(transparent,transparent 27px,${t.chitLines} 27px,${t.chitLines} 28px)`,backgroundSize:'100% 28px',transition:'background 0.3s',display:'flex',alignItems:'center',gap:'12px'}}>
+                      {openJar?.isTodo && !isLocked && (
+                        <button
+                          type="button"
+                          role="checkbox"
+                          aria-checked={Boolean(thought.done)}
+                          aria-label={thought.done ? 'Mark as not done' : 'Mark as done'}
+                          onClick={event=>{
+                            event.stopPropagation()
+                            updateThought(thought.id,{done:!thought.done,doneAt:thought.done?null:new Date().toISOString()})
+                          }}
+                          style={{width:'24px',height:'24px',flexShrink:0,borderRadius:'7px',border:`2px solid ${thought.done?t.writeBtnBg:t.panelMuted}`,background:thought.done?t.writeBtnBg:'transparent',color:'#fff',cursor:'pointer',display:'flex',alignItems:'center',justifyContent:'center',padding:0}}
+                        >
+                          {thought.done && <Check size={15} strokeWidth={3}/>}
+                        </button>
+                      )}
                       {isLocked ? (
                         <div style={{flex:1,minWidth:0}}>
                           <div style={{fontSize:'13px',color:t.writeBtnBg,fontWeight:500,marginBottom:'4px'}}>🔒 Time capsule</div>
@@ -643,12 +879,26 @@ export default function Home() {
                         </div>
                       ) : (
                         <div style={{flex:1,minWidth:0}}>
-                          <div style={{fontSize:'14px',color:t.panelText,lineHeight:'28px',whiteSpace:'nowrap',overflow:'hidden',textOverflow:'ellipsis'}}>{thought.text}</div>
+                          <div style={{fontSize:'14px',color:t.panelText,lineHeight:'28px',whiteSpace:'nowrap',overflow:'hidden',textOverflow:'ellipsis',textDecoration:openJar?.isTodo&&thought.done?'line-through':'none'}}>{thought.text || '🎤 Voice note'}</div>
                           <div style={{fontSize:'11px',color:t.panelMuted,marginTop:'4px'}}>{new Date(thought.createdAt).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})}</div>
+                          {thought.audioId && thought.text && <div style={{fontSize:'11px',color:t.panelMuted,marginTop:'4px'}}>🎤 Voice note</div>}
+                          {thought.images?.length>0&&<div style={{fontSize:'11px',color:t.panelMuted,marginTop:'4px'}}>📷 {thought.images.length}</div>}
                         </div>
                       )}
                       {!isLocked && (
                         <div style={{display:'flex',flexShrink:0}}>
+                          <button
+                            type="button"
+                            aria-label="Move thought"
+                            title="Move thought"
+                            onClick={event=>{
+                              event.stopPropagation()
+                              setMoveTarget(thought)
+                            }}
+                            style={{background:'none',border:'none',cursor:'pointer',padding:'8px',color:t.panelMuted}}
+                          >
+                            <ArrowRightLeft size={15}/>
+                          </button>
                           <button
                             type="button"
                             aria-label={thought.pinned?'Unpin thought':'Pin thought'}
@@ -722,9 +972,54 @@ export default function Home() {
             thought={editThought}
             t={t}
             onClose={()=>setEditThought(null)}
-            onSave={text=>{
-              updateThought(editThought.id,{text,editedAt:new Date().toISOString()})
-              setEditThought(null)
+            onSave={async (text,images,voice,removeOld)=>{
+              let audioId
+              if (voice) {
+                try {
+                  audioId = await saveAudio(voice.blob)
+                } catch (error) {
+                  console.error('Could not save replacement voice note:', error)
+                  alert('Could not save the voice note.')
+                  return
+                }
+              }
+
+              const changes = {text,images,editedAt:new Date().toISOString()}
+              if (voice) {
+                changes.audioId = audioId
+                changes.audioDuration = voice.duration
+              } else if (removeOld) {
+                changes.audioId = null
+                changes.audioDuration = null
+              }
+
+              try {
+                if (updateThought(editThought.id,changes)) {
+                  if (voice && editThought.audioId) deleteAudio(editThought.audioId)
+                  else if (removeOld && editThought.audioId) deleteAudio(editThought.audioId)
+                  setEditThought(null)
+                } else {
+                  await discardStagedAudio(audioId)
+                }
+              } catch (error) {
+                await discardStagedAudio(audioId)
+                console.error('Could not update thought:', error)
+                alert('Could not update the thought.')
+              }
+            }}
+          />
+        )}
+      </AnimatePresence>
+      <AnimatePresence>
+        {moveTarget && (
+          <MoveThoughtModal
+            thought={moveTarget}
+            jars={jars}
+            t={t}
+            onClose={()=>setMoveTarget(null)}
+            onMove={jarId=>{
+              moveThought(moveTarget.id,jarId)
+              setMoveTarget(null)
             }}
           />
         )}

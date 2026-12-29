@@ -1,17 +1,26 @@
-import { initializeApp } from 'firebase/app'
-import { getFirestore } from 'firebase/firestore'
+import { getApp, getApps, initializeApp } from 'firebase/app'
+import { getFirestore, initializeFirestore, persistentLocalCache } from 'firebase/firestore'
 import { getAuth } from 'firebase/auth'
 
 const firebaseConfig = {
-  apiKey: "AIzaSyBKgCywgYYqj0401ncntZJSJOOq_peMl7o",
-  authDomain: "jar-of-thoughts.firebaseapp.com",
-  projectId: "jar-of-thoughts",
-  storageBucket: "jar-of-thoughts.firebasestorage.app",
-  messagingSenderId: "36161050234",
-  appId: "1:36161050234:web:d3801f5f240981874a8dc3",
+  apiKey: "AIzaSyC6vC2z4CFkQkZMtFjuxDFPc_h6nfacerY",
+  authDomain: "jar-of-thoughts-c2d4f.firebaseapp.com",
+  projectId: "jar-of-thoughts-c2d4f",
+  storageBucket: "jar-of-thoughts-c2d4f.firebasestorage.app",
+  messagingSenderId: "762011053935",
+  appId: "1:762011053935:web:a8ed673ad78c4d7479029a",
 }
 
-const app = initializeApp(firebaseConfig)
+const app = getApps().length ? getApp() : initializeApp(firebaseConfig)
 
-export const db = getFirestore(app)
+function createFirestore() {
+  try {
+    return initializeFirestore(app, { localCache: persistentLocalCache() })
+  } catch (error) {
+    // Already initialized (happens on dev hot reload)
+    return getFirestore(app)
+  }
+}
+
+export const db = createFirestore()
 export const auth = getAuth(app)

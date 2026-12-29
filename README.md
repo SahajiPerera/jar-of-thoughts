@@ -31,19 +31,23 @@ A warm, personal emotional keepsake app where you write thoughts on digital pape
 - Move thoughts between jars
 - Pin thoughts to keep them at the top of their jar
 - Edit thoughts after writing them
+- Attach up to four compressed pictures to a thought; images are included in backups
+- Record up to three minutes of audio per thought; voice recordings are stored locally in IndexedDB and stay on this device
 - Archive instead of delete
+- Storage quota warnings appear if pictures and thoughts exceed browser storage limits
 
 ### Shelf System
 - Responsive rack layout: jars automatically reflow into shelf rows based on screen width
 - Drag jars to snap them into shelf positions; occupied positions swap, lower shelves auto-scroll into view, and the layout is saved on this device
+- Search jars by name without changing their shelf positions
 - Desktop: more jars per shelf row; Mobile: fewer, more rows
 - Smooth reflow animation when screen resizes or new jars are added
 - Scrollable shelves with fire + archive bar fixed at the bottom
 
 ### Search & Stats
-- Search across all thoughts by keyword
-- Stats page: total thoughts, jar breakdown, donut chart, 6-month writing activity bar chart, active days, average words, journey span
-- Archive page: view, restore, or permanently delete archived thoughts
+- Search across all thoughts by keyword, or search within an open jar (locked capsule contents are excluded from keyword matches)
+- Stats page: total thoughts, jar breakdown, donut chart, 6-month writing activity bar chart, monthly jar activity, active days, average words, journey span
+- Archive page: view archived thoughts grouped by jar, including picture thumbnails; restore or permanently delete entries
 
 ### Themes & Appearance
 - 5 colour themes: **Amber** (warm brown), **Sage** (forest green), **Rose** (dusty rose), **Slate** (blue-grey), **Lavender** (purple)
@@ -56,6 +60,7 @@ A warm, personal emotional keepsake app where you write thoughts on digital pape
   - On Android: shares via native share sheet (Drive, Gmail, etc.)
   - On browser: downloads as a file
 - **Import**: restore everything from an exported file
+- Voice note audio stays in this device's IndexedDB; exports and cloud sync do not include recordings
 
 ### PWA / Android
 - Installable as a PWA — open in Chrome → Add to Home Screen → works like a native app
@@ -73,14 +78,16 @@ A warm, personal emotional keepsake app where you write thoughts on digital pape
 | Framework | React + Vite |
 | Styling | Tailwind CSS v4 + inline styles |
 | Animations | Framer Motion |
-| Routing | React Router v6 |
+| Routing | React Router |
 | Date handling | dayjs |
 | Icons | Lucide React |
-| Storage | localStorage |
+| Authentication | Firebase Authentication (email/password) |
+| Cloud database | Cloud Firestore with per-user data and offline cache |
+| Local storage | IndexedDB for voice recordings; localStorage for theme preferences |
 | PWA | vite-plugin-pwa + Workbox |
 | Android | Capacitor |
 
-**100% free. No backend. No database. No subscriptions.**
+Firebase provides the account service and cloud database. Firestore syncs jars, thoughts, and archive entries across signed-in devices. Voice recordings remain on the device where they were made.
 
 ---
 
@@ -134,17 +141,29 @@ jar-of-thoughts/
 │   ├── icon-192.png
 │   └── icon-512.png
 ├── src/
+│   ├── contexts/
+│   │   ├── AuthProvider.jsx # Firebase authentication state and actions
+│   │   └── DataProvider.jsx # Per-user Firestore sync, migration, and CRUD
 │   ├── hooks/
-│   │   ├── useJars.js      # Jar CRUD + localStorage
-│   │   ├── useThoughts.js  # Thought CRUD + archive
+│   │   ├── useJars.js      # Jar data adapter
+│   │   ├── useThoughts.js  # Thought/archive data adapter
+│   │   ├── useAuth.js      # Authentication hook
+│   │   ├── useData.js      # Shared Firestore data hook
 │   │   └── useTheme.js     # Shared theme reader
+│   ├── utils/
+│   │   ├── images.js       # Compresses selected images for local storage
+│   │   └── audioStore.js   # Stores voice note blobs in IndexedDB
+│   ├── firebase.js         # Firebase app, Auth, and Firestore initialization
 │   ├── components/
 │   │   ├── JarSVG.jsx      # Glass jar illustration
 │   │   ├── ChitPaper.jsx   # Draggable paper chit
+│   │   ├── VoiceRecorder.jsx # Records voice notes
+│   │   ├── AudioPlayer.jsx  # Plays stored voice notes
 │   │   ├── AppHeader.jsx   # Shared top bar
 │   │   └── ...
 │   ├── screens/
 │   │   ├── Home.jsx        # Shelf + all interactions
+│   │   ├── Login.jsx       # Email/password sign-in and account creation
 │   │   ├── Stats.jsx       # Analytics
 │   │   ├── Search.jsx      # Keyword search
 │   │   └── Archive.jsx     # Archived thoughts
@@ -157,25 +176,30 @@ jar-of-thoughts/
 
 ---
 
-## 🔮 Planned (Not Yet Applied)
+## 🔥 Firebase Setup
 
-- **Firestore cloud sync** — Firebase project created, Auth + Firestore enabled, hooks written. Paused before integration. Will enable real-time sync across devices when resumed.
+The Firebase web app configuration is in `src/firebase.js`. Before using the app, complete these steps in the Firebase console for that project:
 
----
+1. In **Authentication → Sign-in method**, enable **Email/Password**. Add your deployed site hostname under **Authentication → Settings → Authorized domains** if it is not already listed.
+2. Create a **Cloud Firestore** database.
+3. In **Firestore → Rules**, publish rules that restrict each account to its own data:
 
-## 💾 Data Storage
+```text
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{uid}/{document=**} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+  }
+}
+```
 
-All data lives in your browser's `localStorage`:
+The app stores records under `users/{uid}/jars`, `users/{uid}/thoughts`, and `users/{uid}/archive`; account initialization metadata is under `users/{uid}/meta`. Do not replace these rules with public read/write access. The Firebase web configuration is included in the client app; Firestore rules, not a hidden client key, enforce user data access.
 
-| Key | Contents |
-|---|---|
-| `jot_jars` | Your jar list |
-| `jot_thoughts` | All thoughts |
-| `jot_archive` | Archived thoughts |
-| `jot_dark` | Dark mode preference |
-| `jot_theme` | Active theme name |
+On first sign-in, the app offers to upload existing jars and thoughts from this device. Choose **Cancel/No** to start with the default jars instead. Theme preferences remain local to each device. Firestore's local cache supports offline reads and queues writes to sync when the device reconnects.
 
-Use the **Export** feature on the Stats page to back up your data regularly.
+Voice recordings are device-local and do not sync between accounts or devices. Export a backup from the Stats page regularly; backup files include the jar and thought records, but not voice audio.
 
 ---
 

@@ -1,10 +1,12 @@
 // Updated ChitPaper — shows drag targets as overlays while dragging
 
 import { useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { motion, AnimatePresence, useDragControls } from 'framer-motion'
+import AudioPlayer from './AudioPlayer'
 
 export function ChitPaper({ thought, jar, onDrop, onClose, t }) {
   const [dragging, setDragging] = useState(false)
+  const dragControls = useDragControls()
 
   return (
     <motion.div
@@ -88,6 +90,8 @@ export function ChitPaper({ thought, jar, onDrop, onClose, t }) {
       {/* Draggable chit */}
       <motion.div
         drag
+        dragListener={false}
+        dragControls={dragControls}
         dragMomentum={false}
         initial={{ opacity: 0, scale: 0.85, y: 30 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -96,17 +100,20 @@ export function ChitPaper({ thought, jar, onDrop, onClose, t }) {
         onDragStart={() => setDragging(true)}
         onDragEnd={(_, info) => {
           setDragging(false)
-          onDrop(info.point)
+          onDrop({
+            x: info.point.x - window.scrollX,
+            y: info.point.y - window.scrollY,
+          })
         }}
-        style={{ position: 'relative', zIndex: 20, cursor: 'grab', width: '280px' }}
+        style={{ position: 'relative', zIndex: 20, width: 'min(280px, calc(100vw - 40px))' }}
       >
         {/* Hint — only when not dragging */}
         {!dragging && (
           <div style={{
             textAlign: 'center', marginBottom: '10px',
-            fontSize: '11px', color: 'rgba(255,255,255,0.75)',
+            fontSize: '11px', color: 'rgba(255,255,255,0.75)', cursor: 'grab', touchAction: 'none',
           }}>
-            drag to delete or archive
+            <span onPointerDown={event => dragControls.start(event)}>drag to delete or archive</span>
           </div>
         )}
 
@@ -116,14 +123,45 @@ export function ChitPaper({ thought, jar, onDrop, onClose, t }) {
           boxShadow: '0 12px 40px rgba(0,0,0,0.25)',
           border: `1px solid ${t.chitBorder}`,
           backgroundImage: `repeating-linear-gradient(transparent, transparent 27px, ${t.chitLines} 27px, ${t.chitLines} 28px)`,
-          backgroundSize: '100% 28px', minHeight: '160px',
+          backgroundSize: '100% 28px',
+          minHeight: '160px',
+          maxHeight: 'calc(100dvh - 160px)',
+          overflowY: 'auto',
+          overscrollBehavior: 'contain',
+          touchAction: 'pan-y',
         }}>
           <div style={{ fontSize: '11px', color: '#B5804A', marginBottom: '12px', fontWeight: 600, letterSpacing: '0.05em', textTransform: 'uppercase' }}>
             {jar?.emoji} {jar?.name}
           </div>
-          <p style={{ fontSize: '15px', lineHeight: '28px', color: t.panelText, fontFamily: 'Inter, sans-serif', whiteSpace: 'pre-wrap' }}>
-            {thought.text}
-          </p>
+          {thought.text && (
+            <p style={{ fontSize: '15px', lineHeight: '28px', color: t.panelText, fontFamily: 'Inter, sans-serif', whiteSpace: 'pre-wrap' }}>
+              {thought.text}
+            </p>
+          )}
+          {thought.images?.length > 0 && (
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginTop: '14px' }}>
+              {thought.images.map((src, index) => (
+                <img
+                  key={index}
+                  src={src}
+                  alt=""
+                  draggable={false}
+                  style={{
+                    width: thought.images.length === 1 ? '100%' : 'calc(50% - 4px)',
+                    borderRadius: '8px',
+                    objectFit: 'cover',
+                    maxHeight: '180px',
+                    pointerEvents: 'none',
+                  }}
+                />
+              ))}
+            </div>
+          )}
+          {thought.audioId && (
+            <div onPointerDown={event => event.stopPropagation()} style={{ marginTop: '14px' }}>
+              <AudioPlayer audioId={thought.audioId} />
+            </div>
+          )}
           <div style={{ marginTop: '16px', paddingTop: '12px', borderTop: `1px solid ${t.panelBorder}`, fontSize: '11px', color: t.panelMuted }}>
             {new Date(thought.createdAt).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}
             {' · '}

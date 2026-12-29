@@ -174,11 +174,14 @@ export default function JarView() {
                     overflow: 'hidden',
                     textOverflow: 'ellipsis',
                   }}>
-                    {thought.text}
+                    {thought.text || '🎤 Voice note'}
                   </div>
                   <div style={{ fontSize: '11px', color: 'var(--muted)', marginTop: '3px' }}>
                     {dayjs(thought.createdAt).fromNow()}
                   </div>
+                  {thought.audioId && thought.text && (
+                    <div style={{ fontSize: '11px', color: 'var(--muted)', marginTop: '3px' }}>🎤 Voice note</div>
+                  )}
                 </>
               )}
             </div>

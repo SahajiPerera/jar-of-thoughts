@@ -19,7 +19,7 @@ export default function Search() {
 
   const results = query.trim().length < 2
     ? []
-    : thoughts.filter(t => !t.isLocked && t.text.toLowerCase().includes(query.toLowerCase()))
+    : thoughts.filter(t => !t.isLocked && (t.text || '').toLowerCase().includes(query.toLowerCase()))
 
   const grouped = jars
     .map(jar => ({ jar, thoughts: results.filter(t => t.jarId === jar.id) }))

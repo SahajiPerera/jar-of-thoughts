@@ -1,11 +1,11 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Search, BarChart2, Palette, Moon, Sun } from 'lucide-react'
+import { Search, BarChart2, Palette, Moon, Sun, LogOut } from 'lucide-react'
 import { useTheme } from '../hooks/useTheme'
+import { useBackClose } from '../utils/backStack'
+import { useAuth } from '../hooks/useAuth'
 
-// Same 5 themes as Home.jsx's THEMES object — just the bits the
-// picker needs (key, display name, swatch color).
 const THEME_SWATCHES = [
   { key: 'amber', name: 'Amber', swatch: '#C4964A' },
   { key: 'sage', name: 'Sage', swatch: '#6B8F71' },
@@ -14,18 +14,14 @@ const THEME_SWATCHES = [
   { key: 'lavender', name: 'Lavender', swatch: '#8B7AB8' },
 ]
 
-// Shared top bar for non-Home screens (Archive, Stats, Search, ...).
-// Home.jsx keeps its own independent version of this bar — this
-// component exists so every *other* screen can show the same bar
-// without duplicating the logic. It writes to the same localStorage
-// keys ('jot_dark' / 'jot_theme') that useTheme.js polls, so toggling
-// here stays in sync with the rest of the app.
 export default function AppHeader() {
   const navigate = useNavigate()
   const c = useTheme()
+  const { logOut } = useAuth()
   const [dark, setDark] = useState(() => localStorage.getItem('jot_dark') === 'true')
   const [themeName, setThemeName] = useState(() => localStorage.getItem('jot_theme') || 'amber')
   const [showThemePicker, setShowThemePicker] = useState(false)
+  useBackClose(showThemePicker, () => setShowThemePicker(false))
 
   function toggleDark() {
     const n = !dark
@@ -38,10 +34,14 @@ export default function AppHeader() {
     localStorage.setItem('jot_theme', key)
   }
 
+  async function handleLogOut() {
+    if (window.confirm('Log out of this device?')) await logOut()
+  }
+
   return (
     <>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '16px 16px 0', flexShrink: 0 }}>
-        <div>
+        <div onClick={() => navigate('/')} role="link" aria-label="Go to home" style={{ cursor: 'pointer' }}>
           <h1 style={{ fontFamily: 'Playfair Display,serif', fontSize: '20px', fontWeight: 600, color: c.text, lineHeight: 1.2, transition: 'color 0.3s' }}>
             Jar of Thoughts
           </h1>
@@ -65,6 +65,9 @@ export default function AppHeader() {
             style={{ background: c.border, border: 'none', borderRadius: '20px', padding: '5px 9px', cursor: 'pointer', color: c.muted, display: 'flex', alignItems: 'center', transition: 'all 0.3s' }}
           >
             {dark ? <Sun size={15} /> : <Moon size={15} />}
+          </button>
+          <button onClick={handleLogOut} aria-label="Log out" title="Log out" style={{ background: 'none', border: 'none', cursor: 'pointer', color: c.muted, padding: '6px' }}>
+            <LogOut size={17} />
           </button>
         </div>
       </div>

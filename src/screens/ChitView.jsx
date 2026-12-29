@@ -6,6 +6,8 @@ import dayjs from 'dayjs'
 import relativeTime from 'dayjs/plugin/relativeTime'
 import { useJars } from '../hooks/useJars'
 import { useThoughts } from '../hooks/useThoughts'
+import { useBackClose } from '../utils/backStack'
+import AudioPlayer from '../components/AudioPlayer'
 
 dayjs.extend(relativeTime)
 
@@ -16,6 +18,8 @@ export default function ChitView() {
   const { thoughts, deleteThought, archiveThought, moveThought } = useThoughts()
   const [showDeleteModal, setShowDeleteModal] = useState(false)
   const [showMoveModal, setShowMoveModal] = useState(false)
+  useBackClose(showDeleteModal, () => setShowDeleteModal(false))
+  useBackClose(showMoveModal, () => setShowMoveModal(false))
 
   const thought = thoughts.find(t => t.id === thoughtId)
   const jar = thought ? jars.find(j => j.id === thought.jarId) : null
@@ -28,7 +32,12 @@ export default function ChitView() {
 
   function handleDelete() {
     deleteThought(thought.id)
-    navigate(-1)
+    goBack()
+  }
+
+  function goBack() {
+    if (window.history.length > 1) navigate(-1)
+    else navigate('/')
   }
 
   function handleArchive() {
@@ -37,7 +46,7 @@ export default function ChitView() {
   }
 
   function handleMove(newJarId) {
-    moveThought(thought.id, newJarId)
+    if (!moveThought(thought.id, newJarId)) return
     setShowMoveModal(false)
     navigate(`/jar/${newJarId}`)
   }
@@ -55,7 +64,7 @@ export default function ChitView() {
         padding: '24px 20px 16px',
       }}>
         <button
-          onClick={() => navigate(-1)}
+          onClick={goBack}
           style={{
             background: 'none', border: 'none', cursor: 'pointer',
             color: 'var(--muted)', display: 'flex', alignItems: 'center', gap: '4px', fontSize: '14px',
@@ -101,16 +110,30 @@ export default function ChitView() {
           }}
         >
           {/* Thought text */}
-          <p style={{
-            fontSize: '16px',
-            lineHeight: '28px',
-            color: 'var(--text)',
-            fontFamily: 'Inter, sans-serif',
-            marginBottom: '24px',
-            whiteSpace: 'pre-wrap',
-          }}>
-            {thought.text}
-          </p>
+          {thought.text && (
+            <p style={{
+              fontSize: '16px',
+              lineHeight: '28px',
+              color: 'var(--text)',
+              fontFamily: 'Inter, sans-serif',
+              marginBottom: '24px',
+              whiteSpace: 'pre-wrap',
+            }}>
+              {thought.text}
+            </p>
+          )}
+          {thought.images?.length > 0 && (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', marginBottom: '24px' }}>
+              {thought.images.map((src, index) => (
+                <img key={index} src={src} alt="" style={{ width: '100%', borderRadius: '12px' }} />
+              ))}
+            </div>
+          )}
+          {thought.audioId && (
+            <div style={{ marginBottom: '24px' }}>
+              <AudioPlayer audioId={thought.audioId} />
+            </div>
+          )}
 
           {/* Timestamp */}
           <div style={{
