@@ -16,6 +16,7 @@ import { deleteAudio } from '../utils/audioStore'
 
 const DOCUMENT_LIMIT_BYTES = 900_000
 const BATCH_SIZE = 400
+const LEGACY_MIGRATION_KEY = 'jot_legacy_migration_owner'
 const accountInitializations = new Map()
 
 const DEFAULT_JARS = [
@@ -102,20 +103,28 @@ async function commitOperations(operations) {
 async function initializeAccount(uid) {
   const metadataRef = doc(db, 'users', uid, 'meta', 'account')
   const metadata = await getDoc(metadataRef)
-  if (metadata.exists() && metadata.data().initialized) return
+  const migrationOwner = localStorage.getItem(LEGACY_MIGRATION_KEY)
+  if (metadata.exists() && metadata.data().initialized) {
+    if (!migrationOwner) localStorage.setItem(LEGACY_MIGRATION_KEY, uid)
+    return
+  }
 
-  const localJars = normalizePositions(readLocal('jot_jars', DEFAULT_JARS))
-  const localThoughts = readLocal('jot_thoughts', [])
-  const localArchive = readLocal('jot_archive', [])
   const hasLocalData = ['jot_jars', 'jot_thoughts', 'jot_archive']
     .some(key => localStorage.getItem(key) !== null)
-  const migrateLocal = hasLocalData && window.confirm(
-    'Upload this device’s existing jars and thoughts to your new account? Voice recordings stay on this device.',
-  )
+  let migrateLocal = migrationOwner === uid
 
-  const jars = migrateLocal ? localJars : DEFAULT_JARS
-  const thoughts = migrateLocal ? localThoughts : []
-  const archive = migrateLocal ? localArchive : []
+  if (!migrationOwner) {
+    migrateLocal = hasLocalData && window.confirm(
+      'Upload this device’s existing jars and thoughts to this account? This device’s legacy data can only be assigned to one account. Voice recordings stay on this device.',
+    )
+    localStorage.setItem(LEGACY_MIGRATION_KEY, migrateLocal ? uid : `skipped:${uid}`)
+  }
+
+  const jars = migrateLocal
+    ? normalizePositions(readLocal('jot_jars', DEFAULT_JARS))
+    : DEFAULT_JARS
+  const thoughts = migrateLocal ? readLocal('jot_thoughts', []) : []
+  const archive = migrateLocal ? readLocal('jot_archive', []) : []
   const operations = []
 
   for (const [name, items] of [['jars', jars], ['thoughts', thoughts], ['archive', archive]]) {

@@ -76,9 +76,9 @@ export default function Login() {
 
   return (
     <main className="auth-page" style={{ background: c.bg, color: c.text }}>
-      <section className="auth-card" style={{ background: c.surface, border: `1px solid ${c.border}` }}>
+      <section className="auth-card" style={{ background: c.surface, color: c.text, border: `1px solid ${c.border}` }}>
         <div style={{ fontSize: '32px', marginBottom: '8px' }} aria-hidden="true">🫙</div>
-        <h1 style={{ fontFamily: 'Playfair Display,serif', fontSize: '26px', margin: 0 }}>Jar of Thoughts</h1>
+        <h1 style={{ fontFamily: 'Playfair Display,serif', fontSize: '26px', margin: 0, color: c.text }}>Jar of Thoughts</h1>
         <p style={{ color: c.muted, fontSize: '13px', margin: '8px 0 24px' }}>
           Sign in to keep your thoughts synced across devices.
         </p>

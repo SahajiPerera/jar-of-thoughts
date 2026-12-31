@@ -1,121 +1,96 @@
-// Updated ChitPaper — shows drag targets as overlays while dragging
-
-import { useState } from 'react'
-import { motion, AnimatePresence, useDragControls } from 'framer-motion'
+import { useRef, useState } from 'react'
+import { motion, useMotionValue } from 'framer-motion'
 import AudioPlayer from './AudioPlayer'
 
+// Chit viewer. Drag the chit onto the fire (delete) or the box (archive).
+// Dragging is handled manually with pointer capture so nothing can cancel it midway.
 export function ChitPaper({ thought, jar, onDrop, onClose, t }) {
   const [dragging, setDragging] = useState(false)
-  const dragControls = useDragControls()
+  const [hover, setHover] = useState(null) // 'delete' | 'archive' | null
+  const x = useMotionValue(0)
+  const y = useMotionValue(0)
+  const fireRef = useRef(null)
+  const archiveRef = useRef(null)
+  const st = useRef({ active: false, sx: 0, sy: 0, ox: 0, oy: 0, moved: false })
+
+  const hit = (el, px, py, pad = 40) => {
+    const r = el?.getBoundingClientRect()
+    return !!r && px >= r.left - pad && px <= r.right + pad && py >= r.top - pad && py <= r.bottom + pad
+  }
+  const targetAt = (px, py) => (hit(fireRef.current, px, py) ? 'delete' : hit(archiveRef.current, px, py) ? 'archive' : null)
+
+  const down = e => {
+    if (e.button != null && e.button !== 0) return
+    if (e.target.closest('[data-nodrag]')) return
+    e.currentTarget.setPointerCapture?.(e.pointerId)
+    st.current = { active: true, sx: e.clientX, sy: e.clientY, ox: x.get(), oy: y.get(), moved: false }
+  }
+  const move = e => {
+    const s = st.current
+    if (!s.active) return
+    const dx = e.clientX - s.sx, dy = e.clientY - s.sy
+    if (!s.moved && Math.hypot(dx, dy) < 4) return
+    if (!s.moved) { s.moved = true; setDragging(true) }
+    x.set(s.ox + dx); y.set(s.oy + dy)
+    const tg = targetAt(e.clientX, e.clientY)
+    setHover(h => (h === tg ? h : tg))
+  }
+  const up = e => {
+    const s = st.current
+    if (!s.active) return
+    s.active = false
+    e.currentTarget.releasePointerCapture?.(e.pointerId)
+    if (!s.moved) return
+    const target = targetAt(e.clientX, e.clientY)
+    setDragging(false); setHover(null)
+    if (target) onDrop({ x: e.clientX, y: e.clientY, target })
+    else { x.set(0); y.set(0) } // not on a target: snap back
+  }
+
+  const zoneBase = {
+    position: 'absolute', bottom: '40px', zIndex: 10, pointerEvents: 'none',
+    display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '6px',
+    transition: 'opacity .2s, transform .2s',
+    opacity: dragging ? 1 : 0, transform: dragging ? 'scale(1)' : 'scale(0.8)',
+  }
+  const circle = (color, active) => ({
+    width: '96px', height: '96px', borderRadius: '50%',
+    background: active ? color.replace('A', '0.95') : color.replace('A', '0.75'),
+    border: '3px dashed rgba(255,255,255,0.85)',
+    boxShadow: active ? `0 0 0 6px ${color.replace('A', '0.35')}, 0 10px 30px rgba(0,0,0,.45)` : '0 8px 24px rgba(0,0,0,.4)',
+    display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '44px',
+    transform: active ? 'scale(1.15)' : 'scale(1)', transition: 'transform .15s, box-shadow .15s, background .15s',
+  })
+  const label = { fontSize: '13px', color: '#fff', fontWeight: 700, textShadow: '0 1px 4px rgba(0,0,0,.7)' }
 
   return (
-    <motion.div
-      style={{
-        position: 'fixed', inset: 0,
-        display: 'flex', alignItems: 'center', justifyContent: 'center',
-        zIndex: 200,
-      }}
-    >
-      {/* Backdrop */}
+    <motion.div style={{ position: 'fixed', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 200 }}>
       <motion.div
         initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
         onClick={onClose}
-        style={{
-          position: 'absolute', inset: 0,
-          background: 'rgba(0,0,0,0.45)', backdropFilter: 'blur(3px)',
-        }}
+        style={{ position: 'absolute', inset: 0, background: 'rgba(0,0,0,0.55)', backdropFilter: 'blur(3px)', pointerEvents: dragging ? 'none' : 'auto' }}
       />
 
-      {/* Drop zone overlays — only visible while dragging */}
-      <AnimatePresence>
-        {dragging && (
-          <>
-            {/* Fire — bottom left */}
-            <motion.div
-              id="drop-fire"
-              initial={{ opacity: 0, scale: 0.8, y: 20 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.8 }}
-              style={{
-                position: 'absolute', bottom: '40px', left: '40px',
-                zIndex: 10,
-                display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '6px',
-                pointerEvents: 'none',
-              }}
-            >
-              <div style={{
-                width: '80px', height: '80px', borderRadius: '50%',
-                background: 'rgba(255,107,0,0.15)',
-                border: '2px dashed rgba(255,107,0,0.6)',
-                display: 'flex', alignItems: 'center', justifyContent: 'center',
-                fontSize: '36px',
-              }}>
-                🔥
-              </div>
-              <span style={{ fontSize: '12px', color: 'rgba(255,107,0,0.9)', fontWeight: 600 }}>
-                Delete forever
-              </span>
-            </motion.div>
+      <div ref={fireRef} style={{ ...zoneBase, left: '32px' }}>
+        <div style={circle('rgba(255,90,0,A)', hover === 'delete')}>🔥</div>
+        <span style={label}>Delete forever</span>
+      </div>
+      <div ref={archiveRef} style={{ ...zoneBase, right: '32px' }}>
+        <div style={circle('rgba(70,100,190,A)', hover === 'archive')}>📦</div>
+        <span style={label}>Archive</span>
+      </div>
 
-            {/* Archive — bottom right */}
-            <motion.div
-              id="drop-archive"
-              initial={{ opacity: 0, scale: 0.8, y: 20 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.8 }}
-              style={{
-                position: 'absolute', bottom: '40px', right: '40px',
-                zIndex: 10,
-                display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '6px',
-                pointerEvents: 'none',
-              }}
-            >
-              <div style={{
-                width: '80px', height: '80px', borderRadius: '50%',
-                background: 'rgba(100,120,180,0.15)',
-                border: '2px dashed rgba(100,120,180,0.6)',
-                display: 'flex', alignItems: 'center', justifyContent: 'center',
-                fontSize: '36px',
-              }}>
-                📦
-              </div>
-              <span style={{ fontSize: '12px', color: 'rgba(120,140,200,0.9)', fontWeight: 600 }}>
-                Archive
-              </span>
-            </motion.div>
-          </>
-        )}
-      </AnimatePresence>
-
-      {/* Draggable chit */}
       <motion.div
-        drag
-        dragListener={false}
-        dragControls={dragControls}
-        dragMomentum={false}
-        initial={{ opacity: 0, scale: 0.85, y: 30 }}
-        animate={{ opacity: 1, scale: 1, y: 0 }}
+        initial={{ opacity: 0, scale: 0.85 }}
+        animate={{ opacity: 1, scale: 1 }}
         exit={{ opacity: 0, scale: 0.85 }}
         transition={{ type: 'spring', stiffness: 300, damping: 25 }}
-        onDragStart={() => setDragging(true)}
-        onDragEnd={(_, info) => {
-          setDragging(false)
-          onDrop({
-            x: info.point.x - window.scrollX,
-            y: info.point.y - window.scrollY,
-          })
-        }}
-        style={{ position: 'relative', zIndex: 20, width: 'min(280px, calc(100vw - 40px))' }}
+        onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up}
+        style={{ x, y, position: 'relative', zIndex: 20, width: 'min(280px, calc(100vw - 40px))', touchAction: 'none', userSelect: 'none', WebkitUserSelect: 'none', cursor: dragging ? 'grabbing' : 'grab' }}
       >
-        {/* Hint — only when not dragging */}
-        {!dragging && (
-          <div style={{
-            textAlign: 'center', marginBottom: '10px',
-            fontSize: '11px', color: 'rgba(255,255,255,0.75)', cursor: 'grab', touchAction: 'none',
-          }}>
-            <span onPointerDown={event => dragControls.start(event)}>drag to delete or archive</span>
-          </div>
-        )}
+        <div style={{ opacity: dragging ? 0 : 1, textAlign: 'center', marginBottom: '10px', fontSize: '11px', color: 'rgba(255,255,255,0.75)' }}>
+          drag to delete or archive
+        </div>
 
         <div style={{
           background: t.chitBg,
@@ -128,7 +103,7 @@ export function ChitPaper({ thought, jar, onDrop, onClose, t }) {
           maxHeight: 'calc(100dvh - 160px)',
           overflowY: 'auto',
           overscrollBehavior: 'contain',
-          touchAction: 'pan-y',
+          
         }}>
           <div style={{ fontSize: '11px', color: '#B5804A', marginBottom: '12px', fontWeight: 600, letterSpacing: '0.05em', textTransform: 'uppercase' }}>
             {jar?.emoji} {jar?.name}
@@ -158,7 +133,7 @@ export function ChitPaper({ thought, jar, onDrop, onClose, t }) {
             </div>
           )}
           {thought.audioId && (
-            <div onPointerDown={event => event.stopPropagation()} style={{ marginTop: '14px' }}>
+            <div data-nodrag onPointerDown={event => event.stopPropagation()} style={{ marginTop: '14px' }}>
               <AudioPlayer audioId={thought.audioId} />
             </div>
           )}

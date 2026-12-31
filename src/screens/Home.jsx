@@ -693,17 +693,14 @@ export default function Home() {
     if (viewThought?.jarId === jarId) setViewThought(null)
   }
 
-  function handleChitDrop(point) {
+  function handleChitDrop({ x, y, target }) {
     if (!viewThought) return
-    const { x, y } = point
     if (!Number.isFinite(x) || !Number.isFinite(y)) return
 
     const id = viewThought.id
-    const width = window.innerWidth
-    const height = window.innerHeight
-    if (y > height * 0.6 && x < width * 0.45) {
+    if (target === 'delete') {
       setBurning(true); setTimeout(() => removeThought(id), 600); setViewThought(null)
-    } else if (y > height * 0.6 && x > width * 0.55) {
+    } else if (target === 'archive') {
       setArchiveOpen(true); setTimeout(() => setArchiveOpen(false), 1200)
       archiveThought(id); setViewThought(null)
     }

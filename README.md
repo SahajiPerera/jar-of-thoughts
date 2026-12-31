@@ -197,7 +197,7 @@ service cloud.firestore {
 
 The app stores records under `users/{uid}/jars`, `users/{uid}/thoughts`, and `users/{uid}/archive`; account initialization metadata is under `users/{uid}/meta`. Do not replace these rules with public read/write access. The Firebase web configuration is included in the client app; Firestore rules, not a hidden client key, enforce user data access.
 
-On first sign-in, the app offers to upload existing jars and thoughts from this device. Choose **Cancel/No** to start with the default jars instead. Theme preferences remain local to each device. Firestore's local cache supports offline reads and queues writes to sync when the device reconnects.
+On the first account used on a device, the app may offer to upload legacy jars and thoughts stored there. That legacy data is assigned to at most one account on that device; the choice is remembered, so a later account will not inherit it. Sign in to the intended account before accepting the migration. If you skip it or need to move legacy data later, use Export/Import backup. New jars and thoughts are stored in that account's Firestore data and are not shared through localStorage. Theme preferences remain local to each device. Firestore's local cache supports offline reads and queues writes to sync when the device reconnects.
 
 Voice recordings are device-local and do not sync between accounts or devices. Export a backup from the Stats page regularly; backup files include the jar and thought records, but not voice audio.
 
