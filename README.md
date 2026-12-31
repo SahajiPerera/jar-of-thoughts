@@ -1,8 +1,48 @@
 # 🫙 Jar of Thoughts
 
+
 A warm, personal emotional keepsake app where you write thoughts on digital paper chits and drop them into themed glass jars. Revisit them later — sometimes years later — exactly as you wrote them.
 
 > *Not a notes app. Not a journal. A quiet corner for pieces of your heart.*
+
+**🌐 Open the app: [https://jar-of-thoughts-c2d4f.web.app](https://jar-of-thoughts-c2d4f.web.app)**
+
+## 💭 The idea
+
+Most of us carry a lot inside our heads: worries we can't say out loud, small joys we don't want to forget, words we never sent, dreams we're not ready to share. Thoughts that stay in the mind keep going around in circles. Writing them down is one of the simplest ways to let them go.
+
+Many people already do this with paper. They write a feeling on a small slip, fold it, and put it into a glass jar. The jar fills up over time, and when they feel ready, weeks or months later, they open it and read what their past self was carrying.
+
+**Jar of Thoughts** brings that habit to your phone and computer:
+
+1. **Write it.** Put whatever is on your mind on a paper chit, as text, pictures, or a voice note.
+2. **Drop it in a jar.** Pick a jar for how it feels (Love, Sadness, Gratitude, Unsent Words, or one you make yourself). The thought leaves your head and rests safely in the jar.
+3. **Feel lighter.** You don't have to keep holding it, and you don't have to share it with anyone.
+4. **Read it later, if you want.** Open a jar after a while and read your old thoughts, each with the exact date and time you wrote it. You can also lock a thought as a **time capsule** so it stays sealed until a date you choose.
+
+No feed, no likes, no followers. Only you and your jars.
+
+---
+
+## 📱 Use & Install the App
+
+### Option 1: In the browser (any device)
+Open **[https://jar-of-thoughts-c2d4f.web.app](https://jar-of-thoughts-c2d4f.web.app)**, create an account, and start writing.
+
+### Option 2: Install on your phone from the link (no APK, no app store)
+- **Android (Chrome):** open the link → **⋮** → **Install app** (or **Add to Home screen**)
+- **iPhone (Safari):** open the link → **Share** → **Add to Home Screen**
+- **Computer (Chrome / Edge):** click the install icon at the right end of the address bar
+
+### Option 3: Install the Android APK
+> The APK is for direct installation. It is not on the Play Store.
+
+1. On your phone, download **JarOfThoughts-v2.0.apk** from:
+   https://github.com/SahajiPerera/jar-of-thoughts/releases/download/v2.0/JarOfThoughts-v2.0.apk.apk
+   (newest version always at [Releases](https://github.com/SahajiPerera/jar-of-thoughts/releases/latest))
+2. Open the downloaded file. If Android asks, allow your browser or file manager to **install unknown apps**.
+3. If you see a "may be harmful" warning (normal for APKs outside the Play Store), tap **Install anyway**.
+4. Tap **Open** and sign in with your account.
 
 ---
 
@@ -14,6 +54,12 @@ A warm, personal emotional keepsake app where you write thoughts on digital pape
 - **Read & drag** — open a jar, pull out a chit, read it with its original timestamp
 - **Drag to delete** — drag a chit to the 🔥 fire pit to burn it permanently
 - **Drag to archive** — drag a chit to the 📦 steel box to archive it safely
+
+### Accounts & Help
+- Sign up and sign in with email and password, with password reset
+- Your jars, thoughts and archive sync in real time across your devices and work offline
+- First-login introduction (5 short screens) and a full "How it works" guide you can reopen any time
+- Animated sign-in page that follows your theme
 
 ### Jars
 - 7 default jars: Love ❤️, Life 🌿, Sadness 🌧, Neutral ☁️, Dreams ✨, Gratitude 🌻, Unsent Words 🔥
@@ -100,22 +146,13 @@ Firebase provides the account service and cloud database. Firestore syncs jars, 
 ### Install & Run
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/jar-of-thoughts.git
+git clone https://github.com/SahajiPerera/jar-of-thoughts.git
 cd jar-of-thoughts
 npm install
 npm run dev
 ```
 
 Open [http://localhost:5173](http://localhost:5173) in your browser.
-
----
-
-## 📱 Install on Phone (PWA — No App Store)
-
-1. Run `npm run build` then `npx vercel --prod` to deploy (free on [vercel.com](https://vercel.com))
-2. Open your Vercel URL in **Chrome on Android**
-3. Tap the three-dot menu → **Add to Home Screen**
-4. Done — it installs like a real app, works offline, no Play Store needed
 
 ---
 
@@ -128,7 +165,41 @@ npm run build
 npx cap sync android
 ```
 
-Then open the `android/` folder in Android Studio and run on your device.
+Then open the `android/` folder in Android Studio and wait for Gradle sync to finish. To run on your device, press **Run**. To make an installable file, choose **Build → Build Bundle(s) / APK(s) → Build APK(s)**. The file is created at:
+
+```
+android/app/build/outputs/apk/debug/app-debug.apk
+```
+
+After any code change, run `npm run build` and `npx cap sync android` again, **uninstall the old app** from the phone, then install the new build so you don't keep a stale copy.
+
+### Publish the APK for others
+Upload it to your repository's **Releases** (GitHub → Releases → Create a new release → attach the `.apk`) and share the download link above.
+
+---
+
+## ☁️ Deploy to Firebase Hosting
+
+`firebase.json` must point at Vite's build folder and rewrite all routes to `index.html`:
+
+```json
+{
+  "hosting": {
+    "public": "dist",
+    "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
+    "rewrites": [{ "source": "**", "destination": "/index.html" }]
+  }
+}
+```
+
+```bash
+npm install -g firebase-tools
+firebase login
+npm run build
+firebase deploy --only hosting
+```
+
+After deploying, hard-refresh the site (Ctrl+Shift+R). Installed apps may need to be closed and reopened to load the new version.
 
 ---
 
@@ -210,3 +281,7 @@ Playfair Display & Inter via Google Fonts. Fire and steel box animations hand-cr
 ---
 
 *Made with warmth. Every note becomes a small preserved moment in time.*
+
+---
+
+© 2026 Sahaji · Serhea. All rights reserved.
