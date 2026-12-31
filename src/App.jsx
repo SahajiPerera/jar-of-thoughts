@@ -6,6 +6,8 @@ import { AuthProvider } from './contexts/AuthProvider.jsx'
 import { useAuth } from './hooks/useAuth'
 import { DataProvider } from './contexts/DataProvider.jsx'
 import { useData } from './hooks/useData'
+import Footer from './components/Footer'
+import Onboarding from './components/Onboarding'
 import Home from './screens/Home'
 import JarView from './screens/JarView'
 import ChitView from './screens/ChitView'
@@ -34,6 +36,15 @@ function ProtectedRoute({ children }) {
   }
   if (!ready) return <main className="auth-page">Loading your journal…</main>
   return children
+}
+
+function SignedInOnboarding() {
+  const { user, loading } = useAuth()
+  const { ready } = useData()
+  const { pathname } = useLocation()
+
+  if (!user || loading || !ready || pathname === '/login') return null
+  return <Onboarding />
 }
 
 // Handles Android's hardware/gesture back action.
@@ -90,6 +101,8 @@ export default function App() {
               <Route path="/archive" element={<ProtectedRoute><Archive /></ProtectedRoute>} />
               <Route path="*" element={<ProtectedRoute><Navigate to="/" replace /></ProtectedRoute>} />
             </Routes>
+            <SignedInOnboarding />
+            <Footer />
           </div>
         </DataProvider>
       </AuthProvider>

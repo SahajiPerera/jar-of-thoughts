@@ -24,12 +24,12 @@ const THEMES = {
 }
 
 export function useTheme() {
-  const [themeName, setThemeName] = useState(() => localStorage.getItem('jot_theme') || 'amber')
+  const [themeName, setThemeName] = useState(() => localStorage.getItem('jot_theme') || 'slate')
   const [dark, setDark] = useState(() => localStorage.getItem('jot_dark') === 'true')
 
   useEffect(() => {
     function onStorage() {
-      setThemeName(localStorage.getItem('jot_theme') || 'amber')
+      setThemeName(localStorage.getItem('jot_theme') || 'slate')
       setDark(localStorage.getItem('jot_dark') === 'true')
     }
     window.addEventListener('storage', onStorage)
@@ -38,6 +38,6 @@ export function useTheme() {
     return () => { window.removeEventListener('storage', onStorage); clearInterval(id) }
   }, [])
 
-  const palette = THEMES[themeName] || THEMES.amber
+  const palette = THEMES[themeName] || THEMES.slate
   return dark ? palette.dark : palette.light
 }

@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { ArrowLeft, Download, Upload, Check } from 'lucide-react'
+import { ArrowLeft, Download, Upload, Check, CircleHelp } from 'lucide-react'
 import dayjs from 'dayjs'
 import { Filesystem, Directory, Encoding } from '@capacitor/filesystem'
 import { Share } from '@capacitor/share'
@@ -11,6 +11,7 @@ import { useTheme } from '../hooks/useTheme'
 import { useAuth } from '../hooks/useAuth'
 import { useData } from '../hooks/useData'
 import AppHeader from '../components/AppHeader'
+import { openOnboarding } from '../components/Onboarding'
 
 function SectionTitle({ children, color }) {
   return (
@@ -238,6 +239,13 @@ export default function Stats() {
             <ArrowLeft size={22} />
           </button>
           <h2 style={{ color: c.text }}>Your Stats</h2>
+          <button
+            type="button"
+            onClick={openOnboarding}
+            style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: '6px', background: 'none', color: c.muted, border: `1px solid ${c.border}`, borderRadius: '10px', padding: '8px 10px', fontSize: '12px', cursor: 'pointer' }}
+          >
+            <CircleHelp size={15} /> How it works
+          </button>
         </div>
 
         <div className="subpage-card" style={{ background: c.surface, border: `1px solid ${c.border}`, marginBottom: '16px' }}>

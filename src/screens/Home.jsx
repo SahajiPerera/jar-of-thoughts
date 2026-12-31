@@ -1,7 +1,7 @@
 import { useState, useRef } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
-import { BarChart2, Search, Moon, Sun, Palette, Plus, X, Pencil, Trash2, Pin, ArrowRightLeft, Check, LogOut } from 'lucide-react'
+import { BarChart2, Search, Moon, Sun, Palette, Plus, X, Pencil, Trash2, Pin, ArrowRightLeft, Check, LogOut, CircleHelp } from 'lucide-react'
 import { useJars } from '../hooks/useJars'
 import { useThoughts } from '../hooks/useThoughts'
 import { useAuth } from '../hooks/useAuth'
@@ -12,6 +12,7 @@ import VoiceRecorder from '../components/VoiceRecorder'
 import { fileToCompressedDataURL } from '../utils/images'
 import { deleteAudio, saveAudio } from '../utils/audioStore'
 import { useBackClose } from '../utils/backStack'
+import { openOnboarding } from '../components/Onboarding'
 
 // ─── Themes ──────────────────────────────────────────────────
 const THEMES = {
@@ -22,7 +23,7 @@ const THEMES = {
   lavender: { name:'Lavender', swatch:'#8B7AB8', light:{pageBg:'linear-gradient(180deg,#F4F0FC,#E8E0F5,#D8CCEE)',shelfBg:'linear-gradient(180deg,#8B7AB8,#6E5E9A)',shelfBorder:'#A090C8',shelfShadow:'rgba(40,20,80,0.2)',woodGrain:'rgba(0,0,0,0.06)',titleColor:'#1E1430',subtitleColor:'rgba(30,20,48,0.5)',iconColor:'rgba(30,20,48,0.45)',jarLabelActive:'#5E4E88',jarLabel:'rgba(30,20,48,0.5)',hintText:'rgba(30,20,48,0.3)',panelBg:'#FAF7FF',panelText:'#1E1430',panelMuted:'#6A5880',panelBorder:'rgba(30,20,48,0.1)',panelHandle:'rgba(30,20,48,0.15)',chitBg:'#F5F0FF',chitBorder:'rgba(30,20,48,0.1)',chitLines:'rgba(30,20,48,0.06)',writeBtnBg:'#6E5E9A',closeBtnBg:'rgba(30,20,48,0.08)',closeBtnColor:'#6A5880',toggleBg:'rgba(30,20,48,0.08)',labelInk:'rgba(30,15,50,0.8)',deleteLabel:'rgba(200,80,0,0.8)',archiveLabel:'rgba(80,80,100,0.7)',ambientFire:'rgba(255,107,0,0.05)',lowerShelfBg:'linear-gradient(180deg,#7A68A8,#5E4E88)',lowerShelfBorder:'#9080B8'},dark:{pageBg:'linear-gradient(180deg,#0E0818,#180E28,#221638)',shelfBg:'linear-gradient(180deg,#3A2860,#281848)',shelfBorder:'#4E3878',shelfShadow:'rgba(0,0,0,0.45)',woodGrain:'rgba(0,0,0,0.15)',titleColor:'#E0D8F8',subtitleColor:'rgba(224,216,248,0.45)',iconColor:'rgba(224,216,248,0.55)',jarLabelActive:'#B8A8E8',jarLabel:'rgba(224,216,248,0.5)',hintText:'rgba(224,216,248,0.25)',panelBg:'#120C20',panelText:'#E0D8F8',panelMuted:'#8878B0',panelBorder:'rgba(224,216,248,0.1)',panelHandle:'rgba(224,216,248,0.15)',chitBg:'#1A1030',chitBorder:'rgba(224,216,248,0.08)',chitLines:'rgba(224,216,248,0.04)',writeBtnBg:'#6E5E9A',closeBtnBg:'rgba(224,216,248,0.08)',closeBtnColor:'#8878B0',toggleBg:'rgba(224,216,248,0.08)',labelInk:'rgba(210,190,250,0.85)',deleteLabel:'rgba(255,107,0,0.7)',archiveLabel:'rgba(156,163,175,0.7)',ambientFire:'rgba(255,107,0,0.12)',lowerShelfBg:'linear-gradient(180deg,#302050,#201040)',lowerShelfBorder:'#3E2868'} },
 }
 
-const JAR_EMOJIS = ['🫙','💝','❤️','🌿','🌧','☁️','✨','🌻','🔥','🌊','🍃','🌸','🦋','⭐','🌙','☀️','🍀','🎵','🌈','💫','🕊️','📚','🎨','🎬','☕','🍎','🐶','🐱','🌹','💭','🎯','🏆','🧠','🛌','✈️','🏡','💌','🎁','🪴','🔮','🌅','⚡','🍂','❄️']
+const JAR_EMOJIS = ['🍯','💝','❤️','🌿','🌧','☁️','✨','🌻','🔥','🌊','🍃','🌸','🦋','⭐','🌙','☀️','🍀','🎵','🌈','💫','🕊️','📚','🎨','🎬','☕','🍎','🐶','🐱','🌹','💭','🎯','🏆','🧠','🛌','✈️','🏡','💌','🎁','🪴','🔮','🌅','⚡','🍂','❄️']
 const JAR_COLORS = ['#f4b8cb','#a8d5a2','#9ec5e8','#c8c8c8','#c5b8f0','#f5cc7a','#f0a890','#a8c8f0','#f0d8a8','#c8f0d8','#f0c8e8','#d8c8f0','#e57373','#ff8a65','#ffb74d','#fff176','#aed581','#4db6ac','#4dd0e1','#64b5f6','#7986cb','#ba68c8','#a1887f','#90a4ae']
 
 async function discardStagedAudio(audioId) {
@@ -373,7 +374,7 @@ function JarOptionsModal({ jar, onUpdate, onDelete, onClose, t }) {
 
 function AddJarModal({ onAdd, onClose, t }) {
   const [name,setName]=useState('')
-  const [emoji,setEmoji]=useState('🫙')
+  const [emoji,setEmoji]=useState('🍯')
   const [color,setColor]=useState('#f4b8cb')
   const [isTodo,setIsTodo]=useState(false)
   return (
@@ -515,7 +516,7 @@ export default function Home() {
   const { thoughts, addThought, deleteThought, archiveThought, moveThought, updateThought } = useThoughts()
 
   const [dark, setDark]           = useState(() => localStorage.getItem('jot_dark') === 'true')
-  const [themeName, setThemeName] = useState(() => localStorage.getItem('jot_theme') || 'amber')
+  const [themeName, setThemeName] = useState(() => localStorage.getItem('jot_theme') || 'slate')
   const [openJarId, setOpenJarId] = useState(null)
   const [writeJarId, setWriteJarId] = useState(null)
   const [viewThought, setViewThought] = useState(null)
@@ -533,7 +534,7 @@ export default function Home() {
   const fireRef      = useRef(null)
   const archiveRef   = useRef(null)
 
-  const theme = THEMES[themeName] || THEMES.amber
+  const theme = THEMES[themeName] || THEMES.slate
   const t     = dark ? theme.dark : theme.light
   const actionBar = dark ? ACTION_BAR.dark : ACTION_BAR.light
 
@@ -729,7 +730,7 @@ export default function Home() {
   const doneCount = jarOpenThoughts.filter(th => th.done).length
 
   return (
-    <div style={{height:'100vh',minHeight:'100vh',background:t.pageBg,display:'flex',flexDirection:'column',position:'relative',overflow:'hidden',transition:'background 0.4s ease'}}>
+    <div style={{height:'100vh',minHeight:'100vh',paddingBottom:'70px',background:t.pageBg,display:'flex',flexDirection:'column',position:'relative',overflow:'hidden',transition:'background 0.4s ease'}}>
 
       {/* Ambient fire glow */}
       <div style={{position:'fixed',bottom:'120px',right:'20px',width:'160px',height:'160px',background:`radial-gradient(circle,${t.ambientFire} 0%,transparent 70%)`,pointerEvents:'none',zIndex:0}}/>
@@ -747,6 +748,7 @@ export default function Home() {
           <button onClick={toggleDark} style={{background:t.toggleBg,border:'none',borderRadius:'20px',padding:'5px 9px',cursor:'pointer',color:t.iconColor,display:'flex',alignItems:'center',transition:'all 0.3s'}}>
             {dark ? <Sun size={15}/> : <Moon size={15}/>}
           </button>
+          <button onClick={openOnboarding} aria-label="How it works" title="How it works" style={{background:'none',border:'none',cursor:'pointer',color:t.iconColor,padding:'6px'}}><CircleHelp size={17}/></button>
           <button onClick={handleLogOut} aria-label="Log out" title="Log out" style={{background:'none',border:'none',cursor:'pointer',color:t.iconColor,padding:'6px'}}><LogOut size={17}/></button>
         </div>
       </div>
@@ -809,7 +811,12 @@ export default function Home() {
             <FirePit/>
             <span style={{fontSize:'9px',color:actionBar.delete,fontWeight:500}}>delete</span>
           </div>
-          <div style={{fontSize:'10px',color:actionBar.hint,textAlign:'center',lineHeight:'1.6'}}>drag chit to<br/>delete or archive</div>
+          <div style={{display:'flex',flexDirection:'column',alignItems:'center'}}>
+            <div style={{fontSize:'10px',color:actionBar.hint,textAlign:'center',lineHeight:'1.6'}}>drag chit to<br/>delete or archive</div>
+            <div style={{ fontSize: '10px', color: '#fff', opacity: 0.9, marginTop: '6px', letterSpacing: '0.02em' }}>
+              © 2026 Sahaji · Serhea
+            </div>
+          </div>
           <div ref={archiveRef} onClick={()=>navigate('/archive')} style={{display:'flex',flexDirection:'column',alignItems:'center',gap:'2px',cursor:'pointer'}}>
             <SteelBox isOpen={archiveOpen}/>
             <span style={{fontSize:'9px',color:actionBar.archive,fontWeight:500}}>archive</span>

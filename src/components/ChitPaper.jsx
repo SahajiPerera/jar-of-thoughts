@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { motion, useMotionValue } from 'framer-motion'
 import AudioPlayer from './AudioPlayer'
 
@@ -19,33 +19,78 @@ export function ChitPaper({ thought, jar, onDrop, onClose, t }) {
   }
   const targetAt = (px, py) => (hit(fireRef.current, px, py) ? 'delete' : hit(archiveRef.current, px, py) ? 'archive' : null)
 
-  const down = e => {
-    if (e.button != null && e.button !== 0) return
-    if (e.target.closest('[data-nodrag]')) return
-    e.currentTarget.setPointerCapture?.(e.pointerId)
-    st.current = { active: true, sx: e.clientX, sy: e.clientY, ox: x.get(), oy: y.get(), moved: false }
-  }
-  const move = e => {
+  const cardRef = useRef(null)
+  const begin = (cx, cy) => { st.current = { active: true, sx: cx, sy: cy, ox: x.get(), oy: y.get(), moved: false } }
+  const track = (cx, cy) => {
     const s = st.current
     if (!s.active) return
-    const dx = e.clientX - s.sx, dy = e.clientY - s.sy
+    const dx = cx - s.sx, dy = cy - s.sy
     if (!s.moved && Math.hypot(dx, dy) < 4) return
     if (!s.moved) { s.moved = true; setDragging(true) }
     x.set(s.ox + dx); y.set(s.oy + dy)
-    const tg = targetAt(e.clientX, e.clientY)
+    const tg = targetAt(cx, cy)
     setHover(h => (h === tg ? h : tg))
   }
-  const up = e => {
+  const finish = (cx, cy) => {
     const s = st.current
     if (!s.active) return
     s.active = false
-    e.currentTarget.releasePointerCapture?.(e.pointerId)
     if (!s.moved) return
-    const target = targetAt(e.clientX, e.clientY)
+    const target = targetAt(cx, cy)
     setDragging(false); setHover(null)
-    if (target) onDrop({ x: e.clientX, y: e.clientY, target })
-    else { x.set(0); y.set(0) } // not on a target: snap back
+    if (target) onDrop({ x: cx, y: cy, target })
+    else { x.set(0); y.set(0) }
   }
+
+  // Mouse / pen via pointer events (touch is handled natively below, which is more reliable in Android WebView)
+  const down = e => {
+    if (e.pointerType === 'touch' || (e.button != null && e.button !== 0)) return
+    if (e.target.closest('[data-nodrag]')) return
+    e.currentTarget.setPointerCapture?.(e.pointerId)
+    begin(e.clientX, e.clientY)
+  }
+  const move = e => { if (e.pointerType !== 'touch') track(e.clientX, e.clientY) }
+  const up = e => {
+    if (e.pointerType === 'touch') return
+    e.currentTarget.releasePointerCapture?.(e.pointerId)
+    finish(e.clientX, e.clientY)
+  }
+
+  // Touch: non-passive native listeners so preventDefault stops the WebView from scrolling/cancelling
+  useEffect(() => {
+    const el = cardRef.current
+    if (!el) return
+    let id = null
+    const find = list => [...list].find(tc => tc.identifier === id)
+    const ts = e => {
+      if (id !== null || e.target.closest('[data-nodrag]')) return
+      const tc = e.changedTouches[0]
+      id = tc.identifier
+      begin(tc.clientX, tc.clientY)
+    }
+    const tm = e => {
+      const tc = find(e.changedTouches)
+      if (!tc) return
+      e.preventDefault()
+      track(tc.clientX, tc.clientY)
+    }
+    const te = e => {
+      const tc = find(e.changedTouches)
+      if (!tc) return
+      id = null
+      finish(tc.clientX, tc.clientY)
+    }
+    el.addEventListener('touchstart', ts, { passive: true })
+    el.addEventListener('touchmove', tm, { passive: false })
+    el.addEventListener('touchend', te)
+    el.addEventListener('touchcancel', te)
+    return () => {
+      el.removeEventListener('touchstart', ts)
+      el.removeEventListener('touchmove', tm)
+      el.removeEventListener('touchend', te)
+      el.removeEventListener('touchcancel', te)
+    }
+  }, [])
 
   const zoneBase = {
     position: 'absolute', bottom: '40px', zIndex: 10, pointerEvents: 'none',
@@ -64,7 +109,8 @@ export function ChitPaper({ thought, jar, onDrop, onClose, t }) {
   const label = { fontSize: '13px', color: '#fff', fontWeight: 700, textShadow: '0 1px 4px rgba(0,0,0,.7)' }
 
   return (
-    <motion.div style={{ position: 'fixed', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 200 }}>
+    <motion.div style={{ position: 'fixed', inset: 0, touchAction: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 200 }}>
+      <style>{'.chit-drag, .chit-drag * { touch-action: none !important; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }'}</style>
       <motion.div
         initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
         onClick={onClose}
@@ -85,7 +131,9 @@ export function ChitPaper({ thought, jar, onDrop, onClose, t }) {
         animate={{ opacity: 1, scale: 1 }}
         exit={{ opacity: 0, scale: 0.85 }}
         transition={{ type: 'spring', stiffness: 300, damping: 25 }}
+        ref={cardRef}
         onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up}
+        className="chit-drag"
         style={{ x, y, position: 'relative', zIndex: 20, width: 'min(280px, calc(100vw - 40px))', touchAction: 'none', userSelect: 'none', WebkitUserSelect: 'none', cursor: dragging ? 'grabbing' : 'grab' }}
       >
         <div style={{ opacity: dragging ? 0 : 1, textAlign: 'center', marginBottom: '10px', fontSize: '11px', color: 'rgba(255,255,255,0.75)' }}>
@@ -103,6 +151,7 @@ export function ChitPaper({ thought, jar, onDrop, onClose, t }) {
           maxHeight: 'calc(100dvh - 160px)',
           overflowY: 'auto',
           overscrollBehavior: 'contain',
+          touchAction: 'none',
           
         }}>
           <div style={{ fontSize: '11px', color: '#B5804A', marginBottom: '12px', fontWeight: 600, letterSpacing: '0.05em', textTransform: 'uppercase' }}>
