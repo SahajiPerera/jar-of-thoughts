@@ -38,7 +38,7 @@ Open **[https://jar-of-thoughts-c2d4f.web.app](https://jar-of-thoughts-c2d4f.web
 > The APK is for direct installation. It is not on the Play Store.
 
 1. On your phone, download **JarOfThoughts-v2.0.apk** from:
-   https://github.com/SahajiPerera/jar-of-thoughts/releases/download/v2.0/JarOfThoughts-v2.0.apk.apk
+   https://github.com/SahajiPerera/jar-of-thoughts/releases/download/v2.0/JarOfThoughts-v2.0.apk
    (newest version always at [Releases](https://github.com/SahajiPerera/jar-of-thoughts/releases/latest))
 2. Open the downloaded file. If Android asks, allow your browser or file manager to **install unknown apps**.
 3. If you see a "may be harmful" warning (normal for APKs outside the Play Store), tap **Install anyway**.
